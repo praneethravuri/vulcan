@@ -71,10 +71,6 @@ box-shadow: 6px 6px 0 #000;
 	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
 }
 
-func cssBlobGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{Stdout: "border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;\n", ContentType: "text/css"}, nil
-}
-
 func cssButtonGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	out := `.btn {
   display: inline-flex;
@@ -86,10 +82,6 @@ func cssButtonGenerator(ctx context.Context, in registry.Input) (registry.Output
 }
 `
 	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
-}
-
-func cssNoiseGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{Stdout: "filter: contrast(150%) brightness(100%); background-image: url(\"data:image/svg+xml,...\");\n", ContentType: "text/css"}, nil
 }
 
 func dpiCalculator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -149,14 +141,6 @@ func fontPairing(ctx context.Context, in registry.Input) (registry.Output, error
 	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
 }
 
-func fontInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: fmt.Sprintf("bytes=%d\n", len(s)), ContentType: "text/plain"}, nil
-}
-
 func svgInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
@@ -175,10 +159,6 @@ func svgOptimizer(ctx context.Context, in registry.Input) (registry.Output, erro
 	out := re.ReplaceAllString(s, "><")
 	out = strings.TrimSpace(out)
 	return registry.Output{Stdout: out, ContentType: "image/svg+xml"}, nil
-}
-
-func svgTools(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return svgOptimizer(ctx, in)
 }
 
 func gcd(a, b int) int {

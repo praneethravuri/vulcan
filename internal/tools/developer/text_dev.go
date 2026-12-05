@@ -67,12 +67,12 @@ func regexSplitter(ctx context.Context, in registry.Input) (registry.Output, err
 
 func regexLibrary(ctx context.Context, in registry.Input) (registry.Output, error) {
 	lib := map[string]string{
-		"email":   `[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}`,
-		"url":     `https?://[^\s]+`,
-		"ipv4":    `\b(?:\d{1,3}\.){3}\d{1,3}\b`,
-		"uuid":    `[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`,
+		"email":    `[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}`,
+		"url":      `https?://[^\s]+`,
+		"ipv4":     `\b(?:\d{1,3}\.){3}\d{1,3}\b`,
+		"uuid":     `[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`,
 		"hexcolor": `#[0-9a-fA-F]{3,8}`,
-		"slug":    `[a-z0-9]+(?:-[a-z0-9]+)*`,
+		"slug":     `[a-z0-9]+(?:-[a-z0-9]+)*`,
 	}
 	name := strings.ToLower(toolutil.Flag(in, "name", ""))
 	if name != "" {
@@ -329,10 +329,6 @@ func utmBuilder(ctx context.Context, in registry.Input) (registry.Output, error)
 	}
 	u.RawQuery = q.Encode()
 	return registry.Output{Stdout: u.String() + "\n", ContentType: "text/plain"}, nil
-}
-
-func utmCleaner(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return urlCleaner(ctx, in)
 }
 
 func whitespaceVisualizer(ctx context.Context, in registry.Input) (registry.Output, error) {

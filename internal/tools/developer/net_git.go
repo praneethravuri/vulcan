@@ -2,15 +2,12 @@ package developer
 
 import (
 	"context"
-	"crypto/ecdsa"
-	"crypto/elliptic"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/sha1"
 	"crypto/x509"
 	"encoding/base32"
-	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
 	"fmt"
@@ -225,28 +222,6 @@ func rsaKeyGenerator(ctx context.Context, in registry.Input) (registry.Output, e
 	return registry.Output{Stdout: out, ContentType: "text/plain", Meta: map[string]any{"bits": bits}}, nil
 }
 
-func keyPairGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return rsaKeyGenerator(ctx, in)
-}
-
-func sshKeyGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	der, err := x509.MarshalECPrivateKey(key)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	priv := pem.EncodeToMemory(&pem.Block{Type: "EC PRIVATE KEY", Bytes: der})
-	pubBytes, err := x509.MarshalPKIXPublicKey(&key.PublicKey)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	pub := pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: pubBytes})
-	return registry.Output{Stdout: string(priv) + string(pub), ContentType: "text/plain"}, nil
-}
-
 func secretGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	n, _ := strconv.Atoi(toolutil.Flag(in, "length", "32"))
 	if n < 1 {
@@ -276,13 +251,6 @@ func nanoidGenerator(ctx context.Context, in registry.Input) (registry.Output, e
 		out[i] = alphabet[int(b[i])%len(alphabet)]
 	}
 	return registry.Output{Stdout: string(out) + "\n", ContentType: "text/plain"}, nil
-}
-
-func jwtGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	sub := toolutil.Flag(in, "sub", "user")
-	header := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"none","typ":"JWT"}`))
-	payload := base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf(`{"sub":%q,"iat":%d}`, sub, time.Now().Unix())))
-	return registry.Output{Stdout: header + "." + payload + ".\n", ContentType: "text/plain"}, nil
 }
 
 func totpGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {

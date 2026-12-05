@@ -4,9 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"image"
-	"image/color"
-	"image/png"
 	"math"
 	"strconv"
 	"strings"
@@ -24,14 +21,6 @@ func curlGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 		out += fmt.Sprintf(" -d %q", body)
 	}
 	return registry.Output{Stdout: out + "\n", ContentType: "text/plain"}, nil
-}
-
-func curlConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: "# converted request\n" + strings.TrimSpace(s) + "\n", ContentType: "text/plain"}, nil
 }
 
 func fetchGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -61,10 +50,6 @@ func httpieGenerator(ctx context.Context, in registry.Input) (registry.Output, e
 	return registry.Output{Stdout: fmt.Sprintf("http %s %s\n", method, u), ContentType: "text/plain"}, nil
 }
 
-func httpClient(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return curlGenerator(ctx, in)
-}
-
 func httpHeadersReference(ctx context.Context, in registry.Input) (registry.Output, error) {
 	out := `Accept: application/json
 Authorization: Bearer <token>
@@ -83,17 +68,6 @@ func browserInfo(ctx context.Context, in registry.Input) (registry.Output, error
 	meta := map[string]any{"user_agent": strings.TrimSpace(ua), "length": len(ua)}
 	b, _ := json.MarshalIndent(meta, "", "  ")
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json", Meta: meta}, nil
-}
-
-func keyboardTester(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{
-		Stdout:      fmt.Sprintf("keys: %d\nrunes: %d\n", len(s), len([]rune(s))),
-		ContentType: "text/plain",
-	}, nil
 }
 
 func mockJSON(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -123,14 +97,6 @@ func htmlPlayground(ctx context.Context, in registry.Input) (registry.Output, er
 		s = "<!doctype html><title>vu</title>"
 	}
 	return registry.Output{Stdout: s, ContentType: "text/html"}, nil
-}
-
-func javascriptPlayground(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		s = "console.log('vu')"
-	}
-	return registry.Output{Stdout: s, ContentType: "text/javascript"}, nil
 }
 
 func colorTools(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -201,54 +167,4 @@ func srgb(c float64) float64 {
 		return c / 12.92
 	}
 	return math.Pow((c+0.055)/1.055, 2.4)
-}
-
-func ogImageMaker(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return solidPNG(in, 1200, 630, color.RGBA{R: 30, G: 30, B: 40, A: 255})
-}
-
-func codeToImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return solidPNG(in, 800, 400, color.RGBA{R: 20, G: 20, B: 20, A: 255})
-}
-
-func solidPNG(in registry.Input, w, h int, c color.Color) (registry.Output, error) {
-	if v := toolutil.Flag(in, "width", ""); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n > 0 {
-			w = n
-		}
-	}
-	if v := toolutil.Flag(in, "height", ""); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n > 0 {
-			h = n
-		}
-	}
-	img := image.NewRGBA(image.Rect(0, 0, w, h))
-	for y := 0; y < h; y++ {
-		for x := 0; x < w; x++ {
-			img.Set(x, y, c)
-		}
-	}
-	pr, pw := pngPipe()
-	if err := png.Encode(pw, img); err != nil {
-		return registry.Output{}, err
-	}
-	_ = pw.Close()
-	data := pr.Bytes()
-	return toolutil.EmitBytes(in, data, "image/png", map[string]any{"width": w, "height": h})
-}
-
-type byteBuffer struct {
-	b []byte
-}
-
-func (b *byteBuffer) Write(p []byte) (int, error) {
-	b.b = append(b.b, p...)
-	return len(p), nil
-}
-func (b *byteBuffer) Close() error { return nil }
-func (b *byteBuffer) Bytes() []byte { return b.b }
-
-func pngPipe() (*byteBuffer, *byteBuffer) {
-	buf := &byteBuffer{}
-	return buf, buf
 }

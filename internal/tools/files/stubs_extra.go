@@ -105,10 +105,6 @@ func fileInspector(ctx context.Context, in registry.Input) (registry.Output, err
 	return registry.Output{Stdout: string(raw) + "\n", ContentType: "application/json", Meta: meta}, nil
 }
 
-func fileSizeAnalyzer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return fileInspector(ctx, in)
-}
-
 func folderInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
 	path := toolutil.Flag(in, "in", "")
 	if path == "" && len(in.Args) > 0 {

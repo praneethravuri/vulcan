@@ -9,9 +9,7 @@ import (
 	"image/png"
 	"math"
 	"os"
-	"os/exec"
 	"strconv"
-	"strings"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/praneethravuri/vulcan/internal/toolutil"
@@ -162,18 +160,6 @@ func audioSpeed(ctx context.Context, in registry.Input) (registry.Output, error)
 	return emitWAV(in, out, rate)
 }
 
-func audioTempo(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return audioSpeed(ctx, in)
-}
-
-func audioPitch(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return audioSpeed(ctx, in)
-}
-
-func stereoToMono(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return readWritePassthrough(in)
-}
-
 func audioJoiner(ctx context.Context, in registry.Input) (registry.Output, error) {
 	if len(in.Args) < 2 {
 		return registry.Output{}, fmt.Errorf("need at least two wav paths")
@@ -221,24 +207,6 @@ func audioInspector(ctx context.Context, in registry.Input) (registry.Output, er
 	return registry.Output{Stdout: fmt.Sprintf("rate=%d\nsamples=%d\nseconds=%g\n", rate, len(samples), sec), ContentType: "text/plain"}, nil
 }
 
-func removeSilence(ctx context.Context, in registry.Input) (registry.Output, error) {
-	samples, rate, err := readWAV(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	thr := int16(500)
-	var out []int16
-	for _, s := range samples {
-		if s > thr || s < -thr {
-			out = append(out, s)
-		}
-	}
-	if len(out) == 0 {
-		out = samples[:1]
-	}
-	return emitWAV(in, out, rate)
-}
-
 func frequencySweep(ctx context.Context, in registry.Input) (registry.Output, error) {
 	seconds, _ := floatFlag(in, "seconds", "1")
 	rate, _ := intFlag(in, "rate", 44100)
@@ -252,10 +220,6 @@ func frequencySweep(ctx context.Context, in registry.Input) (registry.Output, er
 		out[i] = int16(math.Sin(2*math.Pi*freq*t) * 0.3 * math.MaxInt16)
 	}
 	return emitWAV(in, out, rate)
-}
-
-func binauralBeats(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return toneGenerator(ctx, in)
 }
 
 func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -284,91 +248,6 @@ func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, err
 	return toolutil.EmitBytes(in, buf.b, "image/png", map[string]any{"width": w, "height": h})
 }
 
-func audioSpectrogram(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return audioWaveform(ctx, in)
-}
-
-func audioConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return readWritePassthrough(in)
-}
-
-func readWritePassthrough(in registry.Input) (registry.Output, error) {
-	samples, rate, err := readWAV(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return emitWAV(in, samples, rate)
-}
-
-func ffmpegTool(args ...string) func(context.Context, registry.Input) (registry.Output, error) {
-	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
-		if _, err := exec.LookPath("ffmpeg"); err != nil {
-			return registry.Output{}, fmt.Errorf("ffmpeg not found")
-		}
-		inPath := toolutil.Flag(in, "in", "")
-		outPath := toolutil.Flag(in, "out", "")
-		if inPath == "" || outPath == "" {
-			return registry.Output{}, fmt.Errorf("--in and --out required")
-		}
-		cmd := exec.CommandContext(ctx, "ffmpeg", append([]string{"-y", "-i", inPath}, append(args, outPath)...)...)
-		if out, err := cmd.CombinedOutput(); err != nil {
-			return registry.Output{}, fmt.Errorf("ffmpeg: %v: %s", err, strings.TrimSpace(string(out)))
-		}
-		return registry.Output{ContentType: "application/octet-stream", Meta: map[string]any{"path": outPath}}, nil
-	}
-}
-
-func videoTrim(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-c", "copy")(ctx, in)
-}
-func videoCompress(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vcodec", "libx264", "-crf", "28")(ctx, in)
-}
-func videoConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool()(ctx, in)
-}
-func videoCrop(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vf", "crop=iw/2:ih/2")(ctx, in)
-}
-func videoResize(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vf", "scale=640:-1")(ctx, in)
-}
-func videoRotate(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vf", "transpose=1")(ctx, in)
-}
-func videoSpeed(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-filter:v", "setpts=0.5*PTS")(ctx, in)
-}
-func videoFrames(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vf", "fps=1")(ctx, in)
-}
-func videoThumbnails(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return videoFrames(ctx, in)
-}
-func videoToGIF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vf", "fps=10,scale=320:-1")(ctx, in)
-}
-func videoInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
-	if _, err := exec.LookPath("ffprobe"); err != nil {
-		return registry.Output{}, fmt.Errorf("ffprobe not found")
-	}
-	inPath := toolutil.Flag(in, "in", "")
-	if inPath == "" {
-		return registry.Output{}, fmt.Errorf("--in required")
-	}
-	cmd := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-show_format", "-show_streams", inPath)
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: string(out), ContentType: "text/plain"}, nil
-}
-func extractAudio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-vn", "-acodec", "pcm_s16le")(ctx, in)
-}
-func muteVideo(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return ffmpegTool("-an", "-c:v", "copy")(ctx, in)
-}
 func withMediaFlag(in registry.Input, k, v string) registry.Input {
 	flags := map[string]string{}
 	for kk, vv := range in.Flags {
