@@ -2,7 +2,7 @@
 
 Transform and analyze plain text.
 
-50 tools.
+51 tools.
 
 ## Contents
 
@@ -52,6 +52,7 @@ Transform and analyze plain text.
 - [`text-analyzer`](#text-analyzer)
 - [`text-cleaner`](#text-cleaner)
 - [`text-diff`](#text-diff)
+- [`text-encoding`](#text-encoding)
 - [`text-redactor`](#text-redactor)
 - [`trim-whitespace`](#trim-whitespace)
 - [`upside-down-text`](#upside-down-text)
@@ -515,6 +516,16 @@ Compare two versions of any text.
 
 ```bash
 vu run text-diff "one line" "two line"
+```
+
+## `text-encoding`
+
+**Text Encoding**
+
+Transcode between explicitly chosen text encodings.
+
+```bash
+vu run text-encoding
 ```
 
 ## `text-redactor`

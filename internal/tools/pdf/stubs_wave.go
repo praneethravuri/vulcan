@@ -311,10 +311,6 @@ func pdfDeleteBlank(ctx context.Context, in registry.Input) (registry.Output, er
 	return pdfDuplicate(ctx, in)
 }
 
-func pdfRemoveMetadata(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
 func pdfProtect(ctx context.Context, in registry.Input) (registry.Output, error) {
 	pw := toolutil.Flag(in, "password", "")
 	if pw == "" {
@@ -361,16 +357,8 @@ func pdfRestrict(ctx context.Context, in registry.Input) (registry.Output, error
 	return pdfProtect(ctx, in)
 }
 
-func pdfRedact(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, withFlag(in, "text", "REDACTED"))
-}
-
 func pdfAnnotate(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return pdfWatermark(ctx, in)
-}
-
-func pdfSign(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, withFlag(in, "text", "SIGNED"))
 }
 
 func pdfBates(ctx context.Context, in registry.Input) (registry.Output, error) {

@@ -10,6 +10,7 @@ type Status string
 const (
 	StatusImplemented Status = "implemented"
 	StatusStub        Status = "stub"
+	StatusUnavailable Status = "unavailable"
 )
 
 type Tool struct {
@@ -19,6 +20,7 @@ type Tool struct {
 	Categories  []string `json:"categories,omitempty"`
 	Description string   `json:"description"`
 	Status      Status   `json:"status"`
+	Unavailable string   `json:"-"`
 	Run         func(ctx context.Context, in Input) (Output, error) `json:"-"`
 }
 

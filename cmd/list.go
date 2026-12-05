@@ -19,8 +19,10 @@ func newListCmd(reg *registry.Registry) *cobra.Command {
 			opts := registry.ListOptions{Category: category}
 			if status != "" {
 				opts.Status = registry.Status(status)
-				if opts.Status != registry.StatusImplemented && opts.Status != registry.StatusStub {
-					err := fmt.Errorf("status must be implemented or stub")
+				if opts.Status != registry.StatusImplemented &&
+					opts.Status != registry.StatusStub &&
+					opts.Status != registry.StatusUnavailable {
+					err := fmt.Errorf("status must be implemented, stub, or unavailable")
 					if jsonOut {
 						_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
 							Code:    "usage",
@@ -54,6 +56,6 @@ func newListCmd(reg *registry.Registry) *cobra.Command {
 	}
 
 	cmd.Flags().StringVar(&category, "category", "", "filter by category")
-	cmd.Flags().StringVar(&status, "status", "", "filter by status: implemented|stub")
+	cmd.Flags().StringVar(&status, "status", "", "filter by status: implemented|stub|unavailable")
 	return cmd
 }

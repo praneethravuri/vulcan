@@ -12,6 +12,7 @@ import (
 )
 
 var errStub = fmt.Errorf("stub")
+var errUnavailable = fmt.Errorf("unavailable")
 
 func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd := &cobra.Command{
@@ -37,6 +38,18 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 			}
 
 			jsonOut, _ := cmd.Root().PersistentFlags().GetBool("json")
+			if t.Status == registry.StatusUnavailable {
+				msg := t.Unavailable
+				if msg == "" {
+					msg = "tool is unavailable in this build"
+				}
+				if jsonOut {
+					_ = output.WriteErr(cmd.OutOrStdout(), output.UnavailableError(id, msg))
+					cmd.SilenceErrors = true
+					return errUnavailable
+				}
+				return fmt.Errorf("unavailable: %s", msg)
+			}
 			if t.Status == registry.StatusStub || t.Run == nil {
 				if jsonOut {
 					_ = output.WriteErr(cmd.OutOrStdout(), output.StubError(id))
@@ -120,6 +133,93 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("from", "", "source unit (temperature C|F|K)")
 	cmd.Flags().String("a", "", "first operand for percentage-calculator")
 	cmd.Flags().String("b", "", "second operand for percentage-calculator")
+	cmd.Flags().String("renderer", "", "pdf-render renderer (pdftoppm)")
+	cmd.Flags().String("dpi", "", "pdf-render resolution in DPI")
+
+	for _, name := range []string{
+		"apply",
+		"base",
+		"bg",
+		"bits",
+		"blur",
+		"body",
+		"bom",
+		"bpm",
+		"break",
+		"bump",
+		"c",
+		"color",
+		"column",
+		"columns",
+		"contains",
+		"d",
+		"date",
+		"days",
+		"dice",
+		"digits",
+		"dob",
+		"email",
+		"encryption",
+		"expr",
+		"fg",
+		"gain",
+		"gutter",
+		"header",
+		"hours",
+		"inches",
+		"invalid",
+		"kind",
+		"limit",
+		"max",
+		"message",
+		"method",
+		"min",
+		"n",
+		"name",
+		"newline",
+		"op",
+		"order",
+		"p",
+		"pages",
+		"passphrase",
+		"password",
+		"path",
+		"period",
+		"phone",
+		"preferred",
+		"prefix",
+		"px",
+		"quote",
+		"radius",
+		"ratio",
+		"rows",
+		"scope",
+		"secret",
+		"seed",
+		"sep",
+		"sex",
+		"solve",
+		"ssid",
+		"stack",
+		"start",
+		"steps",
+		"style",
+		"sub",
+		"table",
+		"text",
+		"time",
+		"type",
+		"ua",
+		"url",
+		"values",
+		"weights",
+		"which",
+		"work",
+		"wpm",
+		"zones",
+	} {
+		cmd.Flags().String(name, "", name)
+	}
 
 	return cmd
 }

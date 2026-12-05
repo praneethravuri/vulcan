@@ -570,39 +570,6 @@ func jsonPath(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
 }
 
-func jsonSchema(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var v any
-	if err := json.Unmarshal([]byte(s), &v); err != nil {
-		return registry.Output{}, err
-	}
-	schema := map[string]any{"type": jsonType(v)}
-	b, _ := json.MarshalIndent(schema, "", "  ")
-	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
-}
-
-func jsonType(v any) string {
-	switch v.(type) {
-	case map[string]any:
-		return "object"
-	case []any:
-		return "array"
-	case float64:
-		return "number"
-	case bool:
-		return "boolean"
-	case string:
-		return "string"
-	case nil:
-		return "null"
-	default:
-		return "unknown"
-	}
-}
-
 func jsonViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return jsonFormatter(ctx, in)
 }

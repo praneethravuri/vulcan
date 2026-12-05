@@ -2,7 +2,7 @@
 
 Everyday converters and calculators.
 
-81 tools.
+75 tools.
 
 ## Contents
 
@@ -22,7 +22,6 @@ Everyday converters and calculators.
 - [`dice-roller`](#dice-roller)
 - [`discount-calculator`](#discount-calculator)
 - [`duration-calculator`](#duration-calculator)
-- [`ean-barcode`](#ean-barcode)
 - [`electricity-cost-calculator`](#electricity-cost-calculator)
 - [`emi-calculator`](#emi-calculator)
 - [`exponent-calculator`](#exponent-calculator)
@@ -47,8 +46,6 @@ Everyday converters and calculators.
 - [`pomodoro-timer`](#pomodoro-timer)
 - [`prime-checker`](#prime-checker)
 - [`proportion-calculator`](#proportion-calculator)
-- [`qr-generator`](#qr-generator)
-- [`qr-scanner`](#qr-scanner)
 - [`quadratic-solver`](#quadratic-solver)
 - [`random-color`](#random-color)
 - [`random-name`](#random-name)
@@ -77,14 +74,11 @@ Everyday converters and calculators.
 - [`tone-generator`](#tone-generator)
 - [`unit-converter`](#unit-converter)
 - [`unit-price`](#unit-price)
-- [`upc-barcode`](#upc-barcode)
 - [`vat-calculator`](#vat-calculator)
-- [`vcard-qr`](#vcard-qr)
 - [`volume-converter`](#volume-converter)
 - [`week-number`](#week-number)
 - [`weight-converter`](#weight-converter)
 - [`weighted-average`](#weighted-average)
-- [`wifi-qr`](#wifi-qr)
 - [`working-days`](#working-days)
 - [`world-clock`](#world-clock)
 
@@ -246,16 +240,6 @@ Add durations like 1h 30m + 2:20:00, convert to ISO 8601.
 
 ```bash
 vu run duration-calculator
-```
-
-## `ean-barcode`
-
-**EAN-13 Barcode**
-
-Retail product barcodes with automatic check digit.
-
-```bash
-vu run ean-barcode
 ```
 
 ## `electricity-cost-calculator`
@@ -496,26 +480,6 @@ Solve a : b = c : x and simplify ratios.
 
 ```bash
 vu run proportion-calculator
-```
-
-## `qr-generator`
-
-**QR Code Generator**
-
-Links, text, Wi-Fi, contacts and more, PNG or SVG.
-
-```bash
-vu run qr-generator
-```
-
-## `qr-scanner`
-
-**QR Code Scanner**
-
-Read QR codes from images, screenshots or your camera.
-
-```bash
-vu run qr-scanner
 ```
 
 ## `quadratic-solver`
@@ -798,16 +762,6 @@ Which pack is better value per gram, ml or piece.
 vu run unit-price
 ```
 
-## `upc-barcode`
-
-**UPC-A Barcode**
-
-US/Canada retail barcodes.
-
-```bash
-vu run upc-barcode
-```
-
 ## `vat-calculator`
 
 **VAT / GST / Sales Tax**
@@ -816,16 +770,6 @@ Add or remove tax from a price.
 
 ```bash
 vu run vat-calculator
-```
-
-## `vcard-qr`
-
-**Contact QR Code (vCard)**
-
-A scannable business card.
-
-```bash
-vu run vcard-qr
 ```
 
 ## `volume-converter`
@@ -866,16 +810,6 @@ Average where each value has a weight.
 
 ```bash
 vu run weighted-average
-```
-
-## `wifi-qr`
-
-**Wi-Fi QR Code**
-
-Let guests join your Wi-Fi by scanning.
-
-```bash
-vu run wifi-qr
 ```
 
 ## `working-days`

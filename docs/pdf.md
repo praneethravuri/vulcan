@@ -2,7 +2,7 @@
 
 Merge, split, and create PDFs.
 
-58 tools.
+57 tools.
 
 ## Contents
 
@@ -39,15 +39,13 @@ Merge, split, and create PDFs.
 - [`pdf-page-numbers`](#pdf-page-numbers)
 - [`pdf-presentation`](#pdf-presentation)
 - [`pdf-protect`](#pdf-protect)
-- [`pdf-redact`](#pdf-redact)
-- [`pdf-remove-metadata`](#pdf-remove-metadata)
+- [`pdf-render`](#pdf-render)
 - [`pdf-reorder`](#pdf-reorder)
 - [`pdf-resize`](#pdf-resize)
 - [`pdf-restrict`](#pdf-restrict)
 - [`pdf-reverse`](#pdf-reverse)
 - [`pdf-rotate`](#pdf-rotate)
 - [`pdf-screenshot`](#pdf-screenshot)
-- [`pdf-sign`](#pdf-sign)
 - [`pdf-size-analyzer`](#pdf-size-analyzer)
 - [`pdf-split`](#pdf-split)
 - [`pdf-structure`](#pdf-structure)
@@ -58,6 +56,7 @@ Merge, split, and create PDFs.
 - [`pdf-to-text`](#pdf-to-text)
 - [`pdf-to-webp`](#pdf-to-webp)
 - [`pdf-unlock`](#pdf-unlock)
+- [`pdf-validate`](#pdf-validate)
 - [`pdf-version`](#pdf-version)
 - [`pdf-viewer`](#pdf-viewer)
 - [`pdf-watermark`](#pdf-watermark)
@@ -395,24 +394,14 @@ Encrypt a PDF with a password (AES-256).
 vu run pdf-protect
 ```
 
-## `pdf-redact`
+## `pdf-render`
 
-**Redact PDF (secure)**
+**PDF Render**
 
-Black out text so it’s truly removed, search or draw, then flatten.
-
-```bash
-vu run pdf-redact
-```
-
-## `pdf-remove-metadata`
-
-**Remove PDF Metadata**
-
-Strip author, software and XMP metadata.
+Optionally render selected PDF pages to images.
 
 ```bash
-vu run pdf-remove-metadata
+vu run pdf-render
 ```
 
 ## `pdf-reorder`
@@ -473,16 +462,6 @@ Capture a region of a page as a crisp PNG.
 
 ```bash
 vu run pdf-screenshot
-```
-
-## `pdf-sign`
-
-**Sign PDF**
-
-Draw or type a signature and place it.
-
-```bash
-vu run pdf-sign
 ```
 
 ## `pdf-size-analyzer`
@@ -583,6 +562,16 @@ Remove a PDF’s password or printing/copying restrictions.
 
 ```bash
 vu run pdf-unlock
+```
+
+## `pdf-validate`
+
+**PDF Validate**
+
+Structural PDF validation with JSON warnings.
+
+```bash
+vu run pdf-validate
 ```
 
 ## `pdf-version`

@@ -12,9 +12,15 @@ fi
 echo "== help =="
 "$BIN" --help >/dev/null
 
-echo "== list --json (547) =="
-count="$("$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; print(len(d["data"]["tools"]))')"
-[[ "$count" == "547" ]] || { echo "want 547 tools, got $count"; exit 1; }
+echo "== list --json (catalog total 539, unavailable hidden) =="
+"$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; assert d["data"]["total"]==539, d["data"]["total"]; tools=d["data"]["tools"]; assert all(t["status"]!="unavailable" for t in tools), "unavailable leaked"; assert len(tools)<539'
+echo "== unavailable pdf-redact =="
+set +e
+"$BIN" --json run pdf-redact >/tmp/vu-unavail.json
+code=$?
+set -e
+[[ "$code" -ne 0 ]] || { echo "pdf-redact should fail"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-unavail.json")); assert d["ok"] is False and d["error"]["code"]=="unavailable", d'
 
 echo "== describe =="
 "$BIN" describe json-formatter --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["status"]=="implemented"'

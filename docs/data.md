@@ -2,7 +2,7 @@
 
 Convert and validate structured data formats.
 
-38 tools.
+42 tools.
 
 ## Contents
 
@@ -26,6 +26,7 @@ Convert and validate structured data formats.
 - [`json-flatten`](#json-flatten)
 - [`json-formatter`](#json-formatter)
 - [`json-minifier`](#json-minifier)
+- [`json-patch`](#json-patch)
 - [`json-path`](#json-path)
 - [`json-schema`](#json-schema)
 - [`json-sort-keys`](#json-sort-keys)
@@ -37,11 +38,14 @@ Convert and validate structured data formats.
 - [`json-unflatten`](#json-unflatten)
 - [`json-validator`](#json-validator)
 - [`json-viewer`](#json-viewer)
+- [`jsonl-json`](#jsonl-json)
+- [`jsonl-validator`](#jsonl-validator)
 - [`mock-csv`](#mock-csv)
 - [`mock-data-generator`](#mock-data-generator)
 - [`percentile-calculator`](#percentile-calculator)
 - [`standard-deviation`](#standard-deviation)
 - [`statistics-calculator`](#statistics-calculator)
+- [`toml-json`](#toml-json)
 - [`tsv-to-csv`](#tsv-to-csv)
 - [`yaml-json`](#yaml-json)
 
@@ -245,6 +249,16 @@ Remove whitespace and see the size saved.
 printf '%s' '{"a":1,"b":2}' | vu run json-minifier
 ```
 
+## `json-patch`
+
+**JSON Patch**
+
+Apply RFC 6902 JSON Patch operations to a local document.
+
+```bash
+vu run json-patch
+```
+
 ## `json-path`
 
 **JSONPath Tester**
@@ -355,6 +369,26 @@ Collapsible tree view for large documents.
 vu run json-viewer
 ```
 
+## `jsonl-json`
+
+**JSONL JSON Converter**
+
+Convert JSON Lines to a JSON array and back.
+
+```bash
+vu run jsonl-json
+```
+
+## `jsonl-validator`
+
+**JSONL Validator**
+
+Validate JSON Lines with line-numbered structured errors.
+
+```bash
+vu run jsonl-validator
+```
+
 ## `mock-csv`
 
 **Mock CSV Generator**
@@ -403,6 +437,16 @@ Mean, median, mode, standard deviation, percentiles and outliers.
 
 ```bash
 vu run statistics-calculator
+```
+
+## `toml-json`
+
+**TOML JSON Converter**
+
+Convert between TOML and JSON both ways.
+
+```bash
+vu run toml-json
 ```
 
 ## `tsv-to-csv`

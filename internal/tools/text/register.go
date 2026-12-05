@@ -10,6 +10,7 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("lorem-ipsum", loremIpsum)
 	reg.MustRegister("find-replace", findReplace)
 	reg.MustRegister("text-diff", textDiff)
+	reg.MustRegister("text-encoding", textEncoding)
 	reg.MustRegister("markdown-to-html", markdownToHTML)
 
 	reg.MustRegister("word-counter", wordCounter)

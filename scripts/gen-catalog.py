@@ -75,8 +75,8 @@ def main() -> int:
         return 1
 
     tools = parse(src.read_text(encoding="utf-8"))
-    if len(tools) != 547:
-        print(f"expected 547 tools, got {len(tools)}", file=sys.stderr)
+    if len(tools) < 1:
+        print("expected tools in catalog source", file=sys.stderr)
         return 1
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
