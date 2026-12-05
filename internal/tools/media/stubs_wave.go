@@ -369,16 +369,6 @@ func extractAudio(ctx context.Context, in registry.Input) (registry.Output, erro
 func muteVideo(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return ffmpegTool("-an", "-c:v", "copy")(ctx, in)
 }
-func screenRecorder(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("screen recording is unavailable in this environment")
-}
-func webcamRecorder(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("webcam recording is unavailable in this environment")
-}
-func voiceRecorder(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("microphone capture is unavailable in this environment")
-}
-
 func withMediaFlag(in registry.Input, k, v string) registry.Input {
 	flags := map[string]string{}
 	for kk, vv := range in.Flags {

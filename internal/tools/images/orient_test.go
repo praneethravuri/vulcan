@@ -16,15 +16,12 @@ import (
 	"github.com/praneethravuri/vulcan/internal/registry"
 )
 
-func TestImageRedactStaysUnavailable(t *testing.T) {
+func TestRemovedImageToolsAbsent(t *testing.T) {
 	reg := newImagesReg(t)
-	tool, ok := reg.Get("image-redact")
-	if !ok || tool.Status != registry.StatusUnavailable {
-		t.Fatalf("status=%v ok=%v", tool, ok)
-	}
-	_, err := tool.Run(context.Background(), registry.Input{})
-	if err == nil || !strings.Contains(err.Error(), "unavailable") {
-		t.Fatalf("err=%v", err)
+	for _, id := range []string{"image-redact", "webcam-photo", "avif-to-jpg", "avif-to-png"} {
+		if _, ok := reg.Get(id); ok {
+			t.Fatalf("%s should not be in catalog", id)
+		}
 	}
 }
 

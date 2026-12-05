@@ -54,13 +54,23 @@ func TestListJSONShape(t *testing.T) {
 		t.Fatalf("incomplete info: %+v", items[0])
 	}
 	tools.RegisterAll(reg)
-	for _, item := range reg.List(registry.ListOptions{}) {
-		if item.Status == registry.StatusUnavailable {
-			t.Fatalf("unavailable %s visible in default list", item.ID)
+	listed := reg.List(registry.ListOptions{})
+	if len(listed) != file.Count {
+		t.Fatalf("list len=%d want %d (catalog should be working tools only)", len(listed), file.Count)
+	}
+	for _, item := range listed {
+		if item.Status != registry.StatusImplemented {
+			t.Fatalf("%s status=%s want implemented", item.ID, item.Status)
 		}
 	}
-	hidden := reg.List(registry.ListOptions{Status: registry.StatusUnavailable})
-	if len(hidden) < 1 {
-		t.Fatal("expected unavailable tools after RegisterAll")
+	if hidden := reg.List(registry.ListOptions{Status: registry.StatusUnavailable}); len(hidden) != 0 {
+		t.Fatalf("unexpected unavailable tools: %d", len(hidden))
+	}
+	if stubs := reg.List(registry.ListOptions{Status: registry.StatusStub}); len(stubs) != 0 {
+		t.Fatalf("unexpected stub tools: %d", len(stubs))
+	}
+	total, implemented := reg.Count()
+	if total != implemented || total != file.Count {
+		t.Fatalf("total=%d implemented=%d catalog=%d", total, implemented, file.Count)
 	}
 }

@@ -42,6 +42,15 @@ func TestRegisterWave4MediaTools(t *testing.T) {
 	}
 }
 
+func TestCaptureToolsAbsent(t *testing.T) {
+	reg := newMediaReg(t)
+	for _, id := range []string{"voice-recorder", "screen-recorder", "webcam-recorder"} {
+		if _, ok := reg.Get(id); ok {
+			t.Fatalf("%s should not be in catalog", id)
+		}
+	}
+}
+
 func TestToneGeneratorWAVHeaderAndOut(t *testing.T) {
 	reg := newMediaReg(t)
 	dir := t.TempDir()

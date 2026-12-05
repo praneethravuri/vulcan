@@ -81,10 +81,6 @@ func fromWebP(format string) func(context.Context, registry.Input) (registry.Out
 	}
 }
 
-func avifUnsupported(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("avif decode/encode is not available in this build")
-}
-
 func solidImage(w, h int, c color.Color) *image.NRGBA {
 	dst := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for y := 0; y < h; y++ {
@@ -706,10 +702,6 @@ func noiseTextureGenerator(ctx context.Context, in registry.Input) (registry.Out
 func backgroundGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return placeholderTool(1200, 800, color.NRGBA{R: 240, G: 240, B: 245, A: 255})(ctx, in)
 }
-func webcamPhoto(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("webcam capture is unavailable in this environment")
-}
-
 func clamp8(v uint32) uint8 {
 	if v > 255 {
 		return 255

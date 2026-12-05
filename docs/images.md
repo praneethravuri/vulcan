@@ -2,15 +2,13 @@
 
 Resize, convert, and inspect images with Go's image packages.
 
-99 tools.
+96 tools.
 
 ## Contents
 
 - [`add-caption`](#add-caption)
 - [`add-text-to-image`](#add-text-to-image)
 - [`app-icon-generator`](#app-icon-generator)
-- [`avif-to-jpg`](#avif-to-jpg)
-- [`avif-to-png`](#avif-to-png)
 - [`background-generator`](#background-generator)
 - [`batch-compress`](#batch-compress)
 - [`batch-convert`](#batch-convert)
@@ -101,7 +99,6 @@ Resize, convert, and inspect images with Go's image packages.
 - [`text-favicon`](#text-favicon)
 - [`threshold-image`](#threshold-image)
 - [`vignette-effect`](#vignette-effect)
-- [`webcam-photo`](#webcam-photo)
 - [`webp-to-jpg`](#webp-to-jpg)
 - [`webp-to-png`](#webp-to-png)
 - [`windows-window-frame`](#windows-window-frame)
@@ -134,26 +131,6 @@ Every iOS and Android launcher icon size from one image.
 
 ```bash
 vu run app-icon-generator
-```
-
-## `avif-to-jpg`
-
-**AVIF to JPG**
-
-Convert AVIF images to JPG, one or many.
-
-```bash
-vu run avif-to-jpg
-```
-
-## `avif-to-png`
-
-**AVIF to PNG**
-
-Convert AVIF images to PNG, one or many.
-
-```bash
-vu run avif-to-png
 ```
 
 ## `background-generator`
@@ -1054,16 +1031,6 @@ Darken the edges to focus attention.
 
 ```bash
 vu run vignette-effect
-```
-
-## `webcam-photo`
-
-**Webcam Photo**
-
-Take photos with your camera, with a countdown.
-
-```bash
-vu run webcam-photo
 ```
 
 ## `webp-to-jpg`

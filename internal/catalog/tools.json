@@ -1,7 +1,7 @@
 {
   "schema": "vu.catalog.v1",
   "source": "vulcan-catalog",
-  "count": 389,
+  "count": 379,
   "tools": [
     {
       "id": "add-caption",
@@ -181,26 +181,6 @@
       "category": "media",
       "categories": [
         "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "avif-to-jpg",
-      "name": "AVIF to JPG",
-      "description": "Convert AVIF images to JPG, one or many",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "avif-to-png",
-      "name": "AVIF to PNG",
-      "description": "Convert AVIF images to PNG, one or many",
-      "category": "images",
-      "categories": [
-        "images"
       ],
       "status": "stub"
     },
@@ -1585,17 +1565,6 @@
       "status": "stub"
     },
     {
-      "id": "image-redact",
-      "name": "Blur & Redact",
-      "description": "Hide faces, names and numbers before sharing",
-      "category": "images",
-      "categories": [
-        "images",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "image-resize",
       "name": "Image Resizer",
       "description": "Resize by pixels or percentage with aspect lock",
@@ -2625,28 +2594,6 @@
       "status": "stub"
     },
     {
-      "id": "pdf-redact",
-      "name": "Redact PDF (secure)",
-      "description": "Black out text so it’s truly removed, search or draw, then flatten",
-      "category": "pdf",
-      "categories": [
-        "pdf",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-remove-metadata",
-      "name": "Remove PDF Metadata",
-      "description": "Strip author, software and XMP metadata",
-      "category": "pdf",
-      "categories": [
-        "pdf",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "pdf-render",
       "name": "PDF Render",
       "description": "Optionally render selected PDF pages to images",
@@ -2711,16 +2658,6 @@
       "id": "pdf-screenshot",
       "name": "PDF Screenshot",
       "description": "Capture a region of a page as a crisp PNG",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-sign",
-      "name": "Sign PDF",
-      "description": "Draw or type a signature and place it",
       "category": "pdf",
       "categories": [
         "pdf"
@@ -3202,16 +3139,6 @@
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "screen-recorder",
-      "name": "Screen Recorder",
-      "description": "Record your screen, a window or a tab, with mic and system audio",
-      "category": "media",
-      "categories": [
-        "media"
       ],
       "status": "stub"
     },
@@ -3832,37 +3759,6 @@
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "voice-recorder",
-      "name": "Voice Recorder",
-      "description": "Record audio from your microphone, save as WebM/M4A or WAV",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "webcam-photo",
-      "name": "Webcam Photo",
-      "description": "Take photos with your camera, with a countdown",
-      "category": "images",
-      "categories": [
-        "images",
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "webcam-recorder",
-      "name": "Webcam Recorder",
-      "description": "Record video from your camera and microphone",
-      "category": "media",
-      "categories": [
-        "media"
       ],
       "status": "stub"
     },
