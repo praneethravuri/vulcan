@@ -80,6 +80,23 @@ func TestImplementedRunJSONError(t *testing.T) {
 	}
 }
 
+func TestRunJSONPathAcceptsPath(t *testing.T) {
+	root, _, err := cmd.NewRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	root.SetOut(&buf)
+	root.SetErr(&buf)
+	root.SetArgs([]string{"run", "json-path", `{"a":1}`, "--path", "$.a"})
+	if err := root.Execute(); err != nil {
+		t.Fatalf("run: %v\n%s", err, buf.String())
+	}
+	if strings.TrimSpace(buf.String()) != "1" {
+		t.Fatalf("stdout=%q", buf.String())
+	}
+}
+
 func TestDescribeImplemented(t *testing.T) {
 	root, _, err := cmd.NewRoot()
 	if err != nil {
