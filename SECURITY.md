@@ -1,21 +1,29 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes land on the default branch (`main`) of `github.com/praneethravuri/vulcan`. There are no long-lived release trains yet. Use a build from `main` or a tagged release when tags exist.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Track | Supported |
+| --- | --- |
+| `main` | Yes |
+| Older commits / forks | No |
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Do not open a public issue for security reports.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Email **prav2500@gmail.com** with:
+
+- A short description of the issue
+- Steps to reproduce
+- Impact (what an attacker could do)
+- Your preferred contact for follow-up
+
+You should get an acknowledgement within a few business days. If the report is accepted, we will work on a fix and credit you if you want. If it is declined, we will say why.
+
+## Scope
+
+In scope: the `vu` CLI, its dependencies as declared in `go.mod`, and GitHub Actions workflows in this repository.
+
+Out of scope: social engineering, denial of service against GitHub.com, and issues that require a compromised developer machine.
