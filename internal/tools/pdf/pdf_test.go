@@ -8,6 +8,7 @@ import (
 	"image/color"
 	"image/png"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -42,9 +43,6 @@ func TestRegisterWave3PDFTools(t *testing.T) {
 }
 
 func TestTextToPDFJapaneseExtractable(t *testing.T) {
-	if find := os.Getenv("SKIP_CJK_FONT"); find != "" {
-		t.Skip("SKIP_CJK_FONT set")
-	}
 	reg := newPDFReg(t)
 	tool, _ := reg.Get("text-to-pdf")
 	out, err := tool.Run(context.Background(), registry.Input{
@@ -60,11 +58,27 @@ func TestTextToPDFJapaneseExtractable(t *testing.T) {
 	if !bytes.HasPrefix(raw, []byte("%PDF-")) {
 		t.Fatalf("not pdf")
 	}
-	if out.Meta["font"] == "Helvetica" {
-		t.Fatalf("expected unicode font, meta=%v", out.Meta)
+	if out.Meta["font"] == "Helvetica" || out.Meta["font"] == "" {
+		t.Fatalf("expected embedded unicode font, meta=%v", out.Meta)
 	}
-	if !bytes.Contains(raw, []byte("/ToUnicode")) && !bytes.Contains(raw, []byte("CIDFont")) {
-		t.Logf("warn: pdf may lack ToUnicode; size=%d font=%v", len(raw), out.Meta["font"])
+	dir := t.TempDir()
+	pdfPath := filepath.Join(dir, "jp.pdf")
+	if err := os.WriteFile(pdfPath, raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := exec.LookPath("pdftotext"); err == nil {
+		outTxt := filepath.Join(dir, "jp.txt")
+		cmd := exec.Command("pdftotext", "-enc", "UTF-8", pdfPath, outTxt)
+		if err := cmd.Run(); err != nil {
+			t.Fatalf("pdftotext: %v", err)
+		}
+		got, err := os.ReadFile(outTxt)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(got), "日本語") {
+			t.Fatalf("extracted=%q", got)
+		}
 	}
 }
 

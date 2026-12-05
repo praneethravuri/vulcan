@@ -3,6 +3,7 @@ package pdf
 import (
 	"bytes"
 	"context"
+	_ "embed"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -18,10 +19,17 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
+//go:embed fonts/vulcan-unicode.ttf
+var embeddedUnicodeTTF []byte
+
 var (
 	pdfConfOnce sync.Once
 	pdfConf     *model.Configuration
 	pdfConfErr  error
+
+	unicodeFontOnce sync.Once
+	unicodeFontPath string
+	unicodeFontErr  error
 )
 
 func textToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -103,9 +111,9 @@ func resolvePDFFont(text string, conf *model.Configuration) (string, error) {
 	if !ok {
 		return "", fmt.Errorf("text-to-pdf: unicode font store unavailable")
 	}
-	path := findUnicodeFontFile()
-	if path == "" {
-		return "", fmt.Errorf("text-to-pdf: no system Unicode font found for non-Latin text")
+	path, err := materializeEmbeddedUnicodeFont()
+	if err != nil {
+		return "", err
 	}
 	report, err := pdffont.InstallTrueTypeFontResult(fontDir, path)
 	if err != nil {
@@ -117,6 +125,27 @@ func resolvePDFFont(text string, conf *model.Configuration) (string, error) {
 	return report.Fonts[0].PostScriptName, nil
 }
 
+func materializeEmbeddedUnicodeFont() (string, error) {
+	unicodeFontOnce.Do(func() {
+		if len(embeddedUnicodeTTF) == 0 {
+			unicodeFontErr = fmt.Errorf("text-to-pdf: embedded unicode font missing")
+			return
+		}
+		dir := filepath.Join(os.TempDir(), "vulcan-pdfcpu-fonts")
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			unicodeFontErr = fmt.Errorf("text-to-pdf: font dir: %w", err)
+			return
+		}
+		path := filepath.Join(dir, "vulcan-unicode.ttf")
+		if err := os.WriteFile(path, embeddedUnicodeTTF, 0o644); err != nil {
+			unicodeFontErr = fmt.Errorf("text-to-pdf: write font: %w", err)
+			return
+		}
+		unicodeFontPath = path
+	})
+	return unicodeFontPath, unicodeFontErr
+}
+
 func needsUnicodeFont(s string) bool {
 	for _, r := range s {
 		if r > 255 {
@@ -124,22 +153,6 @@ func needsUnicodeFont(s string) bool {
 		}
 	}
 	return false
-}
-
-func findUnicodeFontFile() string {
-	candidates := []string{
-		"/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
-		"/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-		"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-		"/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-		"/Library/Fonts/Arial Unicode.ttf",
-	}
-	for _, p := range candidates {
-		if st, err := os.Stat(p); err == nil && !st.IsDir() {
-			return p
-		}
-	}
-	return ""
 }
 
 func readTextInput(in registry.Input) (string, error) {
