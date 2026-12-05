@@ -2,7 +2,7 @@
 
 Generate simple audio and GIF output without ffmpeg.
 
-38 tools.
+35 tools.
 
 ## Contents
 
@@ -28,7 +28,6 @@ Generate simple audio and GIF output without ffmpeg.
 - [`normalize-audio`](#normalize-audio)
 - [`remove-silence`](#remove-silence)
 - [`reverse-audio`](#reverse-audio)
-- [`screen-recorder`](#screen-recorder)
 - [`stereo-to-mono`](#stereo-to-mono)
 - [`tone-generator`](#tone-generator)
 - [`video-compress`](#video-compress)
@@ -42,8 +41,6 @@ Generate simple audio and GIF output without ffmpeg.
 - [`video-thumbnails`](#video-thumbnails)
 - [`video-to-gif`](#video-to-gif)
 - [`video-trim`](#video-trim)
-- [`voice-recorder`](#voice-recorder)
-- [`webcam-recorder`](#webcam-recorder)
 
 ## `audio-converter`
 
@@ -265,16 +262,6 @@ Play a recording backwards.
 vu run reverse-audio
 ```
 
-## `screen-recorder`
-
-**Screen Recorder**
-
-Record your screen, a window or a tab, with mic and system audio.
-
-```bash
-vu run screen-recorder
-```
-
 ## `stereo-to-mono`
 
 **Stereo ↔ Mono**
@@ -403,24 +390,4 @@ Cut a clip out of a video and save it (re-encoded in real time).
 
 ```bash
 vu run video-trim
-```
-
-## `voice-recorder`
-
-**Voice Recorder**
-
-Record audio from your microphone, save as WebM/M4A or WAV.
-
-```bash
-vu run voice-recorder
-```
-
-## `webcam-recorder`
-
-**Webcam Recorder**
-
-Record video from your camera and microphone.
-
-```bash
-vu run webcam-recorder
 ```

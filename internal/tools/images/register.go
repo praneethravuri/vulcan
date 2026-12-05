@@ -83,7 +83,7 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("mesh-gradient-generator", meshGradientGenerator)
 	reg.MustRegister("noise-texture-generator", noiseTextureGenerator)
 	reg.MustRegister("background-generator", backgroundGenerator)
-	reg.MustRegister("webcam-photo", webcamPhoto)
+	reg.MustRegisterUnavailable("webcam-photo", "webcam capture is unavailable in this environment")
 
 	reg.MustRegister("png-to-jpg", convertTool("jpeg"))
 	reg.MustRegister("jpg-to-png", convertTool("png"))

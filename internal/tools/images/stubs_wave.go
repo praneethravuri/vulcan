@@ -706,10 +706,6 @@ func noiseTextureGenerator(ctx context.Context, in registry.Input) (registry.Out
 func backgroundGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return placeholderTool(1200, 800, color.NRGBA{R: 240, G: 240, B: 245, A: 255})(ctx, in)
 }
-func webcamPhoto(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("webcam capture is unavailable in this environment")
-}
-
 func clamp8(v uint32) uint8 {
 	if v > 255 {
 		return 255

@@ -28,6 +28,18 @@ func TestImageRedactStaysUnavailable(t *testing.T) {
 	}
 }
 
+func TestWebcamPhotoUnavailable(t *testing.T) {
+	reg := newImagesReg(t)
+	tool, ok := reg.Get("webcam-photo")
+	if !ok || tool.Status != registry.StatusUnavailable {
+		t.Fatalf("status=%v ok=%v", tool, ok)
+	}
+	_, err := tool.Run(context.Background(), registry.Input{})
+	if err == nil || !strings.Contains(err.Error(), "unavailable") || !strings.Contains(strings.ToLower(err.Error()), "webcam") {
+		t.Fatalf("err=%v", err)
+	}
+}
+
 func TestImageOrientPixels(t *testing.T) {
 	reg := newImagesReg(t)
 	tool := mustOrient(t, reg)

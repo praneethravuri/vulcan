@@ -43,8 +43,8 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("video-inspector", videoInspector)
 	reg.MustRegister("extract-audio", extractAudio)
 	reg.MustRegister("mute-video", muteVideo)
-	reg.MustRegister("screen-recorder", screenRecorder)
-	reg.MustRegister("webcam-recorder", webcamRecorder)
-	reg.MustRegister("voice-recorder", voiceRecorder)
+	reg.MustRegisterUnavailable("screen-recorder", "screen recording is unavailable in this environment")
+	reg.MustRegisterUnavailable("webcam-recorder", "webcam recording is unavailable in this environment")
+	reg.MustRegisterUnavailable("voice-recorder", "microphone capture is unavailable in this environment")
 	reg.MustRegister("media-inspect", mediaInspect)
 }

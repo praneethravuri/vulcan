@@ -23,6 +23,13 @@ code=$?
 set -e
 [[ "$code" -ne 0 ]] || { echo "pdf-redact should fail"; exit 1; }
 python3 -c 'import json; d=json.load(open("/tmp/vu-unavail.json")); assert d["ok"] is False and d["error"]["code"]=="unavailable", d'
+echo "== unavailable voice-recorder =="
+set +e
+"$BIN" --json run voice-recorder >/tmp/vu-voice.json
+code=$?
+set -e
+[[ "$code" -ne 0 ]] || { echo "voice-recorder should fail"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-voice.json")); assert d["ok"] is False and d["error"]["code"]=="unavailable", d; assert "microphone" in d["error"]["message"].lower()'
 
 echo "== describe =="
 "$BIN" describe json-formatter --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["status"]=="implemented"'

@@ -2,7 +2,7 @@
 
 Resize, convert, and inspect images with Go's image packages.
 
-99 tools.
+98 tools.
 
 ## Contents
 
@@ -101,7 +101,6 @@ Resize, convert, and inspect images with Go's image packages.
 - [`text-favicon`](#text-favicon)
 - [`threshold-image`](#threshold-image)
 - [`vignette-effect`](#vignette-effect)
-- [`webcam-photo`](#webcam-photo)
 - [`webp-to-jpg`](#webp-to-jpg)
 - [`webp-to-png`](#webp-to-png)
 - [`windows-window-frame`](#windows-window-frame)
@@ -1054,16 +1053,6 @@ Darken the edges to focus attention.
 
 ```bash
 vu run vignette-effect
-```
-
-## `webcam-photo`
-
-**Webcam Photo**
-
-Take photos with your camera, with a countdown.
-
-```bash
-vu run webcam-photo
 ```
 
 ## `webp-to-jpg`
