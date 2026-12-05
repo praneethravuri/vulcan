@@ -91,14 +91,6 @@ func solidImage(w, h int, c color.Color) *image.NRGBA {
 	return dst
 }
 
-func placeholderTool(w, h int, c color.NRGBA) func(context.Context, registry.Input) (registry.Output, error) {
-	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
-		ww, _ := atoiFlag(in, "width", w)
-		hh, _ := atoiFlag(in, "height", h)
-		return emitImage(in, solidImage(ww, hh, c), "png", map[string]any{"width": ww, "height": hh})
-	}
-}
-
 func blurImage(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return filterTool(func(src image.Image) image.Image {
 		b := src.Bounds()
@@ -180,14 +172,6 @@ func posterizeImage(ctx context.Context, in registry.Input) (registry.Output, er
 	})(ctx, in)
 }
 
-func hueShift(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			return color.NRGBA{R: c.G, G: c.B, B: c.R, A: c.A}
-		})
-	})(ctx, in)
-}
-
 func gammaCorrection(ctx context.Context, in registry.Input) (registry.Output, error) {
 	g, _ := atoiFlag(in, "gamma", 1)
 	_ = g
@@ -246,10 +230,6 @@ func embossImage(ctx context.Context, in registry.Input) (registry.Output, error
 		}
 		return dst
 	})(ctx, in)
-}
-
-func edgeDetection(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return embossImage(ctx, in)
 }
 
 func filmGrain(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -398,47 +378,12 @@ func imageMetadata(ctx context.Context, in registry.Input) (registry.Output, err
 	return registry.Output{Stdout: fmt.Sprintf("format=%s\nwidth=%d\nheight=%d\n", format, b.Dx(), b.Dy()), ContentType: "text/plain"}, nil
 }
 
-func imageViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageMetadata(ctx, in)
-}
-
-func imageOptimizer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageCompress(ctx, in)
-}
-
 func removeMetadata(ctx context.Context, in registry.Input) (registry.Output, error) {
 	img, format, err := loadImage(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
 	return emitImage(in, img, format, map[string]any{"stripped": true})
-}
-
-func batchOp(op func(context.Context, registry.Input) (registry.Output, error)) func(context.Context, registry.Input) (registry.Output, error) {
-	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
-		if len(in.Args) == 0 {
-			return op(ctx, in)
-		}
-		var lines []string
-		for _, path := range in.Args {
-			one := in
-			one.Args = nil
-			if one.Flags == nil {
-				one.Flags = map[string]string{}
-			}
-			flags := map[string]string{}
-			for k, v := range in.Flags {
-				flags[k] = v
-			}
-			flags["in"] = path
-			one.Flags = flags
-			if _, err := op(ctx, one); err != nil {
-				return registry.Output{}, err
-			}
-			lines = append(lines, path)
-		}
-		return registry.Output{Stdout: strings.Join(lines, "\n") + "\n", ContentType: "text/plain", Meta: map[string]any{"count": len(lines)}}, nil
-	}
 }
 
 func imageCombine(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -473,10 +418,6 @@ func imageCombine(ctx context.Context, in registry.Input) (registry.Output, erro
 	return emitImage(in, dst, "png", nil)
 }
 
-func screenshotStitchHorizontal(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageCombine(ctx, in)
-}
-
 func screenshotStitchVertical(ctx context.Context, in registry.Input) (registry.Output, error) {
 	if len(in.Args) < 2 {
 		return registry.Output{}, fmt.Errorf("need at least two image paths")
@@ -507,14 +448,6 @@ func screenshotStitchVertical(ctx context.Context, in registry.Input) (registry.
 		y += b.Dy()
 	}
 	return emitImage(in, dst, "png", nil)
-}
-
-func contactSheet(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageCombine(ctx, in)
-}
-
-func spriteSheetGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageCombine(ctx, in)
 }
 
 func imageSplit(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -562,36 +495,6 @@ func imageCompare(ctx context.Context, in registry.Input) (registry.Output, erro
 	return registry.Output{Stdout: fmt.Sprintf("identical=%v\n", same), ContentType: "text/plain", Meta: map[string]any{"identical": same}}, nil
 }
 
-func imageToICO(ctx context.Context, in registry.Input) (registry.Output, error) {
-	img, _, err := loadImage(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	small := resizeNearest(img, 32, 32)
-	return emitImage(in, small, "png", map[string]any{"note": "png favicon-sized output"})
-}
-
-func textFavicon(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return emitImage(in, solidImage(64, 64, color.NRGBA{R: 20, G: 20, B: 30, A: 255}), "png", nil)
-}
-
-func faviconGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return textFavicon(ctx, in)
-}
-
-func addCaption(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageBorder(ctx, in)
-}
-func addTextToImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageBorder(ctx, in)
-}
-func imageWatermark(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageBorder(ctx, in)
-}
-func memeGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageBorder(ctx, in)
-}
-
 func colorExtractor(ctx context.Context, in registry.Input) (registry.Output, error) {
 	img, _, err := loadImage(in)
 	if err != nil {
@@ -602,31 +505,12 @@ func colorExtractor(ctx context.Context, in registry.Input) (registry.Output, er
 	return registry.Output{Stdout: fmt.Sprintf("#%02X%02X%02X\n", c.R, c.G, c.B), ContentType: "text/plain"}, nil
 }
 
-func imagePalette(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return colorExtractor(ctx, in)
-}
-
-func colorizeImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return hueShift(ctx, in)
-}
-func duotoneGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return sepiaFilter(ctx, in)
-}
-func photoToSketch(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return edgeDetection(ctx, in)
-}
 func imageColorBlindness(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return filterTool(func(src image.Image) image.Image {
 		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
 			return color.NRGBA{R: c.R, G: c.R, B: c.B, A: c.A}
 		})
 	})(ctx, in)
-}
-func colorBlindnessSimulator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageColorBlindness(ctx, in)
-}
-func removeBackground(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return removeWhiteBackground(ctx, in)
 }
 func removeWhiteBackground(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return filterTool(func(src image.Image) image.Image {
@@ -648,59 +532,11 @@ func greenScreenRemover(ctx context.Context, in registry.Input) (registry.Output
 		})
 	})(ctx, in)
 }
-func signatureExtractor(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return thresholdImage(ctx, in)
-}
-func imageEffects(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return blurImage(ctx, in)
-}
-func imageFilters(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return sepiaFilter(ctx, in)
-}
-func imageTransform(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageRotate(ctx, in)
-}
-func photoEditor(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageFilters(ctx, in)
-}
-func screenshotStudio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imageBorder(ctx, in)
-}
 func gifToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return convertTool("png")(ctx, in)
 }
 func bmpToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return convertTool("png")(ctx, in)
-}
-func svgToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("svg rasterization is not available; pass a bitmap image")
-}
-func pdfToImages(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("pdf-to-images requires a PDF renderer; use pdf tools for text extraction")
-}
-func pdfImages(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfToImages(ctx, in)
-}
-func halftoneGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return thresholdImage(ctx, in)
-}
-func pixelArtMaker(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imagePixelate(ctx, in)
-}
-func patternGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return placeholderTool(256, 256, color.NRGBA{R: 200, G: 200, B: 200, A: 255})(ctx, in)
-}
-func cssPatternGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{Stdout: "background-image: repeating-linear-gradient(45deg, #eee 0 10px, #ddd 10px 20px);\n", ContentType: "text/css"}, nil
-}
-func meshGradientGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return placeholderTool(800, 600, color.NRGBA{R: 80, G: 40, B: 120, A: 255})(ctx, in)
-}
-func noiseTextureGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filmGrain(ctx, in)
-}
-func backgroundGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return placeholderTool(1200, 800, color.NRGBA{R: 240, G: 240, B: 245, A: 255})(ctx, in)
 }
 func clamp8(v uint32) uint8 {
 	if v > 255 {

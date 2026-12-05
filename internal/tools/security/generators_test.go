@@ -16,7 +16,6 @@ func TestGeneratorsRejectZeroLength(t *testing.T) {
 		flags map[string]string
 	}{
 		{"password-generator", map[string]string{"length": "0"}},
-		{"random-string", map[string]string{"length": "0"}},
 		{"pin-generator", map[string]string{"length": "0"}},
 		{"passphrase-generator", map[string]string{"count": "0"}},
 		{"passphrase-generator", map[string]string{"words": "0"}},

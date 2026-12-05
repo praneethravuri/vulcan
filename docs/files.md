@@ -2,7 +2,7 @@
 
 Archives, hashes, and file type detection.
 
-15 tools.
+14 tools.
 
 ## Contents
 
@@ -14,7 +14,6 @@ Archives, hashes, and file type detection.
 - [`encrypt-file`](#encrypt-file)
 - [`file-compare`](#file-compare)
 - [`file-inspector`](#file-inspector)
-- [`file-size-analyzer`](#file-size-analyzer)
 - [`file-type-detector`](#file-type-detector)
 - [`folder-inspector`](#folder-inspector)
 - [`gzip`](#gzip)
@@ -100,16 +99,6 @@ Type, signature, metadata and hex for any file.
 
 ```bash
 vu run file-inspector
-```
-
-## `file-size-analyzer`
-
-**File Size Analyzer**
-
-See what takes up space in a folder.
-
-```bash
-vu run file-size-analyzer
 ```
 
 ## `file-type-detector`

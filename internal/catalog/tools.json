@@ -1,39 +1,8 @@
 {
   "schema": "vu.catalog.v1",
   "source": "vulcan-catalog",
-  "count": 379,
+  "count": 250,
   "tools": [
-    {
-      "id": "add-caption",
-      "name": "Add Caption to Image",
-      "description": "A clean caption bar above or below an image",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "add-text-to-image",
-      "name": "Add Text to Image",
-      "description": "Place text with outline, font and position on a photo",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "app-icon-generator",
-      "name": "App Icon Generator",
-      "description": "Every iOS and Android launcher icon size from one image",
-      "category": "images",
-      "categories": [
-        "images",
-        "developer"
-      ],
-      "status": "stub"
-    },
     {
       "id": "archive-inspect",
       "name": "Archive Inspect",
@@ -42,7 +11,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "ascii-converter",
@@ -52,7 +21,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "ascii-table",
@@ -62,7 +31,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "aspect-ratio",
@@ -72,17 +41,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "audio-converter",
-      "name": "Audio to WAV Converter",
-      "description": "Convert MP3, M4A, Ogg, FLAC or video audio to WAV (16/24/32-bit, any sample rate)",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-fade",
@@ -92,7 +51,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-inspector",
@@ -102,7 +61,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-joiner",
@@ -112,27 +71,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "audio-pitch",
-      "name": "Pitch Shifter",
-      "description": "Shift pitch up or down in semitones, keeping the length",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "audio-spectrogram",
-      "name": "Audio Spectrogram",
-      "description": "See frequencies over time; find the dominant pitch",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-speed",
@@ -142,17 +81,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "audio-tempo",
-      "name": "Change Tempo (Keep Pitch)",
-      "description": "Faster or slower audio without the chipmunk effect",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-trimmer",
@@ -162,7 +91,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-volume",
@@ -172,7 +101,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "audio-waveform",
@@ -182,7 +111,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "axios-generator",
@@ -192,18 +121,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "background-generator",
-      "name": "Background Generator",
-      "description": "Wallpapers: mesh, gradients, noise and patterns at any size",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "base32-encoder",
@@ -213,7 +131,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "base64",
@@ -224,7 +142,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "base64-decode",
@@ -234,48 +152,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-compress",
-      "name": "Batch Compressor",
-      "description": "Compress a whole folder of images",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-convert",
-      "name": "Batch Converter",
-      "description": "Convert many images to one format",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-crop",
-      "name": "Batch Crop to Ratio",
-      "description": "Crop many images to 1:1, 4:5, 16:9 and more",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-images",
-      "name": "Batch Image Processor",
-      "description": "Resize, convert and compress many images to a ZIP",
-      "category": "images",
-      "categories": [
-        "images",
-        "files"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "batch-rename",
@@ -285,27 +162,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-resize",
-      "name": "Batch Resize",
-      "description": "Resize dozens of images at once",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "batch-rotate",
-      "name": "Batch Rotate",
-      "description": "Rotate or flip many images at once",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "binary-converter",
@@ -315,17 +172,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "binaural-beats",
-      "name": "Binaural Beats",
-      "description": "Slightly different tones in each ear (headphones)",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "blur-image",
@@ -335,7 +182,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "bmp-to-png",
@@ -345,7 +192,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "border-radius",
@@ -355,7 +202,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "browser-info",
@@ -365,17 +212,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "browser-mockup",
-      "name": "Browser Mockup",
-      "description": "Put a screenshot in a browser window",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "camel-case",
@@ -385,7 +222,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "checksum-verify",
@@ -395,7 +232,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "chmod-calculator",
@@ -405,7 +242,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "cidr-splitter",
@@ -415,7 +252,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "circle-crop",
@@ -425,7 +262,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "clamp-generator",
@@ -436,7 +273,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "code-point-converter",
@@ -446,29 +283,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "code-to-image",
-      "name": "Code to Image",
-      "description": "Beautiful highlighted code screenshots for slides and posts",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "color-blindness-simulator",
-      "name": "Color Blindness Simulator",
-      "description": "See images and palettes as people with color vision deficiencies do",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "color-extractor",
@@ -479,7 +294,7 @@
         "images",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "color-tools",
@@ -490,17 +305,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "colorize-image",
-      "name": "Colorize Image",
-      "description": "Tint a whole image with one color",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "constant-case",
@@ -510,18 +315,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "contact-sheet",
-      "name": "Contact Sheet",
-      "description": "Lay out many images in a captioned grid",
-      "category": "images",
-      "categories": [
-        "images",
-        "files"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "contrast-checker",
@@ -532,7 +326,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "conventional-commit",
@@ -542,7 +336,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "cron-helper",
@@ -552,17 +346,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "css-blob-generator",
-      "name": "CSS Blob Generator",
-      "description": "Organic blob shapes with pure border-radius",
-      "category": "design",
-      "categories": [
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "css-button-generator",
@@ -572,7 +356,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "css-formatter",
@@ -583,7 +367,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "css-minifier",
@@ -593,28 +377,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "css-noise-generator",
-      "name": "CSS Noise Generator",
-      "description": "Grain texture as a tiny inline SVG",
-      "category": "design",
-      "categories": [
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "css-pattern-generator",
-      "name": "CSS Pattern Generator",
-      "description": "Patterns you can copy as pure CSS backgrounds",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "css-playground",
@@ -625,7 +388,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "css-shadow",
@@ -635,7 +398,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-analyzer",
@@ -645,7 +408,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-chart",
@@ -655,7 +418,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-cleaner",
@@ -665,7 +428,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-delimiter-converter",
@@ -675,7 +438,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-duplicates",
@@ -685,7 +448,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-formatter",
@@ -695,7 +458,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-merge-columns",
@@ -705,7 +468,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-missing",
@@ -715,7 +478,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-sort-filter",
@@ -725,7 +488,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-split-column",
@@ -735,17 +498,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "csv-studio",
-      "name": "CSV Studio",
-      "description": "Explore, profile, clean, chart and export tabular data",
-      "category": "data",
-      "categories": [
-        "data"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-to-json",
@@ -755,7 +508,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-to-sql",
@@ -766,7 +519,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-to-tsv",
@@ -776,7 +529,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "csv-validator",
@@ -786,17 +539,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "curl-converter",
-      "name": "cURL Converter",
-      "description": "Turn a cURL command into fetch, Axios, Python, Go or PHP",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "curl-generator",
@@ -806,7 +549,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "decrypt-file",
@@ -817,7 +560,7 @@
         "files",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "diff-checker",
@@ -827,17 +570,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "docx-to-pdf",
-      "name": "Word to PDF",
-      "description": "Convert Word documents (DOCX) to PDF with selectable text",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "dot-case",
@@ -847,7 +580,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "dpi-calculator",
@@ -857,7 +590,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "dtmf-generator",
@@ -867,17 +600,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "duotone-generator",
-      "name": "Duotone Effect",
-      "description": "Map shadows and highlights to two colors",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "duplicate-files",
@@ -887,17 +610,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "edge-detection",
-      "name": "Edge Detection",
-      "description": "Sobel edges: outlines of an image",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "emboss-image",
@@ -907,7 +620,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "encrypt-file",
@@ -918,7 +631,7 @@
         "files",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "exif-remover",
@@ -928,7 +641,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "exif-viewer",
@@ -938,29 +651,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-audio",
-      "name": "Extract Audio from Video",
-      "description": "Save a video’s soundtrack as WAV (trim and fade optional)",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "favicon-generator",
-      "name": "Favicon Generator",
-      "description": "favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter",
-      "category": "images",
-      "categories": [
-        "images",
-        "developer",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "fetch-generator",
@@ -970,7 +661,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "file-compare",
@@ -980,7 +671,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "file-hash",
@@ -992,7 +683,7 @@
         "files",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "file-inspector",
@@ -1003,17 +694,7 @@
         "files",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "file-size-analyzer",
-      "name": "File Size Analyzer",
-      "description": "See what takes up space in a folder",
-      "category": "files",
-      "categories": [
-        "files"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "file-type-detector",
@@ -1023,7 +704,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "film-grain",
@@ -1033,7 +714,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "folder-inspector",
@@ -1043,17 +724,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "font-inspector",
-      "name": "Font Preview",
-      "description": "Preview local font files and type specimens",
-      "category": "design",
-      "categories": [
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "font-pairing",
@@ -1063,7 +734,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "frequency-sweep",
@@ -1073,7 +744,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gamma-correction",
@@ -1083,7 +754,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gif-frames",
@@ -1094,7 +765,7 @@
         "images",
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gif-maker",
@@ -1105,17 +776,7 @@
         "images",
         "media"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "gif-maker-media",
-      "name": "Images to GIF",
-      "description": "Turn a set of images into an animated GIF",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gif-to-png",
@@ -1125,7 +786,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "git-branch-name",
@@ -1135,7 +796,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "git-commands",
@@ -1145,7 +806,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "github-url-parser",
@@ -1155,7 +816,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gitignore-generator",
@@ -1165,7 +826,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "glassmorphism-generator",
@@ -1175,7 +836,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "golden-ratio",
@@ -1186,7 +847,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gradient-generator",
@@ -1196,7 +857,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "grayscale-image",
@@ -1206,7 +867,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "green-screen-remover",
@@ -1216,7 +877,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "grid-calculator",
@@ -1227,7 +888,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "gzip",
@@ -1237,17 +898,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "halftone-generator",
-      "name": "Halftone Generator",
-      "description": "Comic-style dot screens",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "hash-generator",
@@ -1258,7 +909,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "hex-decoder",
@@ -1268,7 +919,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "hex-encoder",
@@ -1278,7 +929,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "hex-viewer",
@@ -1289,7 +940,7 @@
         "developer",
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "html-decode",
@@ -1299,7 +950,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "html-entities",
@@ -1309,7 +960,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "html-formatter",
@@ -1319,7 +970,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "html-minifier",
@@ -1329,7 +980,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "html-playground",
@@ -1339,28 +990,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "html-to-pdf",
-      "name": "HTML to PDF",
-      "description": "Print sanitized HTML as a PDF via your browser",
-      "category": "pdf",
-      "categories": [
-        "pdf",
-        "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "http-client",
-      "name": "HTTP Client",
-      "description": "Send GET, POST, PUT, PATCH and DELETE requests from your browser",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "http-headers-reference",
@@ -1370,7 +1000,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "http-status",
@@ -1380,7 +1010,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "httpie-generator",
@@ -1390,17 +1020,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "hue-shift",
-      "name": "Hue Shift",
-      "description": "Rotate every color around the color wheel",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-border",
@@ -1410,7 +1030,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-color-blindness",
@@ -1420,7 +1040,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-combine",
@@ -1430,7 +1050,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-compare",
@@ -1440,7 +1060,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-compress",
@@ -1450,7 +1070,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-convert",
@@ -1460,7 +1080,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-crop",
@@ -1470,7 +1090,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-dimensions",
@@ -1480,27 +1100,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "image-effects",
-      "name": "Image Effects",
-      "description": "21 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "image-filters",
-      "name": "Image Filters",
-      "description": "Apply film looks like Noir, Warm and Matte",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-flip",
@@ -1510,7 +1110,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-metadata",
@@ -1521,17 +1121,7 @@
         "images",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "image-optimizer",
-      "name": "Image Optimizer",
-      "description": "One-click WebP optimization for the web",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-orient",
@@ -1541,18 +1131,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "image-palette",
-      "name": "Palette from Image",
-      "description": "Turn a photo into a CSS-ready palette",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-pixelate",
@@ -1562,7 +1141,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-resize",
@@ -1572,7 +1151,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-rotate",
@@ -1582,7 +1161,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-split",
@@ -1592,7 +1171,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-to-ascii",
@@ -1602,7 +1181,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "image-to-base64",
@@ -1613,47 +1192,7 @@
         "images",
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "image-to-ico",
-      "name": "Image to ICO",
-      "description": "Convert PNG, JPG or SVG to a multi-size .ico file",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "image-transform",
-      "name": "Rotate, Flip & Crop (Batch)",
-      "description": "Rotate, flip, crop to a ratio and frame, one image or hundreds",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "image-viewer",
-      "name": "Image Viewer",
-      "description": "Zoom, pan and flip through images with the keyboard",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "image-watermark",
-      "name": "Image Watermark",
-      "description": "Stamp text across one or many images",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "images-to-pdf",
@@ -1664,7 +1203,7 @@
         "images",
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "invert-image",
@@ -1674,7 +1213,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "ip-converter",
@@ -1684,7 +1223,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "ip-range-to-cidr",
@@ -1694,7 +1233,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "ipv6-calculator",
@@ -1704,17 +1243,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "javascript-playground",
-      "name": "JavaScript Playground",
-      "description": "Run JavaScript with a console, no network access",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "jpg-to-png",
@@ -1724,17 +1253,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "jpg-to-webp",
-      "name": "JPG to WebP",
-      "description": "Convert JPG images to WebP, one or many",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-diff",
@@ -1745,7 +1264,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-escape",
@@ -1756,7 +1275,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-flatten",
@@ -1767,7 +1286,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-formatter",
@@ -1778,7 +1297,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-minifier",
@@ -1789,7 +1308,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-patch",
@@ -1799,7 +1318,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-path",
@@ -1810,7 +1329,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-schema",
@@ -1821,7 +1340,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-sort-keys",
@@ -1832,18 +1351,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "json-studio",
-      "name": "JSON Studio",
-      "description": "Format, validate, explore and convert JSON",
-      "category": "data",
-      "categories": [
-        "data",
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-to-csv",
@@ -1853,7 +1361,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-to-sql",
@@ -1864,7 +1372,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-to-typescript",
@@ -1875,7 +1383,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-unescape",
@@ -1886,7 +1394,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-unflatten",
@@ -1897,7 +1405,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "json-validator",
@@ -1908,18 +1416,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "json-viewer",
-      "name": "JSON Viewer",
-      "description": "Collapsible tree view for large documents",
-      "category": "data",
-      "categories": [
-        "data",
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "jsonl-json",
@@ -1929,7 +1426,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "jsonl-validator",
@@ -1939,7 +1436,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "jwt-decoder",
@@ -1950,28 +1447,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "jwt-generator",
-      "name": "JWT Generator / Signer",
-      "description": "Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "jwt-inspect",
-      "name": "Token Inspector",
-      "description": "Check a JWT’s claims and expiry before using it",
-      "category": "security",
-      "categories": [
-        "security"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "kebab-case",
@@ -1981,89 +1457,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "key-pair-generator",
-      "name": "Key Pair Generator",
-      "description": "Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "keyboard-tester",
-      "name": "Keyboard Inspector",
-      "description": "See key, code and modifiers for any keypress, plus app shortcuts",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "laptop-mockup",
-      "name": "Laptop Mockup",
-      "description": "Screenshot on a laptop screen",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "macos-window-frame",
-      "name": "macOS Window Frame",
-      "description": "Screenshot in a macOS window with traffic lights",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-to-pdf",
-      "name": "Markdown to PDF",
-      "description": "Print Markdown as a styled PDF (any language)",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "media-inspect",
-      "name": "Media Inspect",
-      "description": "ffprobe-backed media container and stream inspection",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "meme-generator",
-      "name": "Meme Generator",
-      "description": "Classic top and bottom text on any image",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "mesh-gradient-generator",
-      "name": "Mesh Gradient Generator",
-      "description": "Soft, blended multi-color gradients",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "mime-lookup",
@@ -2074,7 +1468,7 @@
         "developer",
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "mock-csv",
@@ -2085,7 +1479,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "mock-data-generator",
@@ -2096,7 +1490,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "mock-json",
@@ -2106,7 +1500,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "morse-code",
@@ -2116,17 +1510,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "mute-video",
-      "name": "Remove Audio from Video",
-      "description": "A silent copy of your video",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "nanoid-generator",
@@ -2136,7 +1520,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "neo-brutalism-generator",
@@ -2146,7 +1530,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "neumorphism-generator",
@@ -2156,7 +1540,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "noise-generator",
@@ -2166,18 +1550,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "noise-texture-generator",
-      "name": "Noise Texture Generator",
-      "description": "Grainy textures as PNG",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "normalize-audio",
@@ -2187,7 +1560,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "number-base-converter",
@@ -2197,7 +1570,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "octal-converter",
@@ -2207,17 +1580,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "og-image-maker",
-      "name": "Open Graph Image (1200×630)",
-      "description": "Link-preview images for websites and blogs",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "palette-generator",
@@ -2227,7 +1590,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pascal-case",
@@ -2237,7 +1600,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "passphrase-generator",
@@ -2247,7 +1610,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "password-generator",
@@ -2257,7 +1620,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "path-case",
@@ -2267,89 +1630,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pattern-generator",
-      "name": "Pattern Generator",
-      "description": "Dots, grids, stripes, waves, checks and geometric patterns",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-add-date",
-      "name": "Add Date to PDF",
-      "description": "Stamp today’s (or any) date on every page",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-annotate",
-      "name": "PDF Annotator",
-      "description": "Highlight, underline, draw and comment",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-attachments",
-      "name": "PDF Attachment Extractor",
-      "description": "List and save files embedded inside a PDF",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-bates",
-      "name": "Bates Numbering",
-      "description": "Sequential legal numbering like ACME-000001",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-booklet",
-      "name": "PDF Booklet Maker",
-      "description": "Impose pages for printing and folding into a booklet",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-change-password",
-      "name": "Change PDF Password",
-      "description": "Replace the password or permissions of a protected PDF",
-      "category": "pdf",
-      "categories": [
-        "pdf",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-color-space",
-      "name": "PDF Color Space Inspector",
-      "description": "Image color spaces (RGB, CMYK, gray) and annotation types",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-compare",
@@ -2359,37 +1640,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-compress",
-      "name": "Compress PDF",
-      "description": "Reduce PDF file size locally",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-crop",
-      "name": "Crop PDF",
-      "description": "Trim page margins, with automatic white-space detection",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-delete-blank",
-      "name": "Remove Pages by Range",
-      "description": "Drop page ranges like 2-4, 9",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-delete-pages",
@@ -2399,7 +1650,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-duplicate",
@@ -2409,17 +1660,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-editor",
-      "name": "PDF Editor",
-      "description": "Add text, images and signatures, fill forms, organize pages and redact PDFs",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-extract",
@@ -2429,7 +1670,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-extract-odd-even",
@@ -2439,48 +1680,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-flatten",
-      "name": "Flatten PDF Form",
-      "description": "Turn filled-in form fields into fixed page content",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-fonts",
-      "name": "PDF Font Inspector",
-      "description": "Which fonts are used, embedded or substituted",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-header-footer",
-      "name": "PDF Header & Footer",
-      "description": "Add file name, dates and page numbers to the top and bottom",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-images",
-      "name": "Extract PDF Images",
-      "description": "Save the images embedded inside a PDF",
-      "category": "images",
-      "categories": [
-        "images",
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-inspector",
@@ -2490,27 +1690,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-interleave",
-      "name": "Merge Front & Back Scans",
-      "description": "Interleave two PDFs: front 1, back 1, front 2…",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-margins",
-      "name": "Add Margins to PDF",
-      "description": "Add white space around pages for binding or notes",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-merge",
@@ -2520,27 +1700,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-n-up",
-      "name": "N-up PDF (Pages per Sheet)",
-      "description": "Put 2, 4, 6, 9 or 16 pages on each sheet to save paper",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-organizer",
-      "name": "Page Organizer",
-      "description": "Visual page grid for any document",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-page-counter",
@@ -2550,7 +1710,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-page-dimensions",
@@ -2560,27 +1720,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-page-numbers",
-      "name": "Add Page Numbers",
-      "description": "Number pages with your choice of format and position",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-presentation",
-      "name": "PDF Presentation Mode",
-      "description": "Full-screen slides with keyboard navigation",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-protect",
@@ -2591,7 +1731,7 @@
         "pdf",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-render",
@@ -2601,7 +1741,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-reorder",
@@ -2611,28 +1751,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-resize",
-      "name": "Resize PDF Pages",
-      "description": "Scale pages to A4, Letter, A3, A5 or Legal",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-restrict",
-      "name": "Restrict PDF Permissions",
-      "description": "Block copying, editing or printing without an open password",
-      "category": "pdf",
-      "categories": [
-        "pdf",
-        "security"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-reverse",
@@ -2642,7 +1761,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-rotate",
@@ -2652,27 +1771,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-screenshot",
-      "name": "PDF Screenshot",
-      "description": "Capture a region of a page as a crisp PNG",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-size-analyzer",
-      "name": "PDF Size Analyzer",
-      "description": "See what makes a PDF large: images, fonts, pages",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-split",
@@ -2682,27 +1781,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-structure",
-      "name": "PDF Structure Inspector",
-      "description": "Version, pages, fonts, attachments, color spaces and annotations",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-studio",
-      "name": "PDF Studio",
-      "description": "Organize, annotate, sign and watermark, all in one workspace",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-to-html",
@@ -2712,38 +1791,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-to-images",
-      "name": "PDF to Images",
-      "description": "Render pages to PNG or JPEG at any DPI",
-      "category": "images",
-      "categories": [
-        "images",
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-to-jpg",
-      "name": "PDF to JPG",
-      "description": "Render pages as JPEG images",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-to-png",
-      "name": "PDF to PNG",
-      "description": "Render pages as lossless PNG images",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-to-text",
@@ -2753,17 +1801,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-to-webp",
-      "name": "PDF to WebP",
-      "description": "Render pages as WebP images (where the browser supports it)",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-unlock",
@@ -2774,7 +1812,7 @@
         "pdf",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-validate",
@@ -2784,27 +1822,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-version",
-      "name": "PDF Version Checker",
-      "description": "PDF version, encryption, tagging and fast web view",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pdf-viewer",
-      "name": "PDF Viewer",
-      "description": "Fast, private PDF reading with zoom and search",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-watermark",
@@ -2814,7 +1832,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pdf-word-counter",
@@ -2824,7 +1842,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "percentile-calculator",
@@ -2834,37 +1852,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "phone-mockup",
-      "name": "Phone Mockup",
-      "description": "Screenshot inside a modern phone frame",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "photo-editor",
-      "name": "Photo Editor",
-      "description": "Crop, adjust, filter, annotate and layer photos",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "photo-to-sketch",
-      "name": "Photo to Pencil Sketch",
-      "description": "Turn a photo into a pencil drawing",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "pin-generator",
@@ -2874,29 +1862,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pixel-art-maker",
-      "name": "Pixelate Image",
-      "description": "Blocky pixel-art look for the whole image",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "placeholder-image",
-      "name": "Placeholder Image Generator",
-      "description": "Dummy images of any size as PNG, JPG, WebP or SVG",
-      "category": "images",
-      "categories": [
-        "images",
-        "developer",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "png-to-jpg",
@@ -2906,17 +1872,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "png-to-webp",
-      "name": "PNG to WebP",
-      "description": "Convert PNG images to WebP, one or many",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "posterize-image",
@@ -2926,17 +1882,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "pptx-to-pdf",
-      "name": "PowerPoint to PDF",
-      "description": "Convert PowerPoint slides (PPTX) to a PDF, one slide per page",
-      "category": "pdf",
-      "categories": [
-        "pdf"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "px-to-rem",
@@ -2947,7 +1893,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "query-string-builder",
@@ -2957,7 +1903,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "query-string-parser",
@@ -2967,7 +1913,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "random-base64",
@@ -2977,7 +1923,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "random-hex",
@@ -2987,18 +1933,7 @@
       "categories": [
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "random-string",
-      "name": "Random String Generator",
-      "description": "Random strings from any character set",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "security"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "regex-escape",
@@ -3008,7 +1943,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "regex-library",
@@ -3018,7 +1953,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "regex-match-extractor",
@@ -3028,7 +1963,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "regex-splitter",
@@ -3038,7 +1973,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "regex-tester",
@@ -3048,17 +1983,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "remove-background",
-      "name": "Remove Solid Background",
-      "description": "Make plain or white backgrounds transparent, logos, products, signatures",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "remove-metadata",
@@ -3069,17 +1994,7 @@
         "images",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "remove-silence",
-      "name": "Remove Silence",
-      "description": "Cut long pauses and trim silent starts and ends",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "remove-white-background",
@@ -3089,7 +2004,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "responsive-font-calculator",
@@ -3099,7 +2014,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "reverse-audio",
@@ -3109,7 +2024,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "rot13",
@@ -3119,7 +2034,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "rounded-corners",
@@ -3129,7 +2044,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "rsa-key-generator",
@@ -3140,17 +2055,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "screenshot-stitch-horizontal",
-      "name": "Stitch Images (Side by Side)",
-      "description": "Join images left to right",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "screenshot-stitch-vertical",
@@ -3160,17 +2065,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "screenshot-studio",
-      "name": "Screenshot Studio",
-      "description": "Frame screenshots with backgrounds, shadows and annotations",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "secret-generator",
@@ -3181,7 +2076,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "semver-calculator",
@@ -3191,7 +2086,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "semver-parser",
@@ -3201,7 +2096,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sentence-case",
@@ -3211,7 +2106,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sepia-filter",
@@ -3221,7 +2116,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sharpen-image",
@@ -3231,17 +2126,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "signature-extractor",
-      "name": "Signature Extractor",
-      "description": "Lift a handwritten signature off paper as a transparent PNG",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "slug-generator",
@@ -3251,7 +2136,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "snake-case",
@@ -3261,7 +2146,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "solarize-image",
@@ -3271,7 +2156,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "spacing-calculator",
@@ -3281,19 +2166,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "sprite-sheet-generator",
-      "name": "Sprite Sheet Generator",
-      "description": "Pack icons or frames into one PNG with CSS and JSON",
-      "category": "images",
-      "categories": [
-        "images",
-        "developer",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sql-formatter",
@@ -3303,7 +2176,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sql-in-clause",
@@ -3313,7 +2186,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sql-insert-generator",
@@ -3323,7 +2196,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "sql-minifier",
@@ -3333,18 +2206,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "ssh-key-generator",
-      "name": "SSH Key Generator",
-      "description": "id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "security"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "standard-deviation",
@@ -3354,7 +2216,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "statistics-calculator",
@@ -3364,17 +2226,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "stereo-to-mono",
-      "name": "Stereo ↔ Mono",
-      "description": "Mix to mono, duplicate to stereo, swap or extract channels",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "subnet-calculator",
@@ -3384,7 +2236,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "svg-inspector",
@@ -3394,7 +2246,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "svg-optimizer",
@@ -3404,39 +2256,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "svg-to-png",
-      "name": "SVG to PNG",
-      "description": "Rasterize SVG at any size",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "svg-tools",
-      "name": "SVG Viewer",
-      "description": "Preview and inspect SVG safely",
-      "category": "design",
-      "categories": [
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-favicon",
-      "name": "Letter / Emoji Favicon",
-      "description": "A favicon from a letter, initials or an emoji",
-      "category": "images",
-      "categories": [
-        "images",
-        "design"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "text-shadow-generator",
@@ -3446,7 +2266,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "text-to-pdf",
@@ -3456,7 +2276,7 @@
       "categories": [
         "pdf"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "threshold-image",
@@ -3466,7 +2286,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "title-case",
@@ -3476,7 +2296,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "toml-json",
@@ -3486,7 +2306,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "tone-generator",
@@ -3496,7 +2316,7 @@
       "categories": [
         "media"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "totp-generator",
@@ -3507,7 +2327,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "tsv-to-csv",
@@ -3517,7 +2337,7 @@
       "categories": [
         "data"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "type-scale",
@@ -3527,17 +2347,7 @@
       "categories": [
         "design"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "unicode-converter",
-      "name": "Unicode Escape Converter",
-      "description": "Text ⇄ \\u escapes, code points and back",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "unicode-inspector",
@@ -3547,7 +2357,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "url-cleaner",
@@ -3558,7 +2368,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "url-decoder",
@@ -3568,7 +2378,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "url-encoder",
@@ -3578,7 +2388,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "url-parser",
@@ -3588,7 +2398,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "user-agent",
@@ -3598,7 +2408,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "utm-builder",
@@ -3608,17 +2418,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "utm-cleaner",
-      "name": "UTM Cleaner",
-      "description": "Remove UTM campaign parameters from a link",
-      "category": "developer",
-      "categories": [
-        "developer"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "uuid-generator",
@@ -3629,117 +2429,7 @@
         "developer",
         "security"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "video-compress",
-      "name": "Compress Video",
-      "description": "Smaller video by lowering resolution and bitrate",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-converter",
-      "name": "Video Converter (WebM / MP4)",
-      "description": "Re-encode a video to WebM or MP4, whatever this browser can encode",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-crop",
-      "name": "Crop Video",
-      "description": "Crop to 1:1, 9:16, 4:5 or 16:9",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-frames",
-      "name": "Video Frame Extractor",
-      "description": "Save frames at any time or interval as images",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-inspector",
-      "name": "Video Metadata",
-      "description": "Duration, resolution and frame preview",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-resize",
-      "name": "Resize Video",
-      "description": "Scale a video down to any size",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-rotate",
-      "name": "Rotate / Flip Video",
-      "description": "Turn a sideways video upright or mirror it",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-speed",
-      "name": "Change Video Speed",
-      "description": "Speed up or slow down a video (audio pitch is kept)",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-thumbnails",
-      "name": "Video Thumbnails",
-      "description": "A grid of evenly spaced thumbnails from a video",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-to-gif",
-      "name": "Video to GIF",
-      "description": "Turn a short clip into an animated GIF",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "video-trim",
-      "name": "Trim Video",
-      "description": "Cut a clip out of a video and save it (re-encoded in real time)",
-      "category": "media",
-      "categories": [
-        "media"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "viewport-calculator",
@@ -3750,7 +2440,7 @@
         "developer",
         "design"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "vignette-effect",
@@ -3760,7 +2450,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "webp-to-jpg",
@@ -3770,7 +2460,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "webp-to-png",
@@ -3780,7 +2470,7 @@
       "categories": [
         "images"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "whitespace-visualizer",
@@ -3790,17 +2480,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
-    },
-    {
-      "id": "windows-window-frame",
-      "name": "Windows Window Frame",
-      "description": "Screenshot in a Windows-style title bar",
-      "category": "images",
-      "categories": [
-        "images"
-      ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "xml-formatter",
@@ -3810,7 +2490,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "xml-validator",
@@ -3820,7 +2500,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "yaml-formatter",
@@ -3830,7 +2510,7 @@
       "categories": [
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "yaml-json",
@@ -3841,7 +2521,7 @@
         "data",
         "developer"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "zip-browser",
@@ -3851,7 +2531,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "zip-create",
@@ -3861,7 +2541,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     },
     {
       "id": "zip-tool",
@@ -3871,7 +2551,7 @@
       "categories": [
         "files"
       ],
-      "status": "stub"
+      "status": "implemented"
     }
   ]
 }

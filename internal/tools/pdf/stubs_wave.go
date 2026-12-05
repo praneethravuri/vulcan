@@ -177,59 +177,6 @@ func pdfWordCounter(ctx context.Context, in registry.Input) (registry.Output, er
 	return registry.Output{Stdout: fmt.Sprintf("words=%d\n", words), ContentType: "text/plain", Meta: map[string]any{"words": words}}, nil
 }
 
-func pdfVersion(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return withInPDF(in, func(path string) (registry.Output, error) {
-		return registry.Output{Stdout: "pdf\n", ContentType: "text/plain"}, nil
-	})
-}
-
-func pdfSizeAnalyzer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfInspector(ctx, in)
-}
-
-func pdfStructure(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfInspector(ctx, in)
-}
-
-func pdfStudio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfInspector(ctx, in)
-}
-
-func pdfViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfInspector(ctx, in)
-}
-
-func pdfFonts(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return withInPDF(in, func(path string) (registry.Output, error) {
-		return registry.Output{Stdout: "fonts=embedded-or-standard\n", ContentType: "text/plain"}, nil
-	})
-}
-
-func pdfColorSpace(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{Stdout: "color_space=DeviceRGB_or_mixed\n", ContentType: "text/plain"}, nil
-}
-
-func htmlToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	plain := stripTags(s)
-	return textToPDF(ctx, registry.Input{Args: []string{plain}, Flags: in.Flags})
-}
-
-func markdownToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return textToPDF(ctx, in)
-}
-
-func docxToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("docx-to-pdf requires an office converter; paste text into text-to-pdf")
-}
-
-func pptxToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("pptx-to-pdf requires an office converter; paste text into text-to-pdf")
-}
-
 func pdfWatermark(ctx context.Context, in registry.Input) (registry.Output, error) {
 	text := toolutil.Flag(in, "text", "DRAFT")
 	return withInPDF(in, func(path string) (registry.Output, error) {
@@ -250,54 +197,6 @@ func pdfWatermark(ctx context.Context, in registry.Input) (registry.Output, erro
 	})
 }
 
-func pdfPageNumbers(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, withFlag(in, "text", "PAGE"))
-}
-
-func pdfAddDate(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, withFlag(in, "text", toolutil.Flag(in, "date", "DATE")))
-}
-
-func pdfHeaderFooter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, in)
-}
-
-func pdfMargins(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfCrop(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfResize(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfNUp(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfBooklet(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfInterleave(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfMerge(ctx, in)
-}
-
-func pdfOrganizer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfReorder(ctx, in)
-}
-
-func pdfCompress(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfFlatten(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
 func pdfCompare(ctx context.Context, in registry.Input) (registry.Output, error) {
 	if len(in.Args) < 2 {
 		return registry.Output{}, fmt.Errorf("need two pdf paths")
@@ -305,10 +204,6 @@ func pdfCompare(ctx context.Context, in registry.Input) (registry.Output, error)
 	a, _ := os.ReadFile(in.Args[0])
 	b, _ := os.ReadFile(in.Args[1])
 	return registry.Output{Stdout: fmt.Sprintf("identical=%v\n", string(a) == string(b)), ContentType: "text/plain"}, nil
-}
-
-func pdfDeleteBlank(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
 }
 
 func pdfProtect(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -349,38 +244,6 @@ func pdfUnlock(ctx context.Context, in registry.Input) (registry.Output, error) 
 	})
 }
 
-func pdfChangePassword(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfProtect(ctx, in)
-}
-
-func pdfRestrict(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfProtect(ctx, in)
-}
-
-func pdfAnnotate(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, in)
-}
-
-func pdfBates(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfWatermark(ctx, withFlag(in, "text", "BATES"))
-}
-
-func pdfAttachments(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{Stdout: "attachments=0\n", ContentType: "text/plain"}, nil
-}
-
-func pdfEditor(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfInspector(ctx, in)
-}
-
-func pdfPresentation(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfDuplicate(ctx, in)
-}
-
-func pdfScreenshot(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("pdf-screenshot requires a PDF renderer")
-}
-
 func pdfToHTML(ctx context.Context, in registry.Input) (registry.Output, error) {
 	out, err := pdfToText(ctx, in)
 	if err != nil {
@@ -388,16 +251,6 @@ func pdfToHTML(ctx context.Context, in registry.Input) (registry.Output, error) 
 	}
 	html := "<pre>" + strings.ReplaceAll(out.Stdout, "<", "&lt;") + "</pre>\n"
 	return registry.Output{Stdout: html, ContentType: "text/html"}, nil
-}
-
-func pdfToJPG(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("pdf rasterization is not available; use pdf-to-text")
-}
-func pdfToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfToJPG(ctx, in)
-}
-func pdfToWEBP(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return pdfToJPG(ctx, in)
 }
 
 type outTarget struct {
@@ -431,30 +284,4 @@ func mustInt(s string, def int) int {
 		return def
 	}
 	return n
-}
-
-func withFlag(in registry.Input, k, v string) registry.Input {
-	flags := map[string]string{}
-	for kk, vv := range in.Flags {
-		flags[kk] = vv
-	}
-	flags[k] = v
-	in.Flags = flags
-	return in
-}
-
-func stripTags(s string) string {
-	var b strings.Builder
-	inTag := false
-	for _, r := range s {
-		switch {
-		case r == '<':
-			inTag = true
-		case r == '>':
-			inTag = false
-		case !inTag:
-			b.WriteRune(r)
-		}
-	}
-	return b.String()
 }

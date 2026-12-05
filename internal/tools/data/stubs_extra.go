@@ -225,10 +225,6 @@ func csvChart(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
 }
 
-func csvStudio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return csvFormatter(ctx, in)
-}
-
 func csvMergeColumns(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
@@ -537,14 +533,6 @@ func jsonUnflatten(ctx context.Context, in registry.Input) (registry.Output, err
 	}
 	b, _ := json.MarshalIndent(root, "", "  ")
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
-}
-
-func jsonViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return jsonFormatter(ctx, in)
-}
-
-func jsonStudio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return jsonFormatter(ctx, in)
 }
 
 func mockCSV(ctx context.Context, in registry.Input) (registry.Output, error) {

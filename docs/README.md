@@ -5,12 +5,12 @@
 ## Run tools
 
 ```bash
-vu list --category text
+vu list --category data
 vu search json
 vu describe json-formatter
 vu run json-formatter '{"a":1}'
 echo '{"a":1}' | vu run json-minifier
-vu --json run character-counter "hello"
+vu --json run hash-generator --algo sha256 "hello"
 ```
 
 Use `--json` for a `vu.v1` envelope on stdout.
@@ -20,16 +20,16 @@ Binary outputs in JSON mode may set `meta.encoding=base64` with base64 in `data.
 
 | Category | Tools |
 | --- | ---: |
-| [data](data.md) | 42 |
-| [design](design.md) | 21 |
-| [developer](developer.md) | 105 |
-| [files](files.md) | 15 |
-| [images](images.md) | 96 |
-| [media](media.md) | 35 |
-| [pdf](pdf.md) | 57 |
-| [security](security.md) | 8 |
+| [data](data.md) | 39 |
+| [design](design.md) | 17 |
+| [developer](developer.md) | 93 |
+| [files](files.md) | 14 |
+| [images](images.md) | 45 |
+| [media](media.md) | 13 |
+| [pdf](pdf.md) | 22 |
+| [security](security.md) | 7 |
 
-Implemented tools documented: **379**.
+Implemented tools documented: **250**.
 
 ## Regenerating
 

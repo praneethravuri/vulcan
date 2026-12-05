@@ -58,6 +58,7 @@ def main() -> int:
             print(f"duplicate catalog id {tid}", file=sys.stderr)
             return 1
         seen.add(tid)
+        t["status"] = "implemented"
         cats = t.get("categories") or []
         for banned in ("business", "social", "utilities", "text"):
             if t.get("category") == banned or banned in cats:

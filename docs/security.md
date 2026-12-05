@@ -2,13 +2,12 @@
 
 Password, PIN, and token helpers that run locally.
 
-8 tools.
+7 tools.
 
 ## Contents
 
 - [`exif-remover`](#exif-remover)
 - [`exif-viewer`](#exif-viewer)
-- [`jwt-inspect`](#jwt-inspect)
 - [`passphrase-generator`](#passphrase-generator)
 - [`password-generator`](#password-generator)
 - [`pin-generator`](#pin-generator)
@@ -33,16 +32,6 @@ See exactly what your photos reveal.
 
 ```bash
 vu run exif-viewer
-```
-
-## `jwt-inspect`
-
-**Token Inspector**
-
-Check a JWT’s claims and expiry before using it.
-
-```bash
-vu run jwt-inspect
 ```
 
 ## `passphrase-generator`

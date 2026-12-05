@@ -2,7 +2,7 @@
 
 Convert and validate structured data formats.
 
-42 tools.
+39 tools.
 
 ## Contents
 
@@ -16,7 +16,6 @@ Convert and validate structured data formats.
 - [`csv-missing`](#csv-missing)
 - [`csv-sort-filter`](#csv-sort-filter)
 - [`csv-split-column`](#csv-split-column)
-- [`csv-studio`](#csv-studio)
 - [`csv-to-json`](#csv-to-json)
 - [`csv-to-sql`](#csv-to-sql)
 - [`csv-to-tsv`](#csv-to-tsv)
@@ -30,14 +29,12 @@ Convert and validate structured data formats.
 - [`json-path`](#json-path)
 - [`json-schema`](#json-schema)
 - [`json-sort-keys`](#json-sort-keys)
-- [`json-studio`](#json-studio)
 - [`json-to-csv`](#json-to-csv)
 - [`json-to-sql`](#json-to-sql)
 - [`json-to-typescript`](#json-to-typescript)
 - [`json-unescape`](#json-unescape)
 - [`json-unflatten`](#json-unflatten)
 - [`json-validator`](#json-validator)
-- [`json-viewer`](#json-viewer)
 - [`jsonl-json`](#jsonl-json)
 - [`jsonl-validator`](#jsonl-validator)
 - [`mock-csv`](#mock-csv)
@@ -147,16 +144,6 @@ Split one column into several by a delimiter.
 
 ```bash
 vu run csv-split-column
-```
-
-## `csv-studio`
-
-**CSV Studio**
-
-Explore, profile, clean, chart and export tabular data.
-
-```bash
-vu run csv-studio
 ```
 
 ## `csv-to-json`
@@ -289,16 +276,6 @@ Alphabetize keys at every level.
 vu run json-sort-keys
 ```
 
-## `json-studio`
-
-**JSON Studio**
-
-Format, validate, explore and convert JSON.
-
-```bash
-vu run json-studio
-```
-
 ## `json-to-csv`
 
 **JSON to CSV**
@@ -357,16 +334,6 @@ Find syntax errors with exact line and column.
 
 ```bash
 printf '%s' '{"a":1}' | vu run json-validator
-```
-
-## `json-viewer`
-
-**JSON Viewer**
-
-Collapsible tree view for large documents.
-
-```bash
-vu run json-viewer
 ```
 
 ## `jsonl-json`
