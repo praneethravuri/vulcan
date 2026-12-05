@@ -56,16 +56,17 @@ func jsonErrorHandler(w io.Writer, styles fang.Styles, err error) {
 
 func isCobraUsage(err error) bool {
 	s := strings.ToLower(err.Error())
+	if strings.Contains(s, "requires at least") && strings.Contains(s, "arg") && strings.Contains(s, "received") {
+		return true
+	}
 	needles := []string{
 		"flag needs an argument:",
 		"unknown flag:",
 		"unknown shorthand flag:",
 		"unknown command",
 		"invalid argument",
-		"requires at least",
 		"accepts ",
 		"required flag",
-		"only received",
 	}
 	for _, p := range needles {
 		if strings.Contains(s, p) {

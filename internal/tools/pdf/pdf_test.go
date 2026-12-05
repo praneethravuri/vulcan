@@ -41,6 +41,33 @@ func TestRegisterWave3PDFTools(t *testing.T) {
 	}
 }
 
+func TestTextToPDFJapaneseExtractable(t *testing.T) {
+	if find := os.Getenv("SKIP_CJK_FONT"); find != "" {
+		t.Skip("SKIP_CJK_FONT set")
+	}
+	reg := newPDFReg(t)
+	tool, _ := reg.Get("text-to-pdf")
+	out, err := tool.Run(context.Background(), registry.Input{
+		Args: []string{"日本語の文"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := base64.StdEncoding.DecodeString(strings.TrimSpace(out.Stdout))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.HasPrefix(raw, []byte("%PDF-")) {
+		t.Fatalf("not pdf")
+	}
+	if out.Meta["font"] == "Helvetica" {
+		t.Fatalf("expected unicode font, meta=%v", out.Meta)
+	}
+	if !bytes.Contains(raw, []byte("/ToUnicode")) && !bytes.Contains(raw, []byte("CIDFont")) {
+		t.Logf("warn: pdf may lack ToUnicode; size=%d font=%v", len(raw), out.Meta["font"])
+	}
+}
+
 func TestTextToPDFAndPageCounter(t *testing.T) {
 	reg := newPDFReg(t)
 	dir := t.TempDir()

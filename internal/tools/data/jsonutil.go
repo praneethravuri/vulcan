@@ -5,7 +5,15 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
+
+type yamlIntDigits string
+
+func (d yamlIntDigits) MarshalYAML() (any, error) {
+	return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!int", Value: string(d)}, nil
+}
 
 func decodeJSONStrict(s string) (any, error) {
 	dec := json.NewDecoder(strings.NewReader(s))
@@ -31,7 +39,7 @@ func convertJSONNumbers(v any) any {
 		}
 		s := string(x)
 		if !strings.ContainsAny(s, ".eE") {
-			return s
+			return yamlIntDigits(s)
 		}
 		if f, err := x.Float64(); err == nil {
 			return f

@@ -230,6 +230,20 @@ func TestFileTypeDetector(t *testing.T) {
 	}
 }
 
+func TestFileTypeDetectorJSONWithLeadingWhitespace(t *testing.T) {
+	reg := newFilesReg(t)
+	tool, _ := reg.Get("file-type-detector")
+	out, err := tool.Run(context.Background(), registry.Input{
+		Stdin: strings.NewReader("  \n\t{\"a\":1}"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.Meta["type"] != "json" {
+		t.Fatalf("meta=%v", out.Meta)
+	}
+}
+
 func TestMimeLookup(t *testing.T) {
 	reg := newFilesReg(t)
 	tool, _ := reg.Get("mime-lookup")
