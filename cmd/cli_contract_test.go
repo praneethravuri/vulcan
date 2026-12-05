@@ -34,7 +34,7 @@ func TestDescribeUnknownExitsError(t *testing.T) {
 	}
 }
 
-func TestStubJSONNoFangStderr(t *testing.T) {
+func TestJSONRunErrorNoFangStderr(t *testing.T) {
 	bin := buildTestBinary(t)
 	c := exec.Command(bin, "--json", "run", "image-border")
 	var stdout, stderr bytes.Buffer
@@ -42,7 +42,7 @@ func TestStubJSONNoFangStderr(t *testing.T) {
 	c.Stderr = &stderr
 	err := c.Run()
 	if err == nil {
-		t.Fatal("expected stub failure")
+		t.Fatal("expected missing-input failure")
 	}
 	if stderr.Len() != 0 {
 		t.Fatalf("stderr should be empty in json mode, got %q", stderr.String())
@@ -51,7 +51,7 @@ func TestStubJSONNoFangStderr(t *testing.T) {
 	if err := json.Unmarshal(stdout.Bytes(), &env); err != nil {
 		t.Fatalf("json: %v\n%s", err, stdout.String())
 	}
-	if env.OK || env.Error == nil || env.Error.Code != "stub" {
+	if env.OK || env.Error == nil || env.Error.Code == "stub" {
 		t.Fatalf("envelope=%+v", env)
 	}
 }
