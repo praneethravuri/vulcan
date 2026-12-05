@@ -72,7 +72,7 @@ Binary tool output in JSON mode may set `meta.encoding=base64` and put base64 in
 | 0 | Done | CLI scaffold, registry, meta commands |
 | 1 | Done | Text, Data, Developer, Utilities, Security |
 | 2 | Done | Images (stdlib `image`) |
-| 3 | Next | PDF, file archives |
+| 3 | Done | PDF (`pdfcpu`), file archives (stdlib) |
 | 4 | Later | Media (audio/video; often ffmpeg) |
 
 ### Wave 1 (implemented)
@@ -91,6 +91,14 @@ Binary tool output in JSON mode may set `meta.encoding=base64` and put base64 in
 
 Image I/O: `--in` / stdin in, `--out` file or base64 `stdout` with `meta.encoding=base64`. `image-convert` supports png|jpeg|gif only.
 
+### Wave 3 (implemented)
+
+Files (stdlib): `zip-create`, `zip-browser`, `zip-tool`, `file-hash`, `file-compare`, `file-type-detector`, `mime-lookup`.
+
+PDF (`github.com/pdfcpu/pdfcpu`): `pdf-merge`, `pdf-split`, `pdf-page-counter`, `pdf-to-text`, `text-to-pdf`, `images-to-pdf`.
+
+Path I/O: prefer `vu run pdf-merge a.pdf b.pdf --out out.pdf`. Binary JSON stdout uses `meta.encoding=base64`. `pdf-to-text` extracts content-stream literal/hex strings only (not a full Unicode text extract). `pdf-split` writes into `--out` with `--span` pages per file.
+
 ## Layout
 
 Each implemented tool lives in its own Go file under `internal/tools/<category>/`. Shared helpers stay in sibling files such as `register.go`, `jsonutil.go`, or `image_io.go`.
@@ -103,6 +111,8 @@ internal/tools/
   utilities/bytes_converter.go
   security/password_generator.go
   images/image_resize.go
+  files/zip_create.go
+  pdf/pdf_merge.go
 ```
 
 ## Contract notes
@@ -113,6 +123,8 @@ internal/tools/
 - `yaml-json` rejects multi-document YAML.
 - `csv-to-json` rejects duplicate headers.
 - JSON number tools keep integer digits beyond float64 precision via `json.Number`.
+- `file-hash` supports sha1|sha256|sha384|sha512 only (no silent algo fallback).
+- `zip-tool` requires `--out` as an extract directory.
 
 ## Develop
 

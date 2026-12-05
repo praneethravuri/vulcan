@@ -15,17 +15,24 @@ func newListCmd(reg *registry.Registry) *cobra.Command {
 		Use:   "list",
 		Short: "List catalogued tools",
 		RunE: func(cmd *cobra.Command, _ []string) error {
+			jsonOut, _ := cmd.Flags().GetBool("json")
 			opts := registry.ListOptions{Category: category}
 			if status != "" {
 				opts.Status = registry.Status(status)
 				if opts.Status != registry.StatusImplemented && opts.Status != registry.StatusStub {
-					return fmt.Errorf("status must be implemented or stub")
+					err := fmt.Errorf("status must be implemented or stub")
+					if jsonOut {
+						_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
+							Code:    "usage",
+							Message: err.Error(),
+						})
+					}
+					return err
 				}
 			}
 			items := reg.List(opts)
 			total, implemented := reg.Count()
 
-			jsonOut, _ := cmd.Flags().GetBool("json")
 			if jsonOut {
 				return output.WriteOK(cmd.OutOrStdout(), map[string]any{
 					"count":       len(items),
