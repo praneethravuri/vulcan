@@ -11,20 +11,20 @@ import (
 )
 
 var mimeToExt = map[string][]string{
-	"image/png":         {".png"},
-	"image/jpeg":        {".jpg", ".jpeg"},
-	"image/gif":         {".gif"},
-	"image/webp":        {".webp"},
-	"application/pdf":   {".pdf"},
-	"application/zip":   {".zip"},
-	"application/json":  {".json"},
-	"application/gzip":  {".gz"},
-	"text/plain":        {".txt"},
-	"text/html":         {".html", ".htm"},
-	"text/css":          {".css"},
-	"text/javascript":   {".js"},
-	"application/xml":   {".xml"},
-	"text/csv":          {".csv"},
+	"image/png":        {".png"},
+	"image/jpeg":       {".jpg", ".jpeg"},
+	"image/gif":        {".gif"},
+	"image/webp":       {".webp"},
+	"application/pdf":  {".pdf"},
+	"application/zip":  {".zip"},
+	"application/json": {".json"},
+	"application/gzip": {".gz"},
+	"text/plain":       {".txt"},
+	"text/html":        {".html", ".htm"},
+	"text/css":         {".css"},
+	"text/javascript":  {".js"},
+	"application/xml":  {".xml"},
+	"text/csv":         {".csv"},
 }
 
 func mimeLookup(ctx context.Context, in registry.Input) (registry.Output, error) {

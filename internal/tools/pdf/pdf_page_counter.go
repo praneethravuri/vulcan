@@ -51,9 +51,9 @@ func pdfPageCounter(ctx context.Context, in registry.Input) (registry.Output, er
 		Stdout:      b.String(),
 		ContentType: "text/plain",
 		Meta: map[string]any{
-			"pages":      n,
-			"page_dims":  pages,
-			"path":       inPath,
+			"pages":     n,
+			"page_dims": pages,
+			"path":      inPath,
 		},
 	}, nil
 }
