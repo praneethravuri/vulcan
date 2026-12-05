@@ -1,6 +1,6 @@
 # Vulcan documentation
 
-`vu` is the Vulcan CLI. This directory documents every catalogued tool by category.
+`vu` is the Vulcan CLI. Each category page lists every tool in that category with a short description and an example.
 
 ## Run tools
 
@@ -34,8 +34,6 @@ Binary outputs in JSON mode may set `meta.encoding=base64` with base64 in `data.
 | [utilities](utilities.md) | 81 | 6 |
 
 Catalog size: **547** tools. Implemented: **67**.
-
-Tool pages live under [`tools/`](tools/).
 
 ## Regenerating
 
