@@ -1,218 +1,184 @@
 # Social
 
-Social and content helpers. Most entries are still stubs.
+Social and content formatting helpers.
 
-16 tools in the catalog. 0 implemented.
-
-Implemented tools are listed first.
+16 tools.
 
 ## Contents
 
-- [`caption-formatter`](#caption-formatter) (stub)
-- [`hashtag-formatter`](#hashtag-formatter) (stub)
-- [`instagram-post-image`](#instagram-post-image) (stub)
-- [`instagram-story-image`](#instagram-story-image) (stub)
-- [`line-break-formatter`](#line-break-formatter) (stub)
-- [`linkedin-banner-image`](#linkedin-banner-image) (stub)
-- [`linkedin-post-image`](#linkedin-post-image) (stub)
-- [`profile-picture-maker`](#profile-picture-maker) (stub)
-- [`social-character-counter`](#social-character-counter) (stub)
-- [`social-image-maker`](#social-image-maker) (stub)
-- [`social-image-resizer`](#social-image-resizer) (stub)
-- [`thread-splitter`](#thread-splitter) (stub)
-- [`x-header-image`](#x-header-image) (stub)
-- [`x-post-image`](#x-post-image) (stub)
-- [`youtube-banner-image`](#youtube-banner-image) (stub)
-- [`youtube-thumbnail-image`](#youtube-thumbnail-image) (stub)
+- [`caption-formatter`](#caption-formatter)
+- [`hashtag-formatter`](#hashtag-formatter)
+- [`instagram-post-image`](#instagram-post-image)
+- [`instagram-story-image`](#instagram-story-image)
+- [`line-break-formatter`](#line-break-formatter)
+- [`linkedin-banner-image`](#linkedin-banner-image)
+- [`linkedin-post-image`](#linkedin-post-image)
+- [`profile-picture-maker`](#profile-picture-maker)
+- [`social-character-counter`](#social-character-counter)
+- [`social-image-maker`](#social-image-maker)
+- [`social-image-resizer`](#social-image-resizer)
+- [`thread-splitter`](#thread-splitter)
+- [`x-header-image`](#x-header-image)
+- [`x-post-image`](#x-post-image)
+- [`youtube-banner-image`](#youtube-banner-image)
+- [`youtube-thumbnail-image`](#youtube-thumbnail-image)
 
 ## `caption-formatter`
 
-**Caption Formatter** (stub)
+**Caption Formatter**
 
 Instagram-safe line breaks and tidy hashtags.
 
 ```bash
-vu --json run caption-formatter
+vu run caption-formatter
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `hashtag-formatter`
 
-**Hashtag Formatter** (stub)
+**Hashtag Formatter**
 
 Turn words into clean, unique #CamelCase hashtags.
 
 ```bash
-vu --json run hashtag-formatter
+vu run hashtag-formatter
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `instagram-post-image`
 
-**Instagram Post (1080×1080)** (stub)
+**Instagram Post (1080×1080)**
 
 Square posts.
 
 ```bash
-vu --json run instagram-post-image
+vu run instagram-post-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `instagram-story-image`
 
-**Instagram Story (1080×1920)** (stub)
+**Instagram Story (1080×1920)**
 
 Stories and Reels covers with safe areas.
 
 ```bash
-vu --json run instagram-story-image
+vu run instagram-story-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `line-break-formatter`
 
-**Line Break Formatter** (stub)
+**Line Break Formatter**
 
 Keep blank lines in Instagram and LinkedIn posts.
 
 ```bash
-vu --json run line-break-formatter
+vu run line-break-formatter
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `linkedin-banner-image`
 
-**LinkedIn Banner (1584×396)** (stub)
+**LinkedIn Banner (1584×396)**
 
 Profile background banner.
 
 ```bash
-vu --json run linkedin-banner-image
+vu run linkedin-banner-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `linkedin-post-image`
 
-**LinkedIn Post (1200×627)** (stub)
+**LinkedIn Post (1200×627)**
 
 Feed images and article covers.
 
 ```bash
-vu --json run linkedin-post-image
+vu run linkedin-post-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `profile-picture-maker`
 
-**Profile Picture Maker** (stub)
+**Profile Picture Maker**
 
 Square or round avatars from any photo.
 
 ```bash
-vu --json run profile-picture-maker
+vu run profile-picture-maker
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `social-character-counter`
 
-**Social Character Counter** (stub)
+**Social Character Counter**
 
 Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS.
 
 ```bash
-vu --json run social-character-counter
+vu run social-character-counter
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `social-image-maker`
 
-**Social Image Maker** (stub)
+**Social Image Maker**
 
 Post images for every platform, photo, background, headline.
 
 ```bash
-vu --json run social-image-maker
+vu run social-image-maker
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `social-image-resizer`
 
-**Social Image Resizer** (stub)
+**Social Image Resizer**
 
 Fit a photo to any platform size with safe areas.
 
 ```bash
-vu --json run social-image-resizer
+vu run social-image-resizer
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `thread-splitter`
 
-**Thread Splitter** (stub)
+**Thread Splitter**
 
 Split long text into numbered posts for X, Threads, Bluesky or Mastodon.
 
 ```bash
-vu --json run thread-splitter
+vu run thread-splitter
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `x-header-image`
 
-**X / Twitter Header (1500×500)** (stub)
+**X / Twitter Header (1500×500)**
 
 Profile header with avatar overlap guide.
 
 ```bash
-vu --json run x-header-image
+vu run x-header-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `x-post-image`
 
-**X / Twitter Post Image (1600×900)** (stub)
+**X / Twitter Post Image (1600×900)**
 
 In-feed images that don’t get cropped.
 
 ```bash
-vu --json run x-post-image
+vu run x-post-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `youtube-banner-image`
 
-**YouTube Banner (2560×1440)** (stub)
+**YouTube Banner (2560×1440)**
 
 Channel art with the TV/desktop/mobile safe area.
 
 ```bash
-vu --json run youtube-banner-image
+vu run youtube-banner-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `youtube-thumbnail-image`
 
-**YouTube Thumbnail (1280×720)** (stub)
+**YouTube Thumbnail (1280×720)**
 
 Bold thumbnails with big readable text.
 
 ```bash
-vu --json run youtube-thumbnail-image
+vu run youtube-thumbnail-image
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.

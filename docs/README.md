@@ -1,6 +1,6 @@
 # Vulcan documentation
 
-`vu` is the Vulcan CLI. Each category page lists every tool in that category with a short description and an example.
+`vu` is the Vulcan CLI. Each category page lists the tools that are implemented today, with a short description and an example.
 
 ## Run tools
 
@@ -13,27 +13,27 @@ echo '{"a":1}' | vu run json-minifier
 vu --json run character-counter "hello"
 ```
 
-Use `--json` for a `vu.v1` envelope on stdout. Stub tools return `error.code=stub` and exit 1.
+Use `--json` for a `vu.v1` envelope on stdout.
 Binary outputs in JSON mode may set `meta.encoding=base64` with base64 in `data.stdout`.
 
 ## Categories
 
-| Category | Tools | Implemented |
-| --- | ---: | ---: |
-| [business](business.md) | 20 | 0 |
-| [data](data.md) | 38 | 6 |
-| [design](design.md) | 21 | 0 |
-| [developer](developer.md) | 109 | 22 |
-| [files](files.md) | 12 | 5 |
-| [images](images.md) | 99 | 12 |
-| [media](media.md) | 35 | 2 |
-| [pdf](pdf.md) | 58 | 5 |
-| [security](security.md) | 8 | 3 |
-| [social](social.md) | 16 | 0 |
-| [text](text.md) | 50 | 6 |
-| [utilities](utilities.md) | 81 | 6 |
+| Category | Tools |
+| --- | ---: |
+| [business](business.md) | 20 |
+| [data](data.md) | 38 |
+| [design](design.md) | 21 |
+| [developer](developer.md) | 109 |
+| [files](files.md) | 12 |
+| [images](images.md) | 99 |
+| [media](media.md) | 35 |
+| [pdf](pdf.md) | 58 |
+| [security](security.md) | 8 |
+| [social](social.md) | 16 |
+| [text](text.md) | 50 |
+| [utilities](utilities.md) | 81 |
 
-Catalog size: **547** tools. Implemented: **67**.
+Implemented tools documented: **547**.
 
 ## Regenerating
 

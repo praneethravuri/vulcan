@@ -1,270 +1,228 @@
 # Business
 
-Business and finance helpers. Most entries are still stubs.
+Business and finance calculators and document helpers.
 
-20 tools in the catalog. 0 implemented.
-
-Implemented tools are listed first.
+20 tools.
 
 ## Contents
 
-- [`bill-generator`](#bill-generator) (stub)
-- [`break-even-calculator`](#break-even-calculator) (stub)
-- [`commission-calculator`](#commission-calculator) (stub)
-- [`conversion-rate`](#conversion-rate) (stub)
-- [`cpc-calculator`](#cpc-calculator) (stub)
-- [`cpm-calculator`](#cpm-calculator) (stub)
-- [`credit-note`](#credit-note) (stub)
-- [`ctr-calculator`](#ctr-calculator) (stub)
-- [`expense-report`](#expense-report) (stub)
-- [`invoice-generator`](#invoice-generator) (stub)
-- [`invoice-hours`](#invoice-hours) (stub)
-- [`markup-calculator`](#markup-calculator) (stub)
-- [`packing-slip`](#packing-slip) (stub)
-- [`profit-margin`](#profit-margin) (stub)
-- [`proforma-invoice`](#proforma-invoice) (stub)
-- [`purchase-order`](#purchase-order) (stub)
-- [`quote-generator`](#quote-generator) (stub)
-- [`receipt-generator`](#receipt-generator) (stub)
-- [`revenue-calculator`](#revenue-calculator) (stub)
-- [`roas-calculator`](#roas-calculator) (stub)
+- [`bill-generator`](#bill-generator)
+- [`break-even-calculator`](#break-even-calculator)
+- [`commission-calculator`](#commission-calculator)
+- [`conversion-rate`](#conversion-rate)
+- [`cpc-calculator`](#cpc-calculator)
+- [`cpm-calculator`](#cpm-calculator)
+- [`credit-note`](#credit-note)
+- [`ctr-calculator`](#ctr-calculator)
+- [`expense-report`](#expense-report)
+- [`invoice-generator`](#invoice-generator)
+- [`invoice-hours`](#invoice-hours)
+- [`markup-calculator`](#markup-calculator)
+- [`packing-slip`](#packing-slip)
+- [`profit-margin`](#profit-margin)
+- [`proforma-invoice`](#proforma-invoice)
+- [`purchase-order`](#purchase-order)
+- [`quote-generator`](#quote-generator)
+- [`receipt-generator`](#receipt-generator)
+- [`revenue-calculator`](#revenue-calculator)
+- [`roas-calculator`](#roas-calculator)
 
 ## `bill-generator`
 
-**Simple Bill Generator** (stub)
+**Simple Bill Generator**
 
 A quick bill for a customer.
 
 ```bash
-vu --json run bill-generator
+vu run bill-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `break-even-calculator`
 
-**Break-even Calculator** (stub)
+**Break-even Calculator**
 
 Units and revenue needed to cover costs.
 
 ```bash
-vu --json run break-even-calculator
+vu run break-even-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `commission-calculator`
 
-**Commission Calculator** (stub)
+**Commission Calculator**
 
 Sales commission and total earnings.
 
 ```bash
-vu --json run commission-calculator
+vu run commission-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `conversion-rate`
 
-**Conversion Rate Calculator** (stub)
+**Conversion Rate Calculator**
 
 Conversions as a share of visitors.
 
 ```bash
-vu --json run conversion-rate
+vu run conversion-rate
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `cpc-calculator`
 
-**CPC Calculator** (stub)
+**CPC Calculator**
 
 Cost per click.
 
 ```bash
-vu --json run cpc-calculator
+vu run cpc-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `cpm-calculator`
 
-**CPM Calculator** (stub)
+**CPM Calculator**
 
 Cost per thousand impressions.
 
 ```bash
-vu --json run cpm-calculator
+vu run cpm-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `credit-note`
 
-**Credit Note** (stub)
+**Credit Note**
 
 Credit notes for refunds and invoice corrections.
 
 ```bash
-vu --json run credit-note
+vu run credit-note
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `ctr-calculator`
 
-**CTR Calculator** (stub)
+**CTR Calculator**
 
 Click-through rate from impressions and clicks.
 
 ```bash
-vu --json run ctr-calculator
+vu run ctr-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `expense-report`
 
-**Expense Report** (stub)
+**Expense Report**
 
 Itemized expenses for reimbursement.
 
 ```bash
-vu --json run expense-report
+vu run expense-report
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `invoice-generator`
 
-**Invoice Generator** (stub)
+**Invoice Generator**
 
 Professional invoices with line items, tax and discounts, saved as PDF.
 
 ```bash
-vu --json run invoice-generator
+vu run invoice-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `invoice-hours`
 
-**Timesheet to Invoice** (stub)
+**Timesheet to Invoice**
 
 Turn hours × rate into an invoice.
 
 ```bash
-vu --json run invoice-hours
+vu run invoice-hours
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `markup-calculator`
 
-**Markup Calculator** (stub)
+**Markup Calculator**
 
 Selling price from cost and markup.
 
 ```bash
-vu --json run markup-calculator
+vu run markup-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `packing-slip`
 
-**Packing Slip** (stub)
+**Packing Slip**
 
 Shipment contents without prices.
 
 ```bash
-vu --json run packing-slip
+vu run packing-slip
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `profit-margin`
 
-**Profit Margin Calculator** (stub)
+**Profit Margin Calculator**
 
 Margin, markup and profit from cost and price.
 
 ```bash
-vu --json run profit-margin
+vu run profit-margin
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `proforma-invoice`
 
-**Proforma Invoice** (stub)
+**Proforma Invoice**
 
 A preliminary invoice for quotes and customs.
 
 ```bash
-vu --json run proforma-invoice
+vu run proforma-invoice
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `purchase-order`
 
-**Purchase Order Generator** (stub)
+**Purchase Order Generator**
 
 Purchase orders to send to suppliers.
 
 ```bash
-vu --json run purchase-order
+vu run purchase-order
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `quote-generator`
 
-**Quote / Estimate Generator** (stub)
+**Quote / Estimate Generator**
 
 Price quotes with validity dates.
 
 ```bash
-vu --json run quote-generator
+vu run quote-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `receipt-generator`
 
-**Receipt Generator** (stub)
+**Receipt Generator**
 
 Payment receipts as printable PDFs.
 
 ```bash
-vu --json run receipt-generator
+vu run receipt-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `revenue-calculator`
 
-**Revenue Calculator** (stub)
+**Revenue Calculator**
 
 Revenue now and projected with monthly growth.
 
 ```bash
-vu --json run revenue-calculator
+vu run revenue-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `roas-calculator`
 
-**ROAS Calculator** (stub)
+**ROAS Calculator**
 
 Return on ad spend.
 
 ```bash
-vu --json run roas-calculator
+vu run roas-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.

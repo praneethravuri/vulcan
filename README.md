@@ -1,8 +1,8 @@
 # Vulcan
 
-Vulcan is a Go CLI named `vu`. It runs a large catalog of local utility tools for people, scripts, and AI agents.
+Vulcan is a Go CLI named `vu`. It runs local utility tools for people, scripts, and AI agents.
 
-Every tool has a stable kebab-case id such as `json-formatter` or `image-compress`. The registry lists all catalogued tools. Tools that are not implemented yet return a structured stub error instead of doing nothing.
+Every tool has a stable kebab-case id such as `json-formatter` or `image-compress`. The docs list only tools that are implemented and runnable today.
 
 Full tool reference: [docs/README.md](docs/README.md).
 
@@ -38,7 +38,6 @@ For agents and scripts, pass `--json` to get a `vu.v1` envelope on stdout:
 vu list --json
 vu describe hash-generator --json
 vu --json run character-counter "hello"
-vu --json run image-border
 ```
 
-See [docs/README.md](docs/README.md) for categories, each tool page, and copy-paste examples.
+See [docs/README.md](docs/README.md) for categories, each implemented tool, and copy-paste examples.

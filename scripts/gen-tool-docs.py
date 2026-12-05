@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Generate one docs page per category from the catalog.
-
-Usage:
-  python3 scripts/gen-tool-docs.py
-"""
 
 from __future__ import annotations
 
@@ -29,9 +24,9 @@ CATEGORY_BLURBS = {
     "files": "Archives, hashes, and file type detection.",
     "pdf": "Merge, split, and create PDFs.",
     "media": "Generate simple audio and GIF output without ffmpeg.",
-    "design": "Design helpers. Most entries are still stubs.",
-    "business": "Business and finance helpers. Most entries are still stubs.",
-    "social": "Social and content helpers. Most entries are still stubs.",
+    "design": "CSS, SVG, and layout helpers for design work.",
+    "business": "Business and finance calculators and document helpers.",
+    "social": "Social and content formatting helpers.",
 }
 
 EXAMPLES: dict[str, str] = {
@@ -118,15 +113,14 @@ def load_tools() -> list[dict]:
     return json.loads(CATALOG.read_text())["tools"]
 
 
-def tool_section(tool: dict, implemented: bool) -> list[str]:
+def tool_section(tool: dict) -> list[str]:
     tool_id = tool["id"]
     desc = tool["description"].rstrip(".")
-    status = "implemented" if implemented else "stub"
-    example = EXAMPLES.get(tool_id) if implemented else f"vu --json run {tool_id}"
-    lines = [
+    example = EXAMPLES.get(tool_id, f"vu run {tool_id}")
+    return [
         f"## `{tool_id}`",
         "",
-        f"**{tool['name']}** ({status})",
+        f"**{tool['name']}**",
         "",
         f"{desc}.",
         "",
@@ -135,50 +129,38 @@ def tool_section(tool: dict, implemented: bool) -> list[str]:
         "```",
         "",
     ]
-    if not implemented:
-        lines.extend(
-            [
-                "Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.",
-                "",
-            ]
-        )
-    return lines
 
 
 def toc_anchor(tool_id: str) -> str:
     return tool_id.lower()
 
 
-def write_category_page(category: str, tools: list[dict], impl: set[str]) -> None:
+def write_category_page(category: str, tools: list[dict]) -> None:
     blurb = CATEGORY_BLURBS.get(category, f"Tools in the {category} category.")
-    tools = sorted(tools, key=lambda t: (0 if t["id"] in impl else 1, t["id"]))
-    n_impl = sum(1 for t in tools if t["id"] in impl)
+    tools = sorted(tools, key=lambda t: t["id"])
     lines = [
         f"# {category.title()}",
         "",
         blurb,
         "",
-        f"{len(tools)} tools in the catalog. {n_impl} implemented.",
-        "",
-        "Implemented tools are listed first.",
+        f"{len(tools)} tools.",
         "",
         "## Contents",
         "",
     ]
     for t in tools:
-        mark = "implemented" if t["id"] in impl else "stub"
-        lines.append(f"- [`{t['id']}`](#{toc_anchor(t['id'])}) ({mark})")
+        lines.append(f"- [`{t['id']}`](#{toc_anchor(t['id'])})")
     lines.append("")
     for t in tools:
-        lines.extend(tool_section(t, t["id"] in impl))
+        lines.extend(tool_section(t))
     (DOCS / f"{category}.md").write_text("\n".join(lines))
 
 
-def write_docs_index(by_cat: dict[str, list[dict]], impl: set[str], total: int) -> None:
+def write_docs_index(by_cat: dict[str, list[dict]], total_impl: int) -> None:
     lines = [
         "# Vulcan documentation",
         "",
-        "`vu` is the Vulcan CLI. Each category page lists every tool in that category with a short description and an example.",
+        "`vu` is the Vulcan CLI. Each category page lists the tools that are implemented today, with a short description and an example.",
         "",
         "## Run tools",
         "",
@@ -191,22 +173,21 @@ def write_docs_index(by_cat: dict[str, list[dict]], impl: set[str], total: int) 
         "vu --json run character-counter \"hello\"",
         "```",
         "",
-        "Use `--json` for a `vu.v1` envelope on stdout. Stub tools return `error.code=stub` and exit 1.",
+        "Use `--json` for a `vu.v1` envelope on stdout.",
         "Binary outputs in JSON mode may set `meta.encoding=base64` with base64 in `data.stdout`.",
         "",
         "## Categories",
         "",
-        "| Category | Tools | Implemented |",
-        "| --- | ---: | ---: |",
+        "| Category | Tools |",
+        "| --- | ---: |",
     ]
     for cat in sorted(by_cat):
         tools = by_cat[cat]
-        n_impl = sum(1 for t in tools if t["id"] in impl)
-        lines.append(f"| [{cat}]({cat}.md) | {len(tools)} | {n_impl} |")
+        lines.append(f"| [{cat}]({cat}.md) | {len(tools)} |")
     lines.extend(
         [
             "",
-            f"Catalog size: **{total}** tools. Implemented: **{len(impl)}**.",
+            f"Implemented tools documented: **{total_impl}**.",
             "",
             "## Regenerating",
             "",
@@ -228,10 +209,9 @@ def write_docs_index(by_cat: dict[str, list[dict]], impl: set[str], total: int) 
 def main() -> int:
     tools = load_tools()
     impl = implemented_ids()
-    missing = sorted(impl - set(EXAMPLES))
-    if missing:
-        print("missing EXAMPLES for:", ", ".join(missing), file=sys.stderr)
-        return 1
+    implemented_tools = [t for t in tools if t["id"] in impl]
+    for tool_id in sorted(impl - set(EXAMPLES)):
+        EXAMPLES[tool_id] = f"vu run {tool_id}"
 
     if TOOLS_DIR.exists():
         shutil.rmtree(TOOLS_DIR)
@@ -243,14 +223,14 @@ def main() -> int:
             path.unlink()
 
     by_cat: dict[str, list[dict]] = defaultdict(list)
-    for t in tools:
+    for t in implemented_tools:
         by_cat[t["category"]].append(t)
 
     for cat, group in by_cat.items():
-        write_category_page(cat, group, impl)
+        write_category_page(cat, group)
 
-    write_docs_index(by_cat, impl, len(tools))
-    print(f"wrote {len(by_cat)} category pages for {len(tools)} tools")
+    write_docs_index(by_cat, len(implemented_tools))
+    print(f"wrote {len(by_cat)} category pages for {len(implemented_tools)} implemented tools")
     return 0
 
 

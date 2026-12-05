@@ -55,7 +55,7 @@ func TestHelpAndListJSON(t *testing.T) {
 	}
 }
 
-func TestStubRunJSON(t *testing.T) {
+func TestImplementedRunJSONError(t *testing.T) {
 	root, _, err := cmd.NewRoot()
 	if err != nil {
 		t.Fatal(err)
@@ -66,13 +66,13 @@ func TestStubRunJSON(t *testing.T) {
 	root.SetArgs([]string{"--json", "run", "image-border"})
 	err = root.Execute()
 	if err == nil {
-		t.Fatal("expected stub error")
+		t.Fatal("expected missing-input error")
 	}
 	var env output.Envelope
 	if err := json.Unmarshal(buf.Bytes(), &env); err != nil {
 		t.Fatalf("json: %v\n%s", err, buf.String())
 	}
-	if env.OK || env.Error == nil || env.Error.Code != "stub" {
+	if env.OK || env.Error == nil || env.Error.Code == "stub" {
 		t.Fatalf("envelope=%+v", env)
 	}
 }

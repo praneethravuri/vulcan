@@ -1,283 +1,239 @@
 # Design
 
-Design helpers. Most entries are still stubs.
+CSS, SVG, and layout helpers for design work.
 
-21 tools in the catalog. 0 implemented.
-
-Implemented tools are listed first.
+21 tools.
 
 ## Contents
 
-- [`aspect-ratio`](#aspect-ratio) (stub)
-- [`border-radius`](#border-radius) (stub)
-- [`css-blob-generator`](#css-blob-generator) (stub)
-- [`css-button-generator`](#css-button-generator) (stub)
-- [`css-noise-generator`](#css-noise-generator) (stub)
-- [`css-shadow`](#css-shadow) (stub)
-- [`dpi-calculator`](#dpi-calculator) (stub)
-- [`font-inspector`](#font-inspector) (stub)
-- [`font-pairing`](#font-pairing) (stub)
-- [`glassmorphism-generator`](#glassmorphism-generator) (stub)
-- [`gradient-generator`](#gradient-generator) (stub)
-- [`neo-brutalism-generator`](#neo-brutalism-generator) (stub)
-- [`neumorphism-generator`](#neumorphism-generator) (stub)
-- [`palette-generator`](#palette-generator) (stub)
-- [`responsive-font-calculator`](#responsive-font-calculator) (stub)
-- [`spacing-calculator`](#spacing-calculator) (stub)
-- [`svg-inspector`](#svg-inspector) (stub)
-- [`svg-optimizer`](#svg-optimizer) (stub)
-- [`svg-tools`](#svg-tools) (stub)
-- [`text-shadow-generator`](#text-shadow-generator) (stub)
-- [`type-scale`](#type-scale) (stub)
+- [`aspect-ratio`](#aspect-ratio)
+- [`border-radius`](#border-radius)
+- [`css-blob-generator`](#css-blob-generator)
+- [`css-button-generator`](#css-button-generator)
+- [`css-noise-generator`](#css-noise-generator)
+- [`css-shadow`](#css-shadow)
+- [`dpi-calculator`](#dpi-calculator)
+- [`font-inspector`](#font-inspector)
+- [`font-pairing`](#font-pairing)
+- [`glassmorphism-generator`](#glassmorphism-generator)
+- [`gradient-generator`](#gradient-generator)
+- [`neo-brutalism-generator`](#neo-brutalism-generator)
+- [`neumorphism-generator`](#neumorphism-generator)
+- [`palette-generator`](#palette-generator)
+- [`responsive-font-calculator`](#responsive-font-calculator)
+- [`spacing-calculator`](#spacing-calculator)
+- [`svg-inspector`](#svg-inspector)
+- [`svg-optimizer`](#svg-optimizer)
+- [`svg-tools`](#svg-tools)
+- [`text-shadow-generator`](#text-shadow-generator)
+- [`type-scale`](#type-scale)
 
 ## `aspect-ratio`
 
-**Aspect Ratio Calculator** (stub)
+**Aspect Ratio Calculator**
 
 Calculate and scale dimensions by ratio.
 
 ```bash
-vu --json run aspect-ratio
+vu run aspect-ratio
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `border-radius`
 
-**Border Radius** (stub)
+**Border Radius**
 
 Per-corner border-radius CSS.
 
 ```bash
-vu --json run border-radius
+vu run border-radius
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `css-blob-generator`
 
-**CSS Blob Generator** (stub)
+**CSS Blob Generator**
 
 Organic blob shapes with pure border-radius.
 
 ```bash
-vu --json run css-blob-generator
+vu run css-blob-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `css-button-generator`
 
-**CSS Button Generator** (stub)
+**CSS Button Generator**
 
 Solid, outline, soft and neo-brutal buttons with hover states.
 
 ```bash
-vu --json run css-button-generator
+vu run css-button-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `css-noise-generator`
 
-**CSS Noise Generator** (stub)
+**CSS Noise Generator**
 
 Grain texture as a tiny inline SVG.
 
 ```bash
-vu --json run css-noise-generator
+vu run css-noise-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `css-shadow`
 
-**Shadow Generator** (stub)
+**Shadow Generator**
 
 Layered CSS box-shadows with live preview.
 
 ```bash
-vu --json run css-shadow
+vu run css-shadow
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `dpi-calculator`
 
-**DPI & Print Size** (stub)
+**DPI & Print Size**
 
 Pixels, inches and DPI for printing.
 
 ```bash
-vu --json run dpi-calculator
+vu run dpi-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `font-inspector`
 
-**Font Preview** (stub)
+**Font Preview**
 
 Preview local font files and type specimens.
 
 ```bash
-vu --json run font-inspector
+vu run font-inspector
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `font-pairing`
 
-**Font Pairing** (stub)
+**Font Pairing**
 
 Try heading and body font combinations.
 
 ```bash
-vu --json run font-pairing
+vu run font-pairing
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `glassmorphism-generator`
 
-**Glassmorphism Generator** (stub)
+**Glassmorphism Generator**
 
 Frosted-glass cards with backdrop blur.
 
 ```bash
-vu --json run glassmorphism-generator
+vu run glassmorphism-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `gradient-generator`
 
-**Gradient Generator** (stub)
+**Gradient Generator**
 
 Linear, radial and conic CSS gradients.
 
 ```bash
-vu --json run gradient-generator
+vu run gradient-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `neo-brutalism-generator`
 
-**Neo-Brutalism Generator** (stub)
+**Neo-Brutalism Generator**
 
 Thick borders, hard shadows and tactile states.
 
 ```bash
-vu --json run neo-brutalism-generator
+vu run neo-brutalism-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `neumorphism-generator`
 
-**Neumorphism Generator** (stub)
+**Neumorphism Generator**
 
 Soft UI surfaces: flat, concave, convex, pressed.
 
 ```bash
-vu --json run neumorphism-generator
+vu run neumorphism-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `palette-generator`
 
-**Palette Generator** (stub)
+**Palette Generator**
 
 Harmonies, shades, tints and full scales.
 
 ```bash
-vu --json run palette-generator
+vu run palette-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `responsive-font-calculator`
 
-**Responsive Font Calculator** (stub)
+**Responsive Font Calculator**
 
 Font size that scales with the viewport, as clamp().
 
 ```bash
-vu --json run responsive-font-calculator
+vu run responsive-font-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `spacing-calculator`
 
-**Spacing Calculator** (stub)
+**Spacing Calculator**
 
 px ⇄ rem and spacing scales as CSS tokens.
 
 ```bash
-vu --json run spacing-calculator
+vu run spacing-calculator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `svg-inspector`
 
-**SVG Inspector** (stub)
+**SVG Inspector**
 
 viewBox, dimensions, elements and safety report.
 
 ```bash
-vu --json run svg-inspector
+vu run svg-inspector
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `svg-optimizer`
 
-**SVG Optimizer** (stub)
+**SVG Optimizer**
 
 Minify SVG and strip editor metadata.
 
 ```bash
-vu --json run svg-optimizer
+vu run svg-optimizer
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `svg-tools`
 
-**SVG Viewer** (stub)
+**SVG Viewer**
 
 Preview and inspect SVG safely.
 
 ```bash
-vu --json run svg-tools
+vu run svg-tools
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `text-shadow-generator`
 
-**Text Shadow Generator** (stub)
+**Text Shadow Generator**
 
 Layered, 3D and neo-brutal text shadows.
 
 ```bash
-vu --json run text-shadow-generator
+vu run text-shadow-generator
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
 
 ## `type-scale`
 
-**Type Scale** (stub)
+**Type Scale**
 
 Modular typographic scale as CSS.
 
 ```bash
-vu --json run type-scale
+vu run type-scale
 ```
-
-Not implemented yet. With `--json`, the command exits nonzero with `error.code=stub`.
