@@ -13,7 +13,7 @@ import (
 )
 
 func zipBrowser(ctx context.Context, in registry.Input) (registry.Output, error) {
-	raw, path, err := readZipBytes(in)
+	raw, path, err := readInputBytes(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -47,7 +47,7 @@ func zipBrowser(ctx context.Context, in registry.Input) (registry.Output, error)
 	}, nil
 }
 
-func readZipBytes(in registry.Input) ([]byte, string, error) {
+func readInputBytes(in registry.Input) ([]byte, string, error) {
 	if path := toolutil.Flag(in, "in", ""); path != "" {
 		b, err := os.ReadFile(path)
 		if err != nil {
