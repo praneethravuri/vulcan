@@ -55,6 +55,31 @@ func (r *Registry) MustRegister(id string, run func(ctx context.Context, in Inpu
 	}
 }
 
+func (r *Registry) RegisterUnavailable(id, reason string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	t, ok := r.byID[id]
+	if !ok {
+		return fmt.Errorf("unknown tool id %q", id)
+	}
+	msg := strings.TrimSpace(reason)
+	if msg == "" {
+		msg = "tool is unavailable"
+	}
+	t.Status = StatusUnavailable
+	t.Unavailable = msg
+	t.Run = func(ctx context.Context, in Input) (Output, error) {
+		return Output{}, fmt.Errorf("unavailable: %s", msg)
+	}
+	return nil
+}
+
+func (r *Registry) MustRegisterUnavailable(id, reason string) {
+	if err := r.RegisterUnavailable(id, reason); err != nil {
+		panic(err)
+	}
+}
+
 func (r *Registry) Get(id string) (*Tool, bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -76,7 +101,11 @@ func (r *Registry) List(opts ListOptions) []Info {
 		if opts.Category != "" && !hasCategory(t, opts.Category) {
 			continue
 		}
-		if opts.Status != "" && t.Status != opts.Status {
+		if opts.Status != "" {
+			if t.Status != opts.Status {
+				continue
+			}
+		} else if t.Status == StatusUnavailable {
 			continue
 		}
 		out = append(out, t.Info())
@@ -94,6 +123,9 @@ func (r *Registry) Search(query string) []Info {
 	out := make([]Info, 0)
 	for _, id := range r.order {
 		t := r.byID[id]
+		if t.Status == StatusUnavailable {
+			continue
+		}
 		hay := strings.ToLower(strings.Join([]string{
 			t.ID, t.Name, t.Description, t.Category, strings.Join(t.Categories, " "),
 		}, " "))

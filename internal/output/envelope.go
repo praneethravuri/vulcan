@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"strings"
 )
 
 const Schema = "vu.v1"
@@ -45,5 +46,17 @@ func StubError(toolID string) Error {
 		Message: "tool is catalogued but not implemented yet",
 		Tool:    toolID,
 		Status:  "stub",
+	}
+}
+
+func UnavailableError(toolID, message string) Error {
+	if strings.TrimSpace(message) == "" {
+		message = "tool is unavailable in this build"
+	}
+	return Error{
+		Code:    "unavailable",
+		Message: message,
+		Tool:    toolID,
+		Status:  "unavailable",
 	}
 }

@@ -13,14 +13,14 @@ func TestCatalogCount(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if file.Count != 547 {
-		t.Fatalf("count=%d want 547", file.Count)
+	if file.Count != 539 {
+		t.Fatalf("count=%d want 539", file.Count)
 	}
 	reg := registry.New(file)
 	tools.RegisterAll(reg)
 	total, implemented := reg.Count()
-	if total != 547 {
-		t.Fatalf("total=%d want 547", total)
+	if total != 539 {
+		t.Fatalf("total=%d want 539", total)
 	}
 	if implemented < 5 {
 		t.Fatalf("implemented=%d want at least one per wave-1 category", implemented)
@@ -49,13 +49,20 @@ func TestListJSONShape(t *testing.T) {
 	}
 	reg := registry.New(file)
 	items := reg.List(registry.ListOptions{})
-	if len(items) != 547 {
-		t.Fatalf("list len=%d", len(items))
+	if len(items) != 539 {
+		t.Fatalf("list len=%d before register", len(items))
 	}
 	if items[0].ID == "" || items[0].Name == "" || items[0].Category == "" || items[0].Description == "" {
 		t.Fatalf("incomplete info: %+v", items[0])
 	}
-	if items[0].Status != registry.StatusStub && items[0].Status != registry.StatusImplemented {
-		t.Fatalf("bad status %q", items[0].Status)
+	tools.RegisterAll(reg)
+	for _, item := range reg.List(registry.ListOptions{}) {
+		if item.Status == registry.StatusUnavailable {
+			t.Fatalf("unavailable %s visible in default list", item.ID)
+		}
+	}
+	hidden := reg.List(registry.ListOptions{Status: registry.StatusUnavailable})
+	if len(hidden) < 8 {
+		t.Fatalf("unavailable count=%d", len(hidden))
 	}
 }

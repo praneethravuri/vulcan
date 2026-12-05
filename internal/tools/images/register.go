@@ -63,7 +63,7 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("remove-background", removeBackground)
 	reg.MustRegister("remove-white-background", removeWhiteBackground)
 	reg.MustRegister("green-screen-remover", greenScreenRemover)
-	reg.MustRegister("image-redact", imageRedact)
+	reg.MustRegisterUnavailable("image-redact", "redaction is unavailable; pixelation is not irreversible redaction")
 	reg.MustRegister("signature-extractor", signatureExtractor)
 	reg.MustRegister("image-effects", imageEffects)
 	reg.MustRegister("image-filters", imageFilters)

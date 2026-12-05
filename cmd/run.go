@@ -12,6 +12,7 @@ import (
 )
 
 var errStub = fmt.Errorf("stub")
+var errUnavailable = fmt.Errorf("unavailable")
 
 func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd := &cobra.Command{
@@ -37,6 +38,18 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 			}
 
 			jsonOut, _ := cmd.Root().PersistentFlags().GetBool("json")
+			if t.Status == registry.StatusUnavailable {
+				msg := t.Unavailable
+				if msg == "" {
+					msg = "tool is unavailable in this build"
+				}
+				if jsonOut {
+					_ = output.WriteErr(cmd.OutOrStdout(), output.UnavailableError(id, msg))
+					cmd.SilenceErrors = true
+					return errUnavailable
+				}
+				return fmt.Errorf("unavailable: %s", msg)
+			}
 			if t.Status == registry.StatusStub || t.Run == nil {
 				if jsonOut {
 					_ = output.WriteErr(cmd.OutOrStdout(), output.StubError(id))

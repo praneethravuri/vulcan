@@ -25,7 +25,6 @@ CATEGORY_BLURBS = {
     "pdf": "Merge, split, and create PDFs.",
     "media": "Generate simple audio and GIF output without ffmpeg.",
     "design": "CSS, SVG, and layout helpers for design work.",
-    "business": "Business and finance calculators and document helpers.",
     "social": "Social and content formatting helpers.",
 }
 

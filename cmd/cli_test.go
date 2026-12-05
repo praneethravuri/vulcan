@@ -16,7 +16,7 @@ func TestHelpAndListJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	total, implemented := reg.Count()
-	if total != 547 {
+	if total != 539 {
 		t.Fatalf("total=%d", total)
 	}
 	if implemented < 5 {
@@ -50,8 +50,11 @@ func TestHelpAndListJSON(t *testing.T) {
 		t.Fatalf("data type %T", env.Data)
 	}
 	tools, ok := data["tools"].([]any)
-	if !ok || len(tools) != 547 {
-		t.Fatalf("tools len=%v", data["tools"])
+	if !ok {
+		t.Fatalf("tools type %T", data["tools"])
+	}
+	if n := len(tools); n >= total || n < total-20 {
+		t.Fatalf("tools len=%d total=%d (default list hides unavailable)", n, total)
 	}
 }
 
