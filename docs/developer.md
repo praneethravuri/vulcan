@@ -2,7 +2,7 @@
 
 Encoding, hashing, URLs, and other developer helpers.
 
-105 tools.
+93 tools.
 
 ## Contents
 
@@ -19,7 +19,6 @@ Encoding, hashing, URLs, and other developer helpers.
 - [`cidr-splitter`](#cidr-splitter)
 - [`clamp-generator`](#clamp-generator)
 - [`code-point-converter`](#code-point-converter)
-- [`code-to-image`](#code-to-image)
 - [`color-tools`](#color-tools)
 - [`constant-case`](#constant-case)
 - [`contrast-checker`](#contrast-checker)
@@ -28,7 +27,6 @@ Encoding, hashing, URLs, and other developer helpers.
 - [`css-formatter`](#css-formatter)
 - [`css-minifier`](#css-minifier)
 - [`css-playground`](#css-playground)
-- [`curl-converter`](#curl-converter)
 - [`curl-generator`](#curl-generator)
 - [`diff-checker`](#diff-checker)
 - [`dot-case`](#dot-case)
@@ -49,32 +47,25 @@ Encoding, hashing, URLs, and other developer helpers.
 - [`html-formatter`](#html-formatter)
 - [`html-minifier`](#html-minifier)
 - [`html-playground`](#html-playground)
-- [`http-client`](#http-client)
 - [`http-headers-reference`](#http-headers-reference)
 - [`http-status`](#http-status)
 - [`httpie-generator`](#httpie-generator)
 - [`ip-converter`](#ip-converter)
 - [`ip-range-to-cidr`](#ip-range-to-cidr)
 - [`ipv6-calculator`](#ipv6-calculator)
-- [`javascript-playground`](#javascript-playground)
 - [`jwt-decoder`](#jwt-decoder)
-- [`jwt-generator`](#jwt-generator)
 - [`kebab-case`](#kebab-case)
-- [`key-pair-generator`](#key-pair-generator)
-- [`keyboard-tester`](#keyboard-tester)
 - [`mime-lookup`](#mime-lookup)
 - [`mock-json`](#mock-json)
 - [`morse-code`](#morse-code)
 - [`nanoid-generator`](#nanoid-generator)
 - [`number-base-converter`](#number-base-converter)
 - [`octal-converter`](#octal-converter)
-- [`og-image-maker`](#og-image-maker)
 - [`pascal-case`](#pascal-case)
 - [`path-case`](#path-case)
 - [`px-to-rem`](#px-to-rem)
 - [`query-string-builder`](#query-string-builder)
 - [`query-string-parser`](#query-string-parser)
-- [`random-string`](#random-string)
 - [`regex-escape`](#regex-escape)
 - [`regex-library`](#regex-library)
 - [`regex-match-extractor`](#regex-match-extractor)
@@ -92,11 +83,9 @@ Encoding, hashing, URLs, and other developer helpers.
 - [`sql-in-clause`](#sql-in-clause)
 - [`sql-insert-generator`](#sql-insert-generator)
 - [`sql-minifier`](#sql-minifier)
-- [`ssh-key-generator`](#ssh-key-generator)
 - [`subnet-calculator`](#subnet-calculator)
 - [`title-case`](#title-case)
 - [`totp-generator`](#totp-generator)
-- [`unicode-converter`](#unicode-converter)
 - [`unicode-inspector`](#unicode-inspector)
 - [`url-cleaner`](#url-cleaner)
 - [`url-decoder`](#url-decoder)
@@ -104,7 +93,6 @@ Encoding, hashing, URLs, and other developer helpers.
 - [`url-parser`](#url-parser)
 - [`user-agent`](#user-agent)
 - [`utm-builder`](#utm-builder)
-- [`utm-cleaner`](#utm-cleaner)
 - [`uuid-generator`](#uuid-generator)
 - [`viewport-calculator`](#viewport-calculator)
 - [`whitespace-visualizer`](#whitespace-visualizer)
@@ -242,16 +230,6 @@ U+0041 notation for every character.
 vu run code-point-converter
 ```
 
-## `code-to-image`
-
-**Code to Image**
-
-Beautiful highlighted code screenshots for slides and posts.
-
-```bash
-vu run code-to-image
-```
-
 ## `color-tools`
 
 **Color Picker**
@@ -330,16 +308,6 @@ Try CSS against live HTML.
 
 ```bash
 vu run css-playground
-```
-
-## `curl-converter`
-
-**cURL Converter**
-
-Turn a cURL command into fetch, Axios, Python, Go or PHP.
-
-```bash
-vu run curl-converter
 ```
 
 ## `curl-generator`
@@ -542,16 +510,6 @@ Write code and see it run in a locked-down sandbox.
 vu run html-playground
 ```
 
-## `http-client`
-
-**HTTP Client**
-
-Send GET, POST, PUT, PATCH and DELETE requests from your browser.
-
-```bash
-vu run http-client
-```
-
 ## `http-headers-reference`
 
 **HTTP Headers Reference**
@@ -612,16 +570,6 @@ Compress, expand and analyse IPv6 addresses and prefixes.
 vu run ipv6-calculator
 ```
 
-## `javascript-playground`
-
-**JavaScript Playground**
-
-Run JavaScript with a console, no network access.
-
-```bash
-vu run javascript-playground
-```
-
 ## `jwt-decoder`
 
 **JWT Decoder**
@@ -632,16 +580,6 @@ Decode header and claims, verify HMAC signatures.
 vu run jwt-decoder "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0."
 ```
 
-## `jwt-generator`
-
-**JWT Generator / Signer**
-
-Sign JWTs with HS256, RS256, PS256, ES256 or EdDSA.
-
-```bash
-vu run jwt-generator
-```
-
 ## `kebab-case`
 
 **kebab-case**
@@ -650,26 +588,6 @@ Convert text to kebab-case.
 
 ```bash
 vu run kebab-case
-```
-
-## `key-pair-generator`
-
-**Key Pair Generator**
-
-Ed25519, RSA and ECDSA keys as OpenSSH, PEM and JWK.
-
-```bash
-vu run key-pair-generator
-```
-
-## `keyboard-tester`
-
-**Keyboard Inspector**
-
-See key, code and modifiers for any keypress, plus app shortcuts.
-
-```bash
-vu run keyboard-tester
 ```
 
 ## `mime-lookup`
@@ -732,16 +650,6 @@ Characters to octal byte values.
 vu run octal-converter
 ```
 
-## `og-image-maker`
-
-**Open Graph Image (1200×630)**
-
-Link-preview images for websites and blogs.
-
-```bash
-vu run og-image-maker
-```
-
 ## `pascal-case`
 
 **PascalCase**
@@ -790,16 +698,6 @@ See every parameter in a URL, decoded.
 
 ```bash
 vu run query-string-parser
-```
-
-## `random-string`
-
-**Random String Generator**
-
-Random strings from any character set.
-
-```bash
-vu run random-string --length 16 --charset hex
 ```
 
 ## `regex-escape`
@@ -972,16 +870,6 @@ Collapse SQL onto a single line.
 vu run sql-minifier
 ```
 
-## `ssh-key-generator`
-
-**SSH Key Generator**
-
-id_ed25519 / id_rsa key pairs ready for ~/.ssh and GitHub.
-
-```bash
-vu run ssh-key-generator
-```
-
 ## `subnet-calculator`
 
 **Subnet / CIDR Calculator**
@@ -1010,16 +898,6 @@ Live authenticator codes from a secret or otpauth:// link, plus setup QR codes.
 
 ```bash
 vu run totp-generator
-```
-
-## `unicode-converter`
-
-**Unicode Escape Converter**
-
-Text ⇄ \u escapes, code points and back.
-
-```bash
-vu run unicode-converter
 ```
 
 ## `unicode-inspector`
@@ -1090,16 +968,6 @@ Campaign URLs with utm_source, medium and campaign.
 
 ```bash
 vu run utm-builder
-```
-
-## `utm-cleaner`
-
-**UTM Cleaner**
-
-Remove UTM campaign parameters from a link.
-
-```bash
-vu run utm-cleaner
 ```
 
 ## `uuid-generator`

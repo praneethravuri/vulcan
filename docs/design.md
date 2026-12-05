@@ -2,18 +2,15 @@
 
 CSS, SVG, and layout helpers for design work.
 
-21 tools.
+17 tools.
 
 ## Contents
 
 - [`aspect-ratio`](#aspect-ratio)
 - [`border-radius`](#border-radius)
-- [`css-blob-generator`](#css-blob-generator)
 - [`css-button-generator`](#css-button-generator)
-- [`css-noise-generator`](#css-noise-generator)
 - [`css-shadow`](#css-shadow)
 - [`dpi-calculator`](#dpi-calculator)
-- [`font-inspector`](#font-inspector)
 - [`font-pairing`](#font-pairing)
 - [`glassmorphism-generator`](#glassmorphism-generator)
 - [`gradient-generator`](#gradient-generator)
@@ -24,7 +21,6 @@ CSS, SVG, and layout helpers for design work.
 - [`spacing-calculator`](#spacing-calculator)
 - [`svg-inspector`](#svg-inspector)
 - [`svg-optimizer`](#svg-optimizer)
-- [`svg-tools`](#svg-tools)
 - [`text-shadow-generator`](#text-shadow-generator)
 - [`type-scale`](#type-scale)
 
@@ -48,16 +44,6 @@ Per-corner border-radius CSS.
 vu run border-radius
 ```
 
-## `css-blob-generator`
-
-**CSS Blob Generator**
-
-Organic blob shapes with pure border-radius.
-
-```bash
-vu run css-blob-generator
-```
-
 ## `css-button-generator`
 
 **CSS Button Generator**
@@ -66,16 +52,6 @@ Solid, outline, soft and neo-brutal buttons with hover states.
 
 ```bash
 vu run css-button-generator
-```
-
-## `css-noise-generator`
-
-**CSS Noise Generator**
-
-Grain texture as a tiny inline SVG.
-
-```bash
-vu run css-noise-generator
 ```
 
 ## `css-shadow`
@@ -96,16 +72,6 @@ Pixels, inches and DPI for printing.
 
 ```bash
 vu run dpi-calculator
-```
-
-## `font-inspector`
-
-**Font Preview**
-
-Preview local font files and type specimens.
-
-```bash
-vu run font-inspector
 ```
 
 ## `font-pairing`
@@ -206,16 +172,6 @@ Minify SVG and strip editor metadata.
 
 ```bash
 vu run svg-optimizer
-```
-
-## `svg-tools`
-
-**SVG Viewer**
-
-Preview and inspect SVG safely.
-
-```bash
-vu run svg-tools
 ```
 
 ## `text-shadow-generator`

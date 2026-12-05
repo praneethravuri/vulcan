@@ -122,6 +122,42 @@ func TestXMLFormatterPrettyAndReject(t *testing.T) {
 	}
 }
 
+func TestXMLValidatorRejectsMismatchedTags(t *testing.T) {
+	tool := mustDevTool(t, "xml-validator")
+	out, err := tool.Run(context.Background(), registry.Input{
+		Args: []string{`<root><a>1</a></root>`},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.Stdout != "valid\n" || out.Meta["valid"] != true {
+		t.Fatalf("out=%+v", out)
+	}
+	_, err = tool.Run(context.Background(), registry.Input{Args: []string{`<foo></bar>`}})
+	if err == nil || !strings.Contains(err.Error(), "not valid XML") {
+		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestYAMLFormatterRejectsBrokenYAML(t *testing.T) {
+	tool := mustDevTool(t, "yaml-formatter")
+	out, err := tool.Run(context.Background(), registry.Input{
+		Args: []string{"a: 1\nb: two\n"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.Stdout, "a:") {
+		t.Fatalf("stdout=%q", out.Stdout)
+	}
+	_, err = tool.Run(context.Background(), registry.Input{
+		Args: []string{":\n - this is not valid yaml: [\n"},
+	})
+	if err == nil || !strings.Contains(err.Error(), "invalid yaml") {
+		t.Fatalf("err=%v", err)
+	}
+}
+
 func TestSubnetCalculator(t *testing.T) {
 	tool := mustDevTool(t, "subnet-calculator")
 	out, err := tool.Run(context.Background(), registry.Input{Args: []string{"192.168.1.10/24"}})

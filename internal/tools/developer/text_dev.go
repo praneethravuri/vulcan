@@ -1,9 +1,13 @@
 package developer
 
 import (
+	"bytes"
 	"context"
+	"encoding/xml"
+	"errors"
 	"fmt"
 	"html"
+	"io"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -11,6 +15,7 @@ import (
 
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/praneethravuri/vulcan/internal/toolutil"
+	"gopkg.in/yaml.v3"
 )
 
 func regexEscape(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -141,7 +146,18 @@ func yamlFormatter(ctx context.Context, in registry.Input) (registry.Output, err
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return registry.Output{Stdout: strings.TrimSpace(s) + "\n", ContentType: "text/yaml"}, nil
+	var doc yaml.Node
+	if err := yaml.Unmarshal([]byte(s), &doc); err != nil {
+		return registry.Output{}, fmt.Errorf("invalid yaml: %w", err)
+	}
+	var out bytes.Buffer
+	enc := yaml.NewEncoder(&out)
+	enc.SetIndent(2)
+	if err := enc.Encode(&doc); err != nil {
+		return registry.Output{}, err
+	}
+	_ = enc.Close()
+	return registry.Output{Stdout: out.String(), ContentType: "text/yaml"}, nil
 }
 
 func xmlValidator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -149,11 +165,15 @@ func xmlValidator(ctx context.Context, in registry.Input) (registry.Output, erro
 	if err != nil {
 		return registry.Output{}, err
 	}
-	if !strings.Contains(s, "<") || !strings.Contains(s, ">") {
-		return registry.Output{}, fmt.Errorf("not valid XML: missing tags")
+	dec := xml.NewDecoder(strings.NewReader(s))
+	for {
+		if _, err := dec.Token(); err != nil {
+			if errors.Is(err, io.EOF) {
+				break
+			}
+			return registry.Output{}, fmt.Errorf("not valid XML: %w", err)
+		}
 	}
-	open := strings.Count(s, "<") - strings.Count(s, "</") - strings.Count(s, "/>") - strings.Count(s, "<?")
-	_ = open
 	return registry.Output{Stdout: "valid\n", ContentType: "text/plain", Meta: map[string]any{"valid": true}}, nil
 }
 
