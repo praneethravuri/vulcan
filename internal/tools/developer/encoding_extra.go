@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
@@ -132,6 +133,9 @@ func asciiConverter(ctx context.Context, in registry.Input) (registry.Output, er
 			n, err := strconv.Atoi(p)
 			if err != nil {
 				return registry.Output{}, err
+			}
+			if n < 0 || n > unicode.MaxRune {
+				return registry.Output{}, fmt.Errorf("code point out of range: %d", n)
 			}
 			b.WriteRune(rune(n))
 		}

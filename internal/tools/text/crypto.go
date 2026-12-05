@@ -5,7 +5,6 @@ import (
 	"crypto/aes"
 	"crypto/cipher"
 	"crypto/rand"
-	"crypto/sha256"
 	"encoding/base64"
 	"fmt"
 	"io"
@@ -24,8 +23,12 @@ func encryptText(ctx context.Context, in registry.Input) (registry.Output, error
 	if pass == "" {
 		return registry.Output{}, fmt.Errorf("--passphrase is required")
 	}
-	key := sha256.Sum256([]byte(pass))
-	block, err := aes.NewCipher(key[:])
+	salt, err := toolutil.NewPassphraseSalt()
+	if err != nil {
+		return registry.Output{}, err
+	}
+	key := toolutil.DeriveKeyPBKDF2(pass, salt)
+	block, err := aes.NewCipher(key)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -38,8 +41,8 @@ func encryptText(ctx context.Context, in registry.Input) (registry.Output, error
 		return registry.Output{}, err
 	}
 	sealed := gcm.Seal(nonce, nonce, []byte(s), nil)
-	out := base64.StdEncoding.EncodeToString(sealed)
-	return registry.Output{Stdout: out + "\n", ContentType: "text/plain", Meta: map[string]any{"encoding": "aes-gcm+base64"}}, nil
+	out := base64.StdEncoding.EncodeToString(append(salt, sealed...))
+	return registry.Output{Stdout: out + "\n", ContentType: "text/plain", Meta: map[string]any{"encoding": "pbkdf2-aes-gcm+base64"}}, nil
 }
 
 func decryptText(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -55,8 +58,12 @@ func decryptText(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, fmt.Errorf("decode ciphertext: %w", err)
 	}
-	key := sha256.Sum256([]byte(pass))
-	block, err := aes.NewCipher(key[:])
+	salt, rest, err := toolutil.SplitPassphraseSalt(raw)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	key := toolutil.DeriveKeyPBKDF2(pass, salt)
+	block, err := aes.NewCipher(key)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -64,10 +71,10 @@ func decryptText(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	if len(raw) < gcm.NonceSize() {
+	if len(rest) < gcm.NonceSize() {
 		return registry.Output{}, fmt.Errorf("ciphertext too short")
 	}
-	nonce, ct := raw[:gcm.NonceSize()], raw[gcm.NonceSize():]
+	nonce, ct := rest[:gcm.NonceSize()], rest[gcm.NonceSize():]
 	plain, err := gcm.Open(nil, nonce, ct, nil)
 	if err != nil {
 		return registry.Output{}, fmt.Errorf("decrypt: %w", err)

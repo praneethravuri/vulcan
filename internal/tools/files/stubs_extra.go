@@ -27,8 +27,12 @@ func encryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	if pass == "" {
 		return registry.Output{}, fmt.Errorf("--passphrase is required")
 	}
-	key := sha256.Sum256([]byte(pass))
-	block, err := aes.NewCipher(key[:])
+	salt, err := toolutil.NewPassphraseSalt()
+	if err != nil {
+		return registry.Output{}, err
+	}
+	key := toolutil.DeriveKeyPBKDF2(pass, salt)
+	block, err := aes.NewCipher(key)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -41,7 +45,7 @@ func encryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 		return registry.Output{}, err
 	}
 	sealed := gcm.Seal(nonce, nonce, b, nil)
-	return toolutil.EmitBytes(in, sealed, "application/octet-stream", map[string]any{"encrypted": true})
+	return toolutil.EmitBytes(in, append(salt, sealed...), "application/octet-stream", map[string]any{"encrypted": true})
 }
 
 func decryptFile(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -53,8 +57,12 @@ func decryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	if pass == "" {
 		return registry.Output{}, fmt.Errorf("--passphrase is required")
 	}
-	key := sha256.Sum256([]byte(pass))
-	block, err := aes.NewCipher(key[:])
+	salt, rest, err := toolutil.SplitPassphraseSalt(b)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	key := toolutil.DeriveKeyPBKDF2(pass, salt)
+	block, err := aes.NewCipher(key)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -62,10 +70,10 @@ func decryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	if len(b) < gcm.NonceSize() {
+	if len(rest) < gcm.NonceSize() {
 		return registry.Output{}, fmt.Errorf("ciphertext too short")
 	}
-	nonce, ct := b[:gcm.NonceSize()], b[gcm.NonceSize():]
+	nonce, ct := rest[:gcm.NonceSize()], rest[gcm.NonceSize():]
 	plain, err := gcm.Open(nil, nonce, ct, nil)
 	if err != nil {
 		return registry.Output{}, err
