@@ -126,6 +126,33 @@ func TestJSONEqualsTrueUsageEnvelope(t *testing.T) {
 	}
 }
 
+func TestZipCreateNoArgsSingleJSONEnvelope(t *testing.T) {
+	bin := buildTestBinary(t)
+	c := exec.Command(bin, "--json", "run", "zip-create")
+	var stdout, stderr bytes.Buffer
+	c.Stdout = &stdout
+	c.Stderr = &stderr
+	err := c.Run()
+	if err == nil {
+		t.Fatal("expected failure")
+	}
+	if stderr.Len() != 0 {
+		t.Fatalf("stderr=%q", stderr.String())
+	}
+	dec := json.NewDecoder(bytes.NewReader(stdout.Bytes()))
+	var env output.Envelope
+	if err := dec.Decode(&env); err != nil {
+		t.Fatalf("json: %v\n%s", err, stdout.String())
+	}
+	if env.OK || env.Error == nil || env.Error.Code != "run_failed" {
+		t.Fatalf("envelope=%+v", env)
+	}
+	var extra output.Envelope
+	if err := dec.Decode(&extra); err == nil {
+		t.Fatalf("expected single JSON document, got second: %+v", extra)
+	}
+}
+
 func TestListUnknownStatusJSON(t *testing.T) {
 	root, _, err := cmd.NewRoot()
 	if err != nil {

@@ -45,9 +45,20 @@ func sniffType(b []byte) (kind, mime string) {
 		return "gzip", "application/gzip"
 	case len(b) >= 12 && bytes.Equal(b[0:4], []byte("RIFF")) && bytes.Equal(b[8:12], []byte("WEBP")):
 		return "webp", "image/webp"
-	case bytes.HasPrefix(b, []byte("{\"")) || bytes.HasPrefix(b, []byte("[")):
+	case looksLikeJSON(b):
 		return "json", "application/json"
 	default:
 		return "", ""
 	}
+}
+
+func looksLikeJSON(b []byte) bool {
+	i := 0
+	for i < len(b) && (b[i] == ' ' || b[i] == '\t' || b[i] == '\n' || b[i] == '\r') {
+		i++
+	}
+	if i >= len(b) {
+		return false
+	}
+	return b[i] == '{' || b[i] == '['
 }

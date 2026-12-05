@@ -122,6 +122,9 @@ func TestYAMLJSONPreservesUint64OverflowDigits(t *testing.T) {
 	if !strings.Contains(out.Stdout, digits) {
 		t.Fatalf("lost precision: %q", out.Stdout)
 	}
+	if strings.Contains(out.Stdout, `"`+digits+`"`) || strings.Contains(out.Stdout, `'`+digits+`'`) {
+		t.Fatalf("bigint quoted as string: %q", out.Stdout)
+	}
 	if strings.Contains(out.Stdout, "e+") || strings.Contains(out.Stdout, "E+") {
 		t.Fatalf("scientific float: %q", out.Stdout)
 	}
