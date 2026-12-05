@@ -29,7 +29,6 @@ func TestRegisterWave4MediaTools(t *testing.T) {
 		"dtmf-generator",
 		"gif-frames",
 		"gif-maker",
-		"gif-maker-media",
 	}
 	for _, id := range ids {
 		tool, ok := reg.Get(id)
@@ -255,26 +254,6 @@ func TestGIFMakerAndAlias(t *testing.T) {
 	}
 	if out.ContentType != "image/gif" {
 		t.Fatalf("content_type=%q", out.ContentType)
-	}
-
-	alias, _ := reg.Get("gif-maker-media")
-	aliasOut, err := alias.Run(context.Background(), registry.Input{
-		Args:  []string{p1, p2},
-		Flags: map[string]string{"delay": "50"},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if aliasOut.Meta["encoding"] != "base64" {
-		t.Fatalf("meta=%v", aliasOut.Meta)
-	}
-	aliasRaw := decodeB64(t, aliasOut.Stdout)
-	ag, err := gif.DecodeAll(bytes.NewReader(aliasRaw))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(ag.Image) != 2 || ag.Delay[0] != 5 {
-		t.Fatalf("alias frames=%d delay=%v", len(ag.Image), ag.Delay)
 	}
 }
 

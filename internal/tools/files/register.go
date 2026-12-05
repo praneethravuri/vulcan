@@ -16,7 +16,6 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("encrypt-file", encryptFile)
 	reg.MustRegister("decrypt-file", decryptFile)
 	reg.MustRegister("file-inspector", fileInspector)
-	reg.MustRegister("file-size-analyzer", fileSizeAnalyzer)
 	reg.MustRegister("folder-inspector", folderInspector)
 	reg.MustRegister("duplicate-files", duplicateFiles)
 	reg.MustRegister("batch-rename", batchRename)

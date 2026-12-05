@@ -46,10 +46,6 @@ func randomHex(ctx context.Context, in registry.Input) (registry.Output, error) 
 	return registry.Output{Stdout: hex.EncodeToString(b) + "\n", ContentType: "text/plain"}, nil
 }
 
-func jwtInspect(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return jwtDecoder(ctx, in)
-}
-
 func exifViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
 	b, err := toolutil.ReadBytes(in)
 	if err != nil {

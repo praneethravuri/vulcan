@@ -24,7 +24,7 @@ go build -o bin/vu .
 
 ```bash
 vu --help
-vu list --category text
+vu list --category data
 vu search json
 vu describe json-formatter
 vu run json-formatter '{"a":1}'
@@ -37,7 +37,7 @@ For agents and scripts, pass `--json` to get a `vu.v1` envelope on stdout:
 ```bash
 vu list --json
 vu describe hash-generator --json
-vu --json run character-counter "hello"
+vu --json run hash-generator --algo sha256 "hello"
 ```
 
 See [docs/README.md](docs/README.md) for categories, each implemented tool, and copy-paste examples.

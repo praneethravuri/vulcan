@@ -228,10 +228,6 @@ func unicodeInspector(ctx context.Context, in registry.Input) (registry.Output, 
 	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
 }
 
-func unicodeConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return codePointConverter(ctx, in)
-}
-
 func asciiTable(ctx context.Context, in registry.Input) (registry.Output, error) {
 	var b strings.Builder
 	b.WriteString("Dec\tHex\tChar\n")
