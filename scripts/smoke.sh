@@ -7,7 +7,7 @@ BIN="${VU_BIN:-$ROOT/bin/vu}"
 
 if [[ ! -x "$BIN" ]]; then
   mkdir -p "$ROOT/bin"
-  (cd "$ROOT" && go build -o "$BIN" .)
+  (cd "$ROOT" && GOTOOLCHAIN="${GOTOOLCHAIN:-local}" go build -o "$BIN" .)
 fi
 
 echo "== help =="
