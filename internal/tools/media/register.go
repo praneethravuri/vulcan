@@ -46,4 +46,5 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("screen-recorder", screenRecorder)
 	reg.MustRegister("webcam-recorder", webcamRecorder)
 	reg.MustRegister("voice-recorder", voiceRecorder)
+	reg.MustRegister("media-inspect", mediaInspect)
 }

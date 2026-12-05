@@ -62,4 +62,6 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("pdf-to-jpg", pdfToJPG)
 	reg.MustRegister("pdf-to-png", pdfToPNG)
 	reg.MustRegister("pdf-to-webp", pdfToWEBP)
+	reg.MustRegister("pdf-validate", pdfValidate)
+	reg.MustRegister("pdf-render", pdfRender)
 }

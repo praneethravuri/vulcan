@@ -133,6 +133,8 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("from", "", "source unit (temperature C|F|K)")
 	cmd.Flags().String("a", "", "first operand for percentage-calculator")
 	cmd.Flags().String("b", "", "second operand for percentage-calculator")
+	cmd.Flags().String("renderer", "", "pdf-render renderer (pdftoppm)")
+	cmd.Flags().String("dpi", "", "pdf-render resolution in DPI")
 
 	for _, name := range []string{
 		"apply",
