@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 
 	"charm.land/fang/v2"
@@ -27,8 +28,14 @@ func main() {
 
 func wantJSON(args []string) bool {
 	for _, a := range args {
-		if a == "--json" {
+		switch {
+		case a == "--json":
 			return true
+		case strings.HasPrefix(a, "--json="):
+			v, err := strconv.ParseBool(strings.TrimPrefix(a, "--json="))
+			if err == nil && v {
+				return true
+			}
 		}
 	}
 	return false
