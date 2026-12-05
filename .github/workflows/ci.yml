@@ -18,5 +18,5 @@ jobs:
       - name: Smoke
         run: |
           mkdir -p bin
-          go build -o bin/at .
-          AT_BIN=$PWD/bin/at bash scripts/smoke.sh
+          go build -o bin/vu .
+          VU_BIN=$PWD/bin/vu bash scripts/smoke.sh

@@ -1,15 +1,15 @@
-# agent-tools
+# vulcan
 
-`at` is a Go CLI that exposes a catalog of local utility tools for agents, humans, and harnesses.
+`vu` is a Go CLI that exposes a catalog of local utility tools for agents, humans, and harnesses.
 
 Tool ids are stable kebab-case slugs (`json-formatter`, `image-compress`). The registry always lists all **547** catalogued tools. Unimplemented tools return a structured stub error instead of a silent no-op.
 
 ## Install
 
 ```bash
-go install github.com/praneethravuri/agent-tools@latest
+go install github.com/praneethravuri/vulcan@latest
 # or from a checkout:
-go build -o bin/at .
+go build -o bin/vu .
 ```
 
 Requires Go 1.25+ (Fang v2).
@@ -17,31 +17,31 @@ Requires Go 1.25+ (Fang v2).
 ## Human usage
 
 ```bash
-at --help
-at list --category text
-at search json
-at describe json-formatter
-at run json-formatter '{"a":1}'
-echo '{"a":1}' | at run json-minifier
-at run password-generator --length 24 --charset ascii
+vu --help
+vu list --category text
+vu search json
+vu describe json-formatter
+vu run json-formatter '{"a":1}'
+echo '{"a":1}' | vu run json-minifier
+vu run password-generator --length 24 --charset ascii
 ```
 
 ## Agent / JSON usage
 
-Every `--json` response uses schema `at.v1`:
+Every `--json` response uses schema `vu.v1`:
 
 ```bash
-at list --json
-at describe hash-generator --json
-at --json run character-counter "hello agents"
-at --json run image-border   # stub → ok:false, error.code=stub
+vu list --json
+vu describe hash-generator --json
+vu --json run character-counter "hello agents"
+vu --json run image-border   # stub → ok:false, error.code=stub
 ```
 
 Success envelope:
 
 ```json
 {
-  "schema": "at.v1",
+  "schema": "vu.v1",
   "ok": true,
   "data": { }
 }
@@ -51,7 +51,7 @@ Stub / failure envelope:
 
 ```json
 {
-  "schema": "at.v1",
+  "schema": "vu.v1",
   "ok": false,
   "error": {
     "code": "stub",
@@ -80,4 +80,4 @@ go test ./...
 bash scripts/smoke.sh
 ```
 
-Catalog source for generation: `docs/agent-tools-catalog.md` (547 tools). Framing: `docs/agent-tools-cli-framing.md`.
+Catalog source for generation: `docs/vulcan-catalog.md` (547 tools). Framing: `docs/vulcan-cli-framing.md`.

@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"charm.land/fang/v2"
-	"github.com/praneethravuri/agent-tools/cmd"
+	"github.com/praneethravuri/vulcan/cmd"
 )
 
 func main() {

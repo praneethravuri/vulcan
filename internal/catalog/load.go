@@ -27,7 +27,7 @@ type RawTool struct {
 	Status      string   `json:"status"`
 }
 
-// Load parses the embedded agent-tools catalog.
+// Load parses the embedded vulcan catalog.
 func Load() (File, error) {
 	var f File
 	if err := json.Unmarshal(toolsJSON, &f); err != nil {

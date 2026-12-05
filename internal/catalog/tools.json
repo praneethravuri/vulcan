@@ -1,6 +1,6 @@
 {
-  "schema": "at.catalog.v1",
-  "source": "agent-tools-catalog",
+  "schema": "vu.catalog.v1",
+  "source": "vulcan-catalog",
   "count": 547,
   "tools": [
     {

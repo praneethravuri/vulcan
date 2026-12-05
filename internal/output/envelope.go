@@ -6,7 +6,7 @@ import (
 	"io"
 )
 
-const Schema = "at.v1"
+const Schema = "vu.v1"
 
 // Envelope is the machine-readable response shape for --json.
 type Envelope struct {

@@ -1,4 +1,4 @@
-module github.com/praneethravuri/agent-tools
+module github.com/praneethravuri/vulcan
 
 go 1.25.0
 

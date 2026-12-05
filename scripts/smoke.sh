@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Smoke-check the at binary against the framing DoD.
+# Smoke-check the vu binary against the framing DoD.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${AT_BIN:-$ROOT/bin/at}"
+BIN="${VU_BIN:-$ROOT/bin/vu}"
 
 if [[ ! -x "$BIN" ]]; then
   mkdir -p "$ROOT/bin"
@@ -14,7 +14,7 @@ echo "== help =="
 "$BIN" --help >/dev/null
 
 echo "== list --json (547) =="
-count="$("$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="at.v1" and d["ok"]; print(len(d["data"]["tools"]))')"
+count="$("$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; print(len(d["data"]["tools"]))')"
 [[ "$count" == "547" ]] || { echo "want 547 tools, got $count"; exit 1; }
 
 echo "== describe =="
@@ -22,11 +22,11 @@ echo "== describe =="
 
 echo "== stub =="
 set +e
-"$BIN" --json run image-border >/tmp/at-stub.json
+"$BIN" --json run image-border >/tmp/vu-stub.json
 code=$?
 set -e
 [[ "$code" -ne 0 ]] || { echo "stub should fail"; exit 1; }
-python3 -c 'import json; d=json.load(open("/tmp/at-stub.json")); assert d["ok"] is False and d["error"]["code"]=="stub"'
+python3 -c 'import json; d=json.load(open("/tmp/vu-stub.json")); assert d["ok"] is False and d["error"]["code"]=="stub"'
 
 run() {
   local id="$1"; shift

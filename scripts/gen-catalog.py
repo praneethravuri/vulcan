@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate internal/catalog/tools.json from the agent-tools catalog markdown.
+"""Generate internal/catalog/tools.json from the vulcan catalog markdown.
 
 Rerun:
-  python3 scripts/gen-catalog.py [/path/to/agent-tools-catalog.md]
+  python3 scripts/gen-catalog.py [/path/to/vulcan-catalog.md]
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SRC = ROOT / "docs" / "agent-tools-catalog.md"
+DEFAULT_SRC = ROOT / "docs" / "vulcan-catalog.md"
 OUT = ROOT / "internal" / "catalog" / "tools.json"
 
 HEADING_RE = re.compile(r"^## (.+)$")
@@ -81,8 +81,8 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "schema": "at.catalog.v1",
-        "source": "agent-tools-catalog",
+        "schema": "vu.catalog.v1",
+        "source": "vulcan-catalog",
         "count": len(tools),
         "tools": tools,
     }

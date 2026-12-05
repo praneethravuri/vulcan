@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/praneethravuri/agent-tools/cmd"
-	"github.com/praneethravuri/agent-tools/internal/output"
+	"github.com/praneethravuri/vulcan/cmd"
+	"github.com/praneethravuri/vulcan/internal/output"
 )
 
 func TestHelpAndListJSON(t *testing.T) {
@@ -29,7 +29,7 @@ func TestHelpAndListJSON(t *testing.T) {
 	if err := root.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), "at") {
+	if !strings.Contains(buf.String(), "vu") {
 		t.Fatalf("help missing binary name: %q", buf.String())
 	}
 

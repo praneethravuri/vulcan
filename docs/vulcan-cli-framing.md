@@ -1,4 +1,4 @@
-# Agent Tools Go CLI framing
+# Vulcan Go CLI framing
 
 Goal: a Go CLI that exposes most of the catalogued local tools so any agent, human, or harness can discover and run them.
 
@@ -6,24 +6,24 @@ Goal: a Go CLI that exposes most of the catalogued local tools so any agent, hum
 
 All code and project files live in this repo only:
 
-- GitHub: https://github.com/praneethravuri/agent-tools (default branch `main`)
-- Local checkout: `/Users/praneethravuri/projects/agent-tools`
+- GitHub: https://github.com/praneethravuri/vulcan (default branch `main`)
+- Local checkout: `/Users/praneethravuri/projects/vulcan`
 
-Do not put implementation outside that tree. Module path: `github.com/praneethravuri/agent-tools`. Binary name: `at`.
+Do not put implementation outside that tree. Module path: `github.com/praneethravuri/vulcan`. Binary name: `vu`.
 
 Smallest useful product: one binary with a machine-readable tool registry, agent meta commands (`list`, `search`, `describe`, `run`), and a first wave of pure-Go tools that prove the loop.
 
 ## Definition of done (falsifiable)
 
-1. `at --help` and `at list --json` work from a built binary.
-2. `at list --json` returns every catalogued tool id (547) with name, category, description, and `status` (`implemented` or `stub`).
+1. `vu --help` and `vu list --json` work from a built binary.
+2. `vu list --json` returns every catalogued tool id (547) with name, category, description, and `status` (`implemented` or `stub`).
 3. At least one tool per high-value category below runs end to end on real input and writes real output (not a mock).
 4. `go test ./...` passes. A scripted smoke check exercises `list`, `describe`, and each implemented tool.
 5. README documents install, human usage, and agent JSON usage.
 
 ## Scope
 
-Source catalog: `/cursor/stores/self/docs/agent-tools-catalog.md` (547 unique tools, 12 categories). Use ids, names, descriptions, and categories from that inventory only.
+Source catalog: `/cursor/stores/self/docs/vulcan-catalog.md` (547 unique tools, 12 categories). Use ids, names, descriptions, and categories from that inventory only.
 
 | Wave | Categories (priority) | Why first |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Rough size (inferred from catalog): ~300 pure-Go-friendly tools in waves 1 to 2,
 
 ## Rigor
 
-High for the CLI contract and registry. Medium for individual tools until a category has a shared test harness. One-way door is the public CLI surface (`at`, JSON shapes, tool ids). Tool bodies are reversible.
+High for the CLI contract and registry. Medium for individual tools until a category has a shared test harness. One-way door is the public CLI surface (`vu`, JSON shapes, tool ids). Tool bodies are reversible.
 
 ## Library pick (Context7)
 
@@ -67,11 +67,11 @@ Domain libraries (imaging, PDF, zip) stay undecided until each wave. Resolve the
 ## Public shape (draft)
 
 ```text
-at list [--category text] [--status implemented] [--json]
-at search <query> [--json]
-at describe <tool-id> [--json]
-at run <tool-id> [flags] [args...]
-at <category> <tool> ...   # human sugar over the same registry
+vu list [--category text] [--status implemented] [--json]
+vu search <query> [--json]
+vu describe <tool-id> [--json]
+vu run <tool-id> [flags] [args...]
+vu <category> <tool> ...   # human sugar over the same registry
 ```
 
 Global flags: `--json`, `--quiet`, stdin/stdout file conventions documented once.
@@ -97,7 +97,7 @@ One registry map. Meta commands read it. Category commands are views over it. No
 
 ## Designed workflow (for the implementation worker)
 
-1. Work only under `/Users/praneethravuri/projects/agent-tools` (clone of `github.com/praneethravuri/agent-tools`, branch `main`). Cobra+Fang root, CI test job.
+1. Work only under `/Users/praneethravuri/projects/vulcan` (clone of `github.com/praneethravuri/vulcan`, branch `main`). Cobra+Fang root, CI test job.
 2. Build lever: generate `internal/catalog/tools.json` + Go registry stubs from the tools catalog.
 3. Verification harness: `scripts/smoke.sh` against the binary (baseline empty then grow).
 4. Implement wave-1 tools in small verified batches (text/data/dev first).
@@ -105,10 +105,14 @@ One registry map. Meta commands read it. Category commands are views over it. No
 
 ## Open choices (proceeded without blocking)
 
-- Binary name: `at` (agent tools). Module: `github.com/praneethravuri/agent-tools`.
-- JSON schema version field: `at.v1` in every `--json` envelope.
+- Binary name: `vu` (Vulcan). Module: `github.com/praneethravuri/vulcan`.
+- JSON schema version field: `vu.v1` in every `--json` envelope.
 - Stubs stay in the binary so agents can discover coverage without a second catalog.
+
+## Rename from agent-tools
+
+Former names: project `agent-tools`, binary `at`, schema `at.v1`, path `/Users/praneethravuri/projects/agent-tools`.
 
 ## Handoff
 
-Implementation runs in `https://github.com/praneethravuri/agent-tools` with the local tree at `/Users/praneethravuri/projects/agent-tools`. Framing and catalog for agents live under the Project store `docs/` until copied into that repo by the implementation worker.
+Implementation runs in `https://github.com/praneethravuri/vulcan` with the local tree at `/Users/praneethravuri/projects/vulcan`. Framing and catalog for agents live under the Project store `docs/` until copied into that repo by the implementation worker.

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/praneethravuri/agent-tools/internal/catalog"
-	"github.com/praneethravuri/agent-tools/internal/registry"
-	"github.com/praneethravuri/agent-tools/internal/tools/data"
+	"github.com/praneethravuri/vulcan/internal/catalog"
+	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/tools/data"
 )
 
 func TestJSONFormatter(t *testing.T) {

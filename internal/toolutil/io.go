@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/praneethravuri/agent-tools/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/registry"
 )
 
 // ReadText returns stdin if present and non-empty, else joined args.

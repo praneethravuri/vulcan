@@ -3,9 +3,9 @@ package registry_test
 import (
 	"testing"
 
-	"github.com/praneethravuri/agent-tools/internal/catalog"
-	"github.com/praneethravuri/agent-tools/internal/registry"
-	"github.com/praneethravuri/agent-tools/internal/tools"
+	"github.com/praneethravuri/vulcan/internal/catalog"
+	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/tools"
 )
 
 func TestCatalogCount(t *testing.T) {

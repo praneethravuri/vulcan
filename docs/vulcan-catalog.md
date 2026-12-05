@@ -1,13 +1,13 @@
-# Agent Tools Catalog
+# Vulcan Catalog
 
-Source: inventory of local browser-style tools, mapped into the `at` CLI.
+Source: inventory of local browser-style tools, mapped into the `vu` CLI.
 
 
-Catalogued into 12 categories for the `at` CLI. Tool ids use `/tools/<slug>/` form.
+Catalogued into 12 categories for the `vu` CLI. Tool ids use `/tools/<slug>/` form.
 
 ## Overview
 
-**Agent Tools** catalogs **547** local utility tools across **12 categories** for the `at` CLI. Processing stays on-device. No account required for the CLI.
+**Vulcan** catalogs **547** local utility tools across **12 categories** for the `vu` CLI. Processing stays on-device. No account required for the CLI.
 
 Many tools are listed in more than one category on the site (cross-listed). Unique tool count is therefore lower than the sum of per-category counts.
 

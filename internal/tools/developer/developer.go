@@ -15,8 +15,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/praneethravuri/agent-tools/internal/registry"
-	"github.com/praneethravuri/agent-tools/internal/toolutil"
+	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
 // Register wave-1 developer tools.

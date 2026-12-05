@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/praneethravuri/agent-tools/internal/catalog"
+	"github.com/praneethravuri/vulcan/internal/catalog"
 )
 
 // Registry is the single source of truth for tool metadata and runners.

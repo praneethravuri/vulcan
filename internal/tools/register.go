@@ -1,12 +1,12 @@
 package tools
 
 import (
-	"github.com/praneethravuri/agent-tools/internal/registry"
-	"github.com/praneethravuri/agent-tools/internal/tools/data"
-	"github.com/praneethravuri/agent-tools/internal/tools/developer"
-	"github.com/praneethravuri/agent-tools/internal/tools/security"
-	"github.com/praneethravuri/agent-tools/internal/tools/text"
-	"github.com/praneethravuri/agent-tools/internal/tools/utilities"
+	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/tools/data"
+	"github.com/praneethravuri/vulcan/internal/tools/developer"
+	"github.com/praneethravuri/vulcan/internal/tools/security"
+	"github.com/praneethravuri/vulcan/internal/tools/text"
+	"github.com/praneethravuri/vulcan/internal/tools/utilities"
 )
 
 // RegisterAll wires wave-1 (and later) implementations into the registry.

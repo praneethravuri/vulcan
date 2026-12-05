@@ -3,8 +3,8 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/praneethravuri/agent-tools/internal/output"
-	"github.com/praneethravuri/agent-tools/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/output"
+	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/spf13/cobra"
 )
 
