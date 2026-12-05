@@ -122,17 +122,16 @@ func extractZipEntry(f *zip.File, outDir string) error {
 }
 
 func safeExtractPath(outDir, entryName string) (string, error) {
-	local, err := filepath.Localize(entryName)
-	if err != nil {
-		return "", fmt.Errorf("refusing unsafe zip entry %q: %w", entryName, err)
+	if entryName == "" || strings.Contains(entryName, `\`) || !filepath.IsLocal(entryName) {
+		return "", fmt.Errorf("refusing unsafe zip entry %q", entryName)
 	}
 	root, err := filepath.Abs(outDir)
 	if err != nil {
 		return "", fmt.Errorf("abs --out: %w", err)
 	}
-	dest := filepath.Join(root, local)
-	sep := string(os.PathSeparator)
-	if dest != root && !strings.HasPrefix(dest, root+sep) {
+	root = filepath.Clean(root)
+	dest := filepath.Join(root, entryName)
+	if !strings.HasPrefix(dest, root+string(os.PathSeparator)) {
 		return "", fmt.Errorf("refusing path escape for zip entry %q", entryName)
 	}
 	return dest, nil

@@ -274,35 +274,46 @@ func TestZipCreateBase64WhenNoOut(t *testing.T) {
 }
 
 func TestZipToolRejectsZipSlip(t *testing.T) {
-	reg := newFilesReg(t)
-	dir := t.TempDir()
-	zipPath := filepath.Join(dir, "evil.zip")
-	var buf bytes.Buffer
-	zw := zip.NewWriter(&buf)
-	w, err := zw.Create("../escape.txt")
-	if err != nil {
-		t.Fatal(err)
+	cases := []struct {
+		name  string
+		entry string
+	}{
+		{name: "parent", entry: "../escape.txt"},
+		{name: "nested", entry: "ok/../../escape.txt"},
+		{name: "absolute", entry: "/tmp/escape.txt"},
 	}
-	if _, err := w.Write([]byte("pwned")); err != nil {
-		t.Fatal(err)
-	}
-	if err := zw.Close(); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(zipPath, buf.Bytes(), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	outDir := filepath.Join(dir, "out")
-	outside := filepath.Join(dir, "escape.txt")
-	tool, _ := reg.Get("zip-tool")
-	_, err = tool.Run(context.Background(), registry.Input{
-		Flags: map[string]string{"in": zipPath, "out": outDir},
-	})
-	if err == nil {
-		t.Fatal("expected zip-slip rejection")
-	}
-	if _, err := os.Stat(outside); !os.IsNotExist(err) {
-		t.Fatalf("escaped write at %s: %v", outside, err)
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			reg := newFilesReg(t)
+			dir := t.TempDir()
+			zipPath := filepath.Join(dir, "evil.zip")
+			var buf bytes.Buffer
+			zw := zip.NewWriter(&buf)
+			w, err := zw.Create(tc.entry)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := w.Write([]byte("pwned")); err != nil {
+				t.Fatal(err)
+			}
+			if err := zw.Close(); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(zipPath, buf.Bytes(), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			outDir := filepath.Join(dir, "out")
+			tool, _ := reg.Get("zip-tool")
+			_, err = tool.Run(context.Background(), registry.Input{
+				Flags: map[string]string{"in": zipPath, "out": outDir},
+			})
+			if err == nil {
+				t.Fatal("expected zip-slip rejection")
+			}
+			if !strings.Contains(err.Error(), "refusing") {
+				t.Fatalf("err=%v", err)
+			}
+		})
 	}
 }
 
