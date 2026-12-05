@@ -74,6 +74,26 @@ echo "== run image-dimensions =="
 "$BIN" --json run image-dimensions --in "$IMG_TMP/in.png" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; m=d["data"]["meta"]; assert m["width"]==3 and m["height"]==3, m'
 echo "== run image-resize =="
 "$BIN" --json run image-resize --in "$IMG_TMP/in.png" --out "$IMG_TMP/out.png" --width 6 --height 6 | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
-rm -rf "$IMG_TMP"
+
+WAVE3_TMP="$(mktemp -d)"
+echo "hello wave3" > "$WAVE3_TMP/a.txt"
+echo "other" > "$WAVE3_TMP/b.txt"
+echo "== run zip-create =="
+"$BIN" --json run zip-create "$WAVE3_TMP/a.txt" "$WAVE3_TMP/b.txt" --out "$WAVE3_TMP/out.zip" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+echo "== run zip-browser =="
+"$BIN" --json run zip-browser --in "$WAVE3_TMP/out.zip" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert d["data"]["meta"]["count"]==2, d'
+echo "== run file-hash =="
+"$BIN" --json run file-hash --in "$WAVE3_TMP/a.txt" --algo sha256 | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert len(d["data"]["meta"]["hex"])==64'
+echo "== run mime-lookup =="
+"$BIN" --json run mime-lookup .png | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert "image/png" in d["data"]["stdout"]'
+echo "== run text-to-pdf =="
+"$BIN" --json run text-to-pdf "smoke pdf" --out "$WAVE3_TMP/smoke.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+echo "== run pdf-page-counter =="
+"$BIN" --json run pdf-page-counter --in "$WAVE3_TMP/smoke.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert d["data"]["meta"]["pages"]==1, d'
+echo "== run pdf-to-text =="
+"$BIN" --json run pdf-to-text --in "$WAVE3_TMP/smoke.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert "smoke pdf" in d["data"]["stdout"], d'
+echo "== run images-to-pdf =="
+"$BIN" --json run images-to-pdf --in "$IMG_TMP/in.png" --out "$WAVE3_TMP/from-img.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+rm -rf "$IMG_TMP" "$WAVE3_TMP"
 
 echo "smoke ok"

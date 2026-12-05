@@ -99,8 +99,8 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("unit", "auto", "bytes-converter unit")
 	cmd.Flags().Int("version", 4, "uuid version (only 4)")
 	cmd.Flags().String("key", "", "hmac key for hash-generator")
-	cmd.Flags().String("in", "", "input file path (image bytes)")
-	cmd.Flags().String("out", "", "output file path (image bytes)")
+	cmd.Flags().String("in", "", "input file path (image/pdf/zip bytes)")
+	cmd.Flags().String("out", "", "output file or directory path")
 	cmd.Flags().Int("width", 0, "target width in pixels")
 	cmd.Flags().Int("height", 0, "target height in pixels")
 	cmd.Flags().Float64("percent", 0, "scale percent for image-resize")
@@ -110,6 +110,7 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().Int("y", 0, "crop origin y")
 	cmd.Flags().String("format", "", "output image format (png|jpeg|gif)")
 	cmd.Flags().Int("quality", 75, "jpeg quality 1-100")
+	cmd.Flags().Int("span", 1, "pdf-split pages per output file")
 
 	return cmd
 }
