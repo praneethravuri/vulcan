@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Generate one docs page per category from implemented tools.
-
-Usage:
-  python3 scripts/gen-tool-docs.py
-"""
 
 from __future__ import annotations
 

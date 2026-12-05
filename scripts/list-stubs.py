@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""List catalog tools that are not MustRegister'd yet."""
 
 from __future__ import annotations
 
