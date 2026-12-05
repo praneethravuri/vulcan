@@ -109,6 +109,21 @@ code=$?
 set -e
 [[ "$code" -ne 0 ]] || { echo "checksum mismatch should fail"; exit 1; }
 python3 -c 'import json; d=json.load(open("/tmp/vu-checksum.json")); assert d["ok"] is False; assert d["data"]["meta"]["ok"] is False; assert "stdout" in d["data"]'
+echo "== run checksum-verify fail plain =="
+set +e
+"$BIN" run checksum-verify --algo sha256 --in "$WAVE3_TMP/bad.sha256" >/tmp/vu-checksum-plain.out
+code=$?
+set -e
+[[ "$code" -ne 0 ]] || { echo "plain checksum mismatch should fail"; exit 1; }
+python3 -c 't=open("/tmp/vu-checksum-plain.out").read(); assert "\"ok\": false" in t and "mismatch" in t, t[:400]'
+echo "== run pdf-validate fail =="
+echo "not a pdf" >"$WAVE3_TMP/bad.pdf"
+set +e
+"$BIN" --json run pdf-validate --in "$WAVE3_TMP/bad.pdf" >/tmp/vu-pdf-validate.json
+code=$?
+set -e
+[[ "$code" -ne 0 ]] || { echo "invalid pdf should fail"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-pdf-validate.json")); assert d["ok"] is False; assert d["data"]["meta"]["valid"] is False; assert "stdout" in d["data"]'
 MEDIA_TMP="$(mktemp -d)"
 echo "== run tone-generator =="
 "$BIN" --json run tone-generator --freq 440 --seconds 0.05 --rate 8000 --out "$MEDIA_TMP/tone.wav" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'

@@ -94,22 +94,65 @@ func splitJSONPath(path string) ([]string, error) {
 			i = j
 		case '[':
 			i++
-			j := strings.IndexByte(p[i:], ']')
-			if j < 0 {
+			if i >= len(p) {
 				return nil, fmt.Errorf("unclosed [ in path")
 			}
-			inner := strings.TrimSpace(p[i : i+j])
-			if inner == "" {
-				return nil, fmt.Errorf("empty array index")
-			}
-			if len(inner) >= 2 && ((inner[0] == '"' && inner[len(inner)-1] == '"') || (inner[0] == '\'' && inner[len(inner)-1] == '\'')) {
-				inner = inner[1 : len(inner)-1]
+			var inner string
+			if p[i] == '"' || p[i] == '\'' {
+				quote := p[i]
+				i++
+				start := i
+				for i < len(p) && p[i] != quote {
+					if p[i] == '\\' && i+1 < len(p) {
+						i += 2
+						continue
+					}
+					i++
+				}
+				if i >= len(p) {
+					return nil, fmt.Errorf("unclosed quote in path")
+				}
+				inner = unescapeJSONPathKey(p[start:i], quote)
+				i++
+				for i < len(p) && (p[i] == ' ' || p[i] == '\t') {
+					i++
+				}
+				if i >= len(p) || p[i] != ']' {
+					return nil, fmt.Errorf("expected ] after quoted key")
+				}
+				i++
+			} else {
+				j := strings.IndexByte(p[i:], ']')
+				if j < 0 {
+					return nil, fmt.Errorf("unclosed [ in path")
+				}
+				inner = strings.TrimSpace(p[i : i+j])
+				if inner == "" {
+					return nil, fmt.Errorf("empty array index")
+				}
+				i = i + j + 1
 			}
 			segs = append(segs, inner)
-			i = i + j + 1
 		default:
 			return nil, fmt.Errorf("invalid path syntax near %q", p[i:])
 		}
 	}
 	return segs, nil
+}
+
+func unescapeJSONPathKey(s string, quote byte) string {
+	var b strings.Builder
+	b.Grow(len(s))
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\\' && i+1 < len(s) {
+			next := s[i+1]
+			if next == quote || next == '\\' {
+				b.WriteByte(next)
+				i++
+				continue
+			}
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
 }

@@ -86,8 +86,8 @@ func TestPDFValidateRejectsGarbageAndTruncation(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, err := tool.Run(context.Background(), registry.Input{Flags: map[string]string{"in": garbage}})
-	if err != nil {
-		t.Fatal(err)
+	if err == nil || !strings.Contains(err.Error(), "pdf validation failed") {
+		t.Fatalf("want validation failure, err=%v", err)
 	}
 	view := decodeValidate(t, out.Stdout)
 	if view.Valid || view.Header.Present || view.Parse.OK || view.PageTree.OK {
@@ -96,14 +96,17 @@ func TestPDFValidateRejectsGarbageAndTruncation(t *testing.T) {
 	if !hasWarningKind(view, "header") || !hasWarningKind(view, "parse") {
 		t.Fatalf("warnings=%+v", view.Warnings)
 	}
+	if out.Meta["valid"] != false {
+		t.Fatalf("meta=%v", out.Meta)
+	}
 
 	truncated := filepath.Join(dir, "cut.pdf")
 	if err := os.WriteFile(truncated, []byte("%PDF-1.4\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	out, err = tool.Run(context.Background(), registry.Input{Flags: map[string]string{"in": truncated}})
-	if err != nil {
-		t.Fatal(err)
+	if err == nil || !strings.Contains(err.Error(), "pdf validation failed") {
+		t.Fatalf("want validation failure, err=%v", err)
 	}
 	view = decodeValidate(t, out.Stdout)
 	if view.Valid || !view.Header.Present || view.Header.Version != "1.4" || view.Parse.OK {

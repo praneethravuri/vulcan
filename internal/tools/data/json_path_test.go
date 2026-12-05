@@ -42,3 +42,36 @@ func TestJSONPathPreservesLargeIntegersAndArrays(t *testing.T) {
 		t.Fatalf("stdout=%q", out.Stdout)
 	}
 }
+
+func TestJSONPathQuotedKeyWithBracket(t *testing.T) {
+	file, err := catalog.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	reg := registry.New(file)
+	data.Register(reg)
+	tool, ok := reg.Get("json-path")
+	if !ok {
+		t.Fatal("missing json-path")
+	}
+	out, err := tool.Run(context.Background(), registry.Input{
+		Args:  []string{`{"a]b":{"c":9}}`},
+		Flags: map[string]string{"path": `$['a]b'].c`},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.TrimSpace(out.Stdout) != "9" {
+		t.Fatalf("stdout=%q", out.Stdout)
+	}
+	out, err = tool.Run(context.Background(), registry.Input{
+		Args:  []string{`{"x]y":1}`},
+		Flags: map[string]string{"path": `$["x]y"]`},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.TrimSpace(out.Stdout) != "1" {
+		t.Fatalf("stdout=%q", out.Stdout)
+	}
+}

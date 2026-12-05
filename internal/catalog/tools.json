@@ -1835,7 +1835,7 @@
     {
       "id": "json-path",
       "name": "JSONPath Tester",
-      "description": "Query JSON with $.store.book[*].title and filters",
+      "description": "Query JSON via $.key, $.arr[0], and $['quoted'] paths (no wildcards or filters)",
       "category": "data",
       "categories": [
         "data",

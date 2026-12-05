@@ -37,7 +37,7 @@ Implemented tools documented: **385**.
 python3 scripts/gen-tool-docs.py
 ```
 
-Catalog JSON comes from `python3 scripts/gen-catalog.py` using `docs/vulcan-catalog.md`.
+Catalog source of truth: `internal/catalog/tools.json` (normalize with `python3 scripts/gen-catalog.py`).
 
 ## Design notes
 

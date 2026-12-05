@@ -88,6 +88,11 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 					} else {
 						_ = output.WriteErr(cmd.OutOrStdout(), fail)
 					}
+				} else if out.Stdout != "" {
+					fmt.Fprint(cmd.OutOrStdout(), out.Stdout)
+					if !strings.HasSuffix(out.Stdout, "\n") {
+						fmt.Fprintln(cmd.OutOrStdout())
+					}
 				}
 				return err
 			}

@@ -63,7 +63,7 @@ func pdfValidate(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return registry.Output{
+	out := registry.Output{
 		Stdout:      string(raw) + "\n",
 		ContentType: "application/json",
 		Meta: map[string]any{
@@ -71,7 +71,11 @@ func pdfValidate(ctx context.Context, in registry.Input) (registry.Output, error
 			"pages":    report.PageTree.Pages,
 			"warnings": len(report.Warnings),
 		},
-	}, nil
+	}
+	if !report.Valid {
+		return out, fmt.Errorf("pdf validation failed")
+	}
+	return out, nil
 }
 
 func inspectPDF(ctx context.Context, path string) pdfValidateReport {
