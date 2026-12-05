@@ -278,7 +278,6 @@ func TestToneRejectsBadFlags(t *testing.T) {
 	}
 }
 
-
 func TestAudioSpeedRespectsFactor(t *testing.T) {
 	reg := newMediaReg(t)
 	dir := t.TempDir()

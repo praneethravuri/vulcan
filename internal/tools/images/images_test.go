@@ -312,7 +312,6 @@ func TestImageCompressQuality(t *testing.T) {
 	}
 }
 
-
 func TestBMPToPNG(t *testing.T) {
 	reg := newImagesReg(t)
 	dir := t.TempDir()
