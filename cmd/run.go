@@ -1,0 +1,114 @@
+package cmd
+
+import (
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/praneethravuri/vulcan/internal/output"
+	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
+)
+
+var errStub = fmt.Errorf("stub")
+
+func newRunCmd(reg *registry.Registry) *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "run <tool-id> [args...]",
+		Short: "Run a tool by catalog slug",
+		Args:  cobra.MinimumNArgs(1),
+		DisableFlagParsing: false,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			id := args[0]
+			toolArgs := args[1:]
+			t, ok := reg.Get(id)
+			if !ok {
+				jsonOut, _ := cmd.Root().PersistentFlags().GetBool("json")
+				if jsonOut {
+					_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
+						Code:    "not_found",
+						Message: fmt.Sprintf("unknown tool id %q", id),
+						Tool:    id,
+					})
+					return fmt.Errorf("unknown tool id %q", id)
+				}
+				return fmt.Errorf("unknown tool id %q", id)
+			}
+
+			jsonOut, _ := cmd.Root().PersistentFlags().GetBool("json")
+			if t.Status == registry.StatusStub || t.Run == nil {
+				if jsonOut {
+					_ = output.WriteErr(cmd.OutOrStdout(), output.StubError(id))
+					// Avoid Fang restyling; envelope already written.
+					cmd.SilenceErrors = true
+					return errStub
+				}
+				return fmt.Errorf("stub: %s is not implemented yet", id)
+			}
+
+			flags := collectToolFlags(cmd)
+			in := registry.Input{
+				Args:  toolArgs,
+				Flags: flags,
+				Stdin: cmd.InOrStdin(),
+			}
+			// When stdin is a TTY and args exist, don't block on stdin.
+			if fi, err := os.Stdin.Stat(); err == nil && (fi.Mode()&os.ModeCharDevice) != 0 {
+				in.Stdin = strings.NewReader("")
+			}
+
+			out, err := t.Run(cmd.Context(), in)
+			if err != nil {
+				if jsonOut {
+					_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
+						Code:    "run_failed",
+						Message: err.Error(),
+						Tool:    id,
+						Status:  string(t.Status),
+					})
+				}
+				return err
+			}
+
+			if jsonOut {
+				return output.WriteOK(cmd.OutOrStdout(), map[string]any{
+					"tool":         id,
+					"stdout":       out.Stdout,
+					"content_type": out.ContentType,
+					"meta":         out.Meta,
+				})
+			}
+			fmt.Fprint(cmd.OutOrStdout(), out.Stdout)
+			if out.Stdout != "" && !strings.HasSuffix(out.Stdout, "\n") {
+				fmt.Fprintln(cmd.OutOrStdout())
+			}
+			return nil
+		},
+	}
+
+	// Common tool flags (passed through Input.Flags).
+	cmd.Flags().String("indent", "2", "json indent spaces")
+	cmd.Flags().Bool("minify", false, "minify instead of beautify")
+	cmd.Flags().String("to", "json", "conversion target (json|yaml)")
+	cmd.Flags().String("algo", "sha256", "hash algorithm")
+	cmd.Flags().String("case", "snake", "target case for case-converter")
+	cmd.Flags().Int("count", 5, "lorem paragraph count")
+	cmd.Flags().Int("length", 16, "password / random length")
+	cmd.Flags().String("charset", "alnum", "password charset: alnum|alpha|hex|ascii")
+	cmd.Flags().String("find", "", "find-replace search string")
+	cmd.Flags().String("replace", "", "find-replace replacement")
+	cmd.Flags().String("unit", "auto", "bytes-converter unit")
+	cmd.Flags().Int("version", 4, "uuid version (4)")
+	cmd.Flags().String("key", "", "hmac key for hash-generator")
+
+	return cmd
+}
+
+func collectToolFlags(cmd *cobra.Command) map[string]string {
+	out := map[string]string{}
+	cmd.Flags().Visit(func(f *pflag.Flag) {
+		out[f.Name] = f.Value.String()
+	})
+	return out
+}
