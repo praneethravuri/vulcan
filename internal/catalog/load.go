@@ -10,10 +10,10 @@ import (
 var toolsJSON []byte
 
 type File struct {
-	Schema string     `json:"schema"`
-	Source string     `json:"source"`
-	Count  int        `json:"count"`
-	Tools  []RawTool  `json:"tools"`
+	Schema string    `json:"schema"`
+	Source string    `json:"source"`
+	Count  int       `json:"count"`
+	Tools  []RawTool `json:"tools"`
 }
 
 type RawTool struct {

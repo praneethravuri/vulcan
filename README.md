@@ -44,8 +44,8 @@ See [docs/README.md](docs/README.md) for categories, each implemented tool, and 
 
 ## Develop
 
-Install [pre-commit](https://pre-commit.com/) and make sure Python 3 is on your
-PATH. From the repository root, enable the hook and run it once over the checkout.
+Install [pre-commit](https://pre-commit.com/) and make sure Python 3 and Go's
+`gofmt` are on your PATH. From the repository root, enable the hook and run it once over the checkout.
 
 ```bash
 pre-commit install --allow-missing-config
@@ -53,6 +53,8 @@ pre-commit run --all-files
 ```
 
 The hooks validate JSON and YAML, check for unresolved merge conflict markers,
-and check catalog consistency when catalog or registration files change. If
-catalog normalization updates the catalog, review and stage the changes before
-retrying the commit.
+check Go formatting, and check catalog consistency when catalog or registration
+files change. Run `gofmt -w` on any Go files the hook lists. If catalog
+normalization updates the catalog, review and stage those changes before
+retrying the commit. CI runs the same hooks across all tracked files, alongside
+`go vet` and `go test`.

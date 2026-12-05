@@ -47,5 +47,4 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("webp-to-png", fromWebP("png"))
 	reg.MustRegister("webp-to-jpg", fromWebP("jpeg"))
 
-
 }

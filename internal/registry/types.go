@@ -14,13 +14,13 @@ const (
 )
 
 type Tool struct {
-	ID          string   `json:"id"`
-	Name        string   `json:"name"`
-	Category    string   `json:"category"`
-	Categories  []string `json:"categories,omitempty"`
-	Description string   `json:"description"`
-	Status      Status   `json:"status"`
-	Unavailable string   `json:"-"`
+	ID          string                                              `json:"id"`
+	Name        string                                              `json:"name"`
+	Category    string                                              `json:"category"`
+	Categories  []string                                            `json:"categories,omitempty"`
+	Description string                                              `json:"description"`
+	Status      Status                                              `json:"status"`
+	Unavailable string                                              `json:"-"`
 	Run         func(ctx context.Context, in Input) (Output, error) `json:"-"`
 }
 
