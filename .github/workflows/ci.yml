@@ -5,18 +5,60 @@ on:
     branches: [main, "cursor/**"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-go@v5
         with:
           go-version: "1.25.x"
+          cache: true
+
+      - name: Vet
+        run: go vet ./...
+
       - name: Test
         run: go test ./...
+
       - name: Smoke
         run: |
           mkdir -p bin
           go build -o bin/vu .
           VU_BIN=$PWD/bin/vu bash scripts/smoke.sh
+
+  vuln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+          cache: true
+
+      - name: Install govulncheck
+        run: GOTOOLCHAIN=auto go install golang.org/x/vuln/cmd/govulncheck@latest
+
+      - name: govulncheck
+        run: govulncheck ./...
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+          cache: true
+
+      - name: staticcheck
+        uses: dominikh/staticcheck-action@v1.4.0
+        with:
+          version: "latest"
+          install-go: false
