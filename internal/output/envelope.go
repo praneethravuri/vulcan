@@ -31,6 +31,10 @@ func WriteErr(w io.Writer, err Error) error {
 	return write(w, Envelope{Schema: Schema, OK: false, Error: &err})
 }
 
+func WriteFail(w io.Writer, err Error, data any) error {
+	return write(w, Envelope{Schema: Schema, OK: false, Error: &err, Data: data})
+}
+
 func write(w io.Writer, env Envelope) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")

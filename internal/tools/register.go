@@ -10,21 +10,15 @@ import (
 	"github.com/praneethravuri/vulcan/internal/tools/media"
 	"github.com/praneethravuri/vulcan/internal/tools/pdf"
 	"github.com/praneethravuri/vulcan/internal/tools/security"
-	"github.com/praneethravuri/vulcan/internal/tools/social"
-	"github.com/praneethravuri/vulcan/internal/tools/text"
-	"github.com/praneethravuri/vulcan/internal/tools/utilities"
 )
 
 func RegisterAll(reg *registry.Registry) {
-	text.Register(reg)
 	data.Register(reg)
 	developer.Register(reg)
-	utilities.Register(reg)
 	security.Register(reg)
 	images.Register(reg)
 	files.Register(reg)
 	pdf.Register(reg)
 	media.Register(reg)
 	design.Register(reg)
-	social.Register(reg)
 }

@@ -72,12 +72,22 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 			out, err := t.Run(cmd.Context(), in)
 			if err != nil {
 				if jsonOut {
-					_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
+					fail := output.Error{
 						Code:    "run_failed",
 						Message: err.Error(),
 						Tool:    id,
 						Status:  string(t.Status),
-					})
+					}
+					if out.Stdout != "" || out.Meta != nil {
+						_ = output.WriteFail(cmd.OutOrStdout(), fail, map[string]any{
+							"tool":         id,
+							"stdout":       out.Stdout,
+							"content_type": out.ContentType,
+							"meta":         out.Meta,
+						})
+					} else {
+						_ = output.WriteErr(cmd.OutOrStdout(), fail)
+					}
 				}
 				return err
 			}

@@ -50,7 +50,7 @@ func checksumVerify(ctx context.Context, in registry.Input) (registry.Output, er
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return registry.Output{
+	out := registry.Output{
 		Stdout:      string(body) + "\n",
 		ContentType: "application/json",
 		Meta: map[string]any{
@@ -61,7 +61,11 @@ func checksumVerify(ctx context.Context, in registry.Input) (registry.Output, er
 			"failures": report.Failures,
 			"files":    report.Files,
 		},
-	}, nil
+	}
+	if !report.OK {
+		return out, fmt.Errorf("checksum verification failed")
+	}
+	return out, nil
 }
 
 func parseChecksumAlgo(raw string) (string, error) {
