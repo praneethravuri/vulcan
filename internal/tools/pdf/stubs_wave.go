@@ -209,10 +209,6 @@ func pdfColorSpace(ctx context.Context, in registry.Input) (registry.Output, err
 	return registry.Output{Stdout: "color_space=DeviceRGB_or_mixed\n", ContentType: "text/plain"}, nil
 }
 
-func textishToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return textToPDF(ctx, in)
-}
-
 func htmlToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {

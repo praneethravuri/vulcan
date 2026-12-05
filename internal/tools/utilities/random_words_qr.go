@@ -125,15 +125,13 @@ func intToWords(n int64) string {
 	}
 	ones := []string{"", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"}
 	tens := []string{"", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
-	var under100 func(int64) string
-	under100 = func(x int64) string {
+	under100 := func(x int64) string {
 		if x < 20 {
 			return ones[x]
 		}
 		return strings.TrimSpace(tens[x/10] + " " + ones[x%10])
 	}
-	var under1000 func(int64) string
-	under1000 = func(x int64) string {
+	under1000 := func(x int64) string {
 		if x < 100 {
 			return under100(x)
 		}

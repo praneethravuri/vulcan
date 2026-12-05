@@ -19,13 +19,13 @@ count="$("$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin
 echo "== describe =="
 "$BIN" describe json-formatter --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["status"]=="implemented"'
 
-echo "== stub =="
+echo "== implemented image-border (needs --in) =="
 set +e
-"$BIN" --json run image-border >/tmp/vu-stub.json
+"$BIN" --json run image-border >/tmp/vu-image-border.json
 code=$?
 set -e
-[[ "$code" -ne 0 ]] || { echo "stub should fail"; exit 1; }
-python3 -c 'import json; d=json.load(open("/tmp/vu-stub.json")); assert d["ok"] is False and d["error"]["code"]=="stub"'
+[[ "$code" -ne 0 ]] || { echo "image-border without --in should fail"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-image-border.json")); assert d["ok"] is False and d["error"]["code"]!="stub", d'
 
 run() {
   local id="$1"; shift

@@ -228,10 +228,6 @@ func solidPNG(in registry.Input, w, h int, c color.Color) (registry.Output, erro
 			img.Set(x, y, c)
 		}
 	}
-	var buf strings.Builder
-	_ = buf
-	var b strings.Builder
-	_ = b
 	pr, pw := pngPipe()
 	if err := png.Encode(pw, img); err != nil {
 		return registry.Output{}, err
@@ -240,12 +236,6 @@ func solidPNG(in registry.Input, w, h int, c color.Color) (registry.Output, erro
 	data := pr.Bytes()
 	return toolutil.EmitBytes(in, data, "image/png", map[string]any{"width": w, "height": h})
 }
-
-type bufferCloser struct {
-	*strings.Builder
-}
-
-func (b bufferCloser) Close() error { return nil }
 
 type byteBuffer struct {
 	b []byte
