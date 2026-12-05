@@ -10,14 +10,12 @@ import (
 	"github.com/praneethravuri/vulcan/internal/catalog"
 )
 
-// Registry is the single source of truth for tool metadata and runners.
 type Registry struct {
 	mu    sync.RWMutex
 	byID  map[string]*Tool
 	order []string
 }
 
-// New builds a registry from the embedded catalog. All tools start as stubs.
 func New(file catalog.File) *Registry {
 	r := &Registry{
 		byID:  make(map[string]*Tool, len(file.Tools)),
@@ -39,7 +37,6 @@ func New(file catalog.File) *Registry {
 	return r
 }
 
-// Register marks a tool implemented and attaches its Run function.
 func (r *Registry) Register(id string, run func(ctx context.Context, in Input) (Output, error)) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -52,14 +49,12 @@ func (r *Registry) Register(id string, run func(ctx context.Context, in Input) (
 	return nil
 }
 
-// MustRegister panics if id is missing. Used by init wiring.
 func (r *Registry) MustRegister(id string, run func(ctx context.Context, in Input) (Output, error)) {
 	if err := r.Register(id, run); err != nil {
 		panic(err)
 	}
 }
 
-// Get returns a tool by id.
 func (r *Registry) Get(id string) (*Tool, bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -67,13 +62,11 @@ func (r *Registry) Get(id string) (*Tool, bool) {
 	return t, ok
 }
 
-// ListOptions filters List results.
 type ListOptions struct {
 	Category string
 	Status   Status
 }
 
-// List returns tools in catalog order, optionally filtered.
 func (r *Registry) List(opts ListOptions) []Info {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -91,7 +84,6 @@ func (r *Registry) List(opts ListOptions) []Info {
 	return out
 }
 
-// Search returns tools whose id, name, description, or category match query.
 func (r *Registry) Search(query string) []Info {
 	q := strings.ToLower(strings.TrimSpace(query))
 	if q == "" {
@@ -112,7 +104,6 @@ func (r *Registry) Search(query string) []Info {
 	return out
 }
 
-// Count returns total tools and how many are implemented.
 func (r *Registry) Count() (total, implemented int) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -125,7 +116,6 @@ func (r *Registry) Count() (total, implemented int) {
 	return total, implemented
 }
 
-// IDs returns all tool ids in catalog order.
 func (r *Registry) IDs() []string {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -134,7 +124,6 @@ func (r *Registry) IDs() []string {
 	return out
 }
 
-// ImplementedIDs returns sorted implemented tool ids (stable for tests).
 func (r *Registry) ImplementedIDs() []string {
 	r.mu.RLock()
 	defer r.mu.RUnlock()

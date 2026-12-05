@@ -4,12 +4,12 @@ import (
 	"bytes"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
 )
 
-// ReadText returns stdin if present and non-empty, else joined args.
 func ReadText(in registry.Input) (string, error) {
 	var buf bytes.Buffer
 	if in.Stdin != nil {
@@ -26,7 +26,29 @@ func ReadText(in registry.Input) (string, error) {
 	return "", fmt.Errorf("no input: provide args or stdin")
 }
 
-// Flag returns a flag value or default.
+func ReadBytes(in registry.Input) ([]byte, error) {
+	if path := Flag(in, "in", ""); path != "" {
+		b, err := os.ReadFile(path)
+		if err != nil {
+			return nil, fmt.Errorf("read --in: %w", err)
+		}
+		if len(b) == 0 {
+			return nil, fmt.Errorf("no input: --in file is empty")
+		}
+		return b, nil
+	}
+	var buf bytes.Buffer
+	if in.Stdin != nil {
+		if _, err := io.Copy(&buf, in.Stdin); err != nil {
+			return nil, fmt.Errorf("read stdin: %w", err)
+		}
+	}
+	if buf.Len() == 0 {
+		return nil, fmt.Errorf("no input: provide --in or stdin")
+	}
+	return buf.Bytes(), nil
+}
+
 func Flag(in registry.Input, key, def string) string {
 	if in.Flags == nil {
 		return def

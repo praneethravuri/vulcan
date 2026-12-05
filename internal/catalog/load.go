@@ -9,7 +9,6 @@ import (
 //go:embed tools.json
 var toolsJSON []byte
 
-// File is the on-disk / embedded catalog document.
 type File struct {
 	Schema string     `json:"schema"`
 	Source string     `json:"source"`
@@ -17,7 +16,6 @@ type File struct {
 	Tools  []RawTool  `json:"tools"`
 }
 
-// RawTool is one catalog entry before Run handlers are wired.
 type RawTool struct {
 	ID          string   `json:"id"`
 	Name        string   `json:"name"`
@@ -27,7 +25,6 @@ type RawTool struct {
 	Status      string   `json:"status"`
 }
 
-// Load parses the embedded vulcan catalog.
 func Load() (File, error) {
 	var f File
 	if err := json.Unmarshal(toolsJSON, &f); err != nil {

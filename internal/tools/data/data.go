@@ -14,7 +14,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Register wave-1 data tools.
 func Register(reg *registry.Registry) {
 	reg.MustRegister("json-formatter", jsonFormatter)
 	reg.MustRegister("json-validator", jsonValidator)
@@ -157,7 +156,6 @@ func yamlJSON(ctx context.Context, in registry.Input) (registry.Output, error) {
 	}
 }
 
-// convertMapKeys normalizes yaml map[any]any into map[string]any for JSON.
 func convertMapKeys(v any) any {
 	switch x := v.(type) {
 	case map[any]any:

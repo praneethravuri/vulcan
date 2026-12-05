@@ -19,7 +19,6 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-// Register wave-1 developer tools.
 func Register(reg *registry.Registry) {
 	reg.MustRegister("base64", base64Encode)
 	reg.MustRegister("base64-decode", base64Decode)

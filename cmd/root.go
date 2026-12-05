@@ -9,10 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// Version is set via -ldflags during build.
 var Version = "0.1.0"
 
-// NewRoot builds the vu command tree.
 func NewRoot() (*cobra.Command, *registry.Registry, error) {
 	file, err := catalog.Load()
 	if err != nil {
@@ -43,7 +41,6 @@ all catalogued tools; unimplemented ones return a structured stub error.`,
 	return root, reg, nil
 }
 
-// MustRoot panics on catalog load failure (used by main).
 func MustRoot() *cobra.Command {
 	root, _, err := NewRoot()
 	if err != nil {

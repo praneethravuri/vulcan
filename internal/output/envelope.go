@@ -8,7 +8,6 @@ import (
 
 const Schema = "vu.v1"
 
-// Envelope is the machine-readable response shape for --json.
 type Envelope struct {
 	Schema string `json:"schema"`
 	OK     bool   `json:"ok"`
@@ -16,7 +15,6 @@ type Envelope struct {
 	Error  *Error `json:"error,omitempty"`
 }
 
-// Error is a structured failure (including honest stubs).
 type Error struct {
 	Code    string `json:"code"`
 	Message string `json:"message"`
@@ -24,12 +22,10 @@ type Error struct {
 	Status  string `json:"status,omitempty"`
 }
 
-// WriteOK writes a success envelope.
 func WriteOK(w io.Writer, data any) error {
 	return write(w, Envelope{Schema: Schema, OK: true, Data: data})
 }
 
-// WriteErr writes a failure envelope.
 func WriteErr(w io.Writer, err Error) error {
 	return write(w, Envelope{Schema: Schema, OK: false, Error: &err})
 }
@@ -43,7 +39,6 @@ func write(w io.Writer, env Envelope) error {
 	return nil
 }
 
-// StubError builds the structured error for an unimplemented tool.
 func StubError(toolID string) Error {
 	return Error{
 		Code:    "stub",

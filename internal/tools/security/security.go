@@ -13,7 +13,6 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-// Register wave-1 security tools.
 func Register(reg *registry.Registry) {
 	reg.MustRegister("password-generator", passwordGenerator)
 	reg.MustRegister("pin-generator", pinGenerator)
