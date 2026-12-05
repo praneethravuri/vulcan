@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Smoke-check the vu binary against the framing DoD.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
