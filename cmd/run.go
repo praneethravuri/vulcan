@@ -40,7 +40,6 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 			if t.Status == registry.StatusStub || t.Run == nil {
 				if jsonOut {
 					_ = output.WriteErr(cmd.OutOrStdout(), output.StubError(id))
-					// Avoid Fang restyling; envelope already written.
 					cmd.SilenceErrors = true
 					return errStub
 				}
@@ -53,7 +52,6 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 				Flags: flags,
 				Stdin: cmd.InOrStdin(),
 			}
-			// When stdin is a TTY and args exist, don't block on stdin.
 			if fi, err := os.Stdin.Stat(); err == nil && (fi.Mode()&os.ModeCharDevice) != 0 {
 				in.Stdin = strings.NewReader("")
 			}
@@ -87,7 +85,6 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 		},
 	}
 
-	// Common tool flags (passed through Input.Flags).
 	cmd.Flags().String("indent", "2", "json indent spaces")
 	cmd.Flags().Bool("minify", false, "minify instead of beautify")
 	cmd.Flags().String("to", "json", "conversion target (json|yaml)")

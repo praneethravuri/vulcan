@@ -11,7 +11,6 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-// Register wave-1 utilities tools.
 func Register(reg *registry.Registry) {
 	reg.MustRegister("bytes-converter", bytesConverter)
 	reg.MustRegister("unix-timestamp", unixTimestamp)
@@ -28,7 +27,6 @@ func bytesConverter(ctx context.Context, in registry.Input) (registry.Output, er
 	if err != nil {
 		return registry.Output{}, fmt.Errorf("parse bytes: %w", err)
 	}
-	// If input looks like "1.5 KB", convert to bytes first.
 	parts := strings.Fields(s)
 	if len(parts) >= 2 {
 		unit := strings.ToUpper(parts[1])

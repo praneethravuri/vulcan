@@ -10,7 +10,6 @@ import (
 	"github.com/praneethravuri/vulcan/internal/registry"
 )
 
-// ReadText returns stdin if present and non-empty, else joined args.
 func ReadText(in registry.Input) (string, error) {
 	var buf bytes.Buffer
 	if in.Stdin != nil {
@@ -50,7 +49,6 @@ func ReadBytes(in registry.Input) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// Flag returns a flag value or default.
 func Flag(in registry.Input, key, def string) string {
 	if in.Flags == nil {
 		return def

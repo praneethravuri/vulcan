@@ -12,7 +12,6 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-// Register wave-1 text tools.
 func Register(reg *registry.Registry) {
 	reg.MustRegister("character-counter", characterCounter)
 	reg.MustRegister("case-converter", caseConverter)
