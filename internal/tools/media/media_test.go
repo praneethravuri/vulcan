@@ -42,29 +42,11 @@ func TestRegisterWave4MediaTools(t *testing.T) {
 	}
 }
 
-func TestCaptureToolsUnavailable(t *testing.T) {
+func TestCaptureToolsAbsent(t *testing.T) {
 	reg := newMediaReg(t)
-	for _, tc := range []struct {
-		id   string
-		need string
-	}{
-		{"voice-recorder", "microphone"},
-		{"screen-recorder", "screen"},
-		{"webcam-recorder", "webcam"},
-	} {
-		tool, ok := reg.Get(tc.id)
-		if !ok || tool.Status != registry.StatusUnavailable {
-			t.Fatalf("%s status=%v ok=%v", tc.id, tool, ok)
-		}
-		_, err := tool.Run(context.Background(), registry.Input{})
-		if err == nil || !strings.Contains(err.Error(), "unavailable") || !strings.Contains(strings.ToLower(err.Error()), tc.need) {
-			t.Fatalf("%s err=%v", tc.id, err)
-		}
-	}
-	for _, item := range reg.List(registry.ListOptions{}) {
-		switch item.ID {
-		case "voice-recorder", "screen-recorder", "webcam-recorder":
-			t.Fatalf("%s visible in default list", item.ID)
+	for _, id := range []string{"voice-recorder", "screen-recorder", "webcam-recorder"} {
+		if _, ok := reg.Get(id); ok {
+			t.Fatalf("%s should not be in catalog", id)
 		}
 	}
 }

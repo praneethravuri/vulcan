@@ -12,24 +12,17 @@ fi
 echo "== help =="
 "$BIN" --help >/dev/null
 
-echo "== list --json (unavailable hidden) =="
-"$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; total=d["data"]["total"]; tools=d["data"]["tools"]; assert total>0; assert all(t["status"]!="unavailable" for t in tools), "unavailable leaked"; assert all(t["category"] not in {"business","social","utilities","text"} for t in tools); assert len(tools)<total'
+echo "== list --json (working tools only) =="
+"$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; total=d["data"]["total"]; tools=d["data"]["tools"]; assert total>0; assert len(tools)==total; assert all(t["status"]=="implemented" for t in tools), "non-implemented leaked"; assert all(t["category"] not in {"business","social","utilities","text"} for t in tools)'
 echo "== list --category business empty =="
 "$BIN" list --json --category business | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["count"]==0, d'
-echo "== unavailable pdf-redact =="
+echo "== removed tools not found =="
 set +e
-"$BIN" --json run pdf-redact >/tmp/vu-unavail.json
+"$BIN" --json run voice-recorder >/tmp/vu-missing.json
 code=$?
 set -e
-[[ "$code" -ne 0 ]] || { echo "pdf-redact should fail"; exit 1; }
-python3 -c 'import json; d=json.load(open("/tmp/vu-unavail.json")); assert d["ok"] is False and d["error"]["code"]=="unavailable", d'
-echo "== unavailable voice-recorder =="
-set +e
-"$BIN" --json run voice-recorder >/tmp/vu-voice.json
-code=$?
-set -e
-[[ "$code" -ne 0 ]] || { echo "voice-recorder should fail"; exit 1; }
-python3 -c 'import json; d=json.load(open("/tmp/vu-voice.json")); assert d["ok"] is False and d["error"]["code"]=="unavailable", d; assert "microphone" in d["error"]["message"].lower()'
+[[ "$code" -ne 0 ]] || { echo "voice-recorder should be absent"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-missing.json")); assert d["ok"] is False and d["error"]["code"]=="not_found", d'
 
 echo "== describe =="
 "$BIN" describe json-formatter --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["status"]=="implemented"'

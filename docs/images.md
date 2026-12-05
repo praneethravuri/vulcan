@@ -2,15 +2,13 @@
 
 Resize, convert, and inspect images with Go's image packages.
 
-98 tools.
+96 tools.
 
 ## Contents
 
 - [`add-caption`](#add-caption)
 - [`add-text-to-image`](#add-text-to-image)
 - [`app-icon-generator`](#app-icon-generator)
-- [`avif-to-jpg`](#avif-to-jpg)
-- [`avif-to-png`](#avif-to-png)
 - [`background-generator`](#background-generator)
 - [`batch-compress`](#batch-compress)
 - [`batch-convert`](#batch-convert)
@@ -133,26 +131,6 @@ Every iOS and Android launcher icon size from one image.
 
 ```bash
 vu run app-icon-generator
-```
-
-## `avif-to-jpg`
-
-**AVIF to JPG**
-
-Convert AVIF images to JPG, one or many.
-
-```bash
-vu run avif-to-jpg
-```
-
-## `avif-to-png`
-
-**AVIF to PNG**
-
-Convert AVIF images to PNG, one or many.
-
-```bash
-vu run avif-to-png
 ```
 
 ## `background-generator`

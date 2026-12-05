@@ -54,8 +54,8 @@ func TestHelpAndListJSON(t *testing.T) {
 	if !ok {
 		t.Fatalf("tools type %T", data["tools"])
 	}
-	if n := len(tools); n >= total || n < total-20 {
-		t.Fatalf("tools len=%d total=%d (default list hides unavailable)", n, total)
+	if n := len(tools); n != total {
+		t.Fatalf("tools len=%d total=%d (catalog is working tools only)", n, total)
 	}
 }
 

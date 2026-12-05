@@ -20,14 +20,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "internal" / "catalog" / "tools.json"
 TOOLS_DIR = ROOT / "internal" / "tools"
-REGISTER_RE = re.compile(r'MustRegister(?:Unavailable)?\("([^"]+)"')
+REGISTER_RE = re.compile(r'MustRegister\("([^"]+)"')
+UNAVAILABLE_RE = re.compile(r'MustRegisterUnavailable\("([^"]+)"')
 
 
-def registered_ids() -> set[str]:
+def registered_ids() -> tuple[set[str], set[str]]:
     ids: set[str] = set()
+    banned: set[str] = set()
     for path in TOOLS_DIR.rglob("register.go"):
-        ids.update(REGISTER_RE.findall(path.read_text(encoding="utf-8")))
-    return ids
+        text = path.read_text(encoding="utf-8")
+        ids.update(REGISTER_RE.findall(text))
+        banned.update(UNAVAILABLE_RE.findall(text))
+    return ids, banned
 
 
 def main() -> int:
@@ -66,7 +70,14 @@ def main() -> int:
     data["tools"] = tools
     OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    reg = registered_ids()
+    reg, banned = registered_ids()
+    if banned:
+        print(
+            "MustRegisterUnavailable is banned; remove these ids from the catalog instead:",
+            ", ".join(sorted(banned)),
+            file=sys.stderr,
+        )
+        return 1
     missing_reg = sorted(seen - reg)
     missing_cat = sorted(reg - seen)
     if missing_reg:

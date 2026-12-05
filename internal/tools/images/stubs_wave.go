@@ -81,10 +81,6 @@ func fromWebP(format string) func(context.Context, registry.Input) (registry.Out
 	}
 }
 
-func avifUnsupported(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("avif decode/encode is not available in this build")
-}
-
 func solidImage(w, h int, c color.Color) *image.NRGBA {
 	dst := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for y := 0; y < h; y++ {
