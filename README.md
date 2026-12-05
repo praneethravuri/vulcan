@@ -12,7 +12,7 @@ go install github.com/praneethravuri/vulcan@latest
 go build -o bin/vu .
 ```
 
-Requires Go 1.25+ (Fang v2).
+Requires Go 1.27+ (Fang v2).
 
 ## Human usage
 
