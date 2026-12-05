@@ -73,7 +73,7 @@ Binary tool output in JSON mode may set `meta.encoding=base64` and put base64 in
 | 1 | Done | Text, Data, Developer, Utilities, Security |
 | 2 | Done | Images (stdlib `image`) |
 | 3 | Done | PDF (`pdfcpu`), file archives (stdlib) |
-| 4 | Later | Media (audio/video; often ffmpeg) |
+| 4 | Partial | Media WAV/GIF (stdlib); video/codec stubs |
 
 ### Wave 1 (implemented)
 
@@ -99,6 +99,12 @@ PDF (`github.com/pdfcpu/pdfcpu`): `pdf-merge`, `pdf-split`, `pdf-page-counter`, 
 
 Path I/O: prefer `vu run pdf-merge a.pdf b.pdf --out out.pdf`. Binary JSON stdout uses `meta.encoding=base64`. `pdf-to-text` extracts content-stream literal/hex strings only (not a full Unicode text extract). `pdf-split` writes into `--out` with `--span` pages per file.
 
+### Wave 4 (partial)
+
+`tone-generator`, `noise-generator`, `dtmf-generator`, `gif-frames`, `gif-maker`, `gif-maker-media` (alias of `gif-maker`).
+
+WAV tools write PCM16 mono (`--freq`, `--seconds`, `--rate`; `--out` or base64). `gif-frames` writes PNG frames under `--out`. `gif-maker` takes image path args and `--delay` ms. Video and lossy codec tools stay stubs (no ffmpeg).
+
 ## Layout
 
 Each implemented tool lives in its own Go file under `internal/tools/<category>/`. Shared helpers stay in sibling files such as `register.go`, `jsonutil.go`, or `image_io.go`.
@@ -113,6 +119,7 @@ internal/tools/
   images/image_resize.go
   files/zip_create.go
   pdf/pdf_merge.go
+  media/tone_generator.go
 ```
 
 ## Contract notes

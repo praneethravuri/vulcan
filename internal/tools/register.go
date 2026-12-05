@@ -6,6 +6,7 @@ import (
 	"github.com/praneethravuri/vulcan/internal/tools/developer"
 	"github.com/praneethravuri/vulcan/internal/tools/files"
 	"github.com/praneethravuri/vulcan/internal/tools/images"
+	"github.com/praneethravuri/vulcan/internal/tools/media"
 	"github.com/praneethravuri/vulcan/internal/tools/pdf"
 	"github.com/praneethravuri/vulcan/internal/tools/security"
 	"github.com/praneethravuri/vulcan/internal/tools/text"
@@ -21,4 +22,5 @@ func RegisterAll(reg *registry.Registry) {
 	images.Register(reg)
 	files.Register(reg)
 	pdf.Register(reg)
+	media.Register(reg)
 }
