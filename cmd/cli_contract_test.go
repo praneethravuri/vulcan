@@ -97,6 +97,62 @@ func TestJSONInvalidFlagEnvelope(t *testing.T) {
 	}
 }
 
+func TestJSONEqualsTrueUsageEnvelope(t *testing.T) {
+	bin := buildTestBinary(t)
+	for _, jsonFlag := range []string{"--json=true", "--json=1"} {
+		t.Run(jsonFlag, func(t *testing.T) {
+			c := exec.Command(bin, "list", jsonFlag, "--quiet=invalid")
+			var stdout, stderr bytes.Buffer
+			c.Stdout = &stdout
+			c.Stderr = &stderr
+			err := c.Run()
+			if err == nil {
+				t.Fatal("expected failure")
+			}
+			if stderr.Len() != 0 {
+				t.Fatalf("stderr=%q", stderr.String())
+			}
+			var env output.Envelope
+			if err := json.Unmarshal(stdout.Bytes(), &env); err != nil {
+				t.Fatalf("json: %v\n%s", err, stdout.String())
+			}
+			if env.Schema != output.Schema || env.OK || env.Error == nil || env.Error.Code != "usage" {
+				t.Fatalf("envelope=%+v", env)
+			}
+			if !strings.Contains(strings.ToLower(env.Error.Message), "quiet") {
+				t.Fatalf("message=%q", env.Error.Message)
+			}
+		})
+	}
+}
+
+func TestListUnknownStatusJSON(t *testing.T) {
+	root, _, err := cmd.NewRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	root.SetOut(&buf)
+	root.SetArgs([]string{"list", "--json", "--status", "unknown"})
+	err = root.Execute()
+	if err == nil {
+		t.Fatal("expected error")
+	}
+	var env output.Envelope
+	if err := json.Unmarshal(buf.Bytes(), &env); err != nil {
+		t.Fatalf("json: %v\n%s", err, buf.String())
+	}
+	if env.Schema != output.Schema || env.OK || env.Error == nil {
+		t.Fatalf("envelope=%+v", env)
+	}
+	if env.Error.Code != "usage" && env.Error.Code != "invalid_argument" {
+		t.Fatalf("code=%q", env.Error.Code)
+	}
+	if !strings.Contains(strings.ToLower(env.Error.Message), "status") {
+		t.Fatalf("message=%q", env.Error.Message)
+	}
+}
+
 func buildTestBinary(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
