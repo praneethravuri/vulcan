@@ -1,11 +1,14 @@
 package data
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"strconv"
 	"strings"
 
+	"github.com/praneethravuri/vulcan/internal/registry"
 	"gopkg.in/yaml.v3"
 )
 
@@ -13,6 +16,28 @@ type yamlIntDigits string
 
 func (d yamlIntDigits) MarshalYAML() (any, error) {
 	return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!int", Value: string(d)}, nil
+}
+
+func readStdin(in registry.Input) (string, error) {
+	if in.Stdin == nil {
+		return "", nil
+	}
+	b, err := io.ReadAll(in.Stdin)
+	if err != nil {
+		return "", fmt.Errorf("read stdin: %w", err)
+	}
+	return string(b), nil
+}
+
+func marshalJSON(v any) ([]byte, error) {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
 }
 
 func decodeJSONStrict(s string) (any, error) {
