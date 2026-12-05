@@ -98,6 +98,23 @@ func TestRunJSONPathAcceptsPath(t *testing.T) {
 	}
 }
 
+func TestAuditFlagsAccepted(t *testing.T) {
+	root, _, err := cmd.NewRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	root.SetOut(&buf)
+	root.SetErr(&buf)
+	root.SetArgs([]string{"run", "css-shadow", "--x", "5px", "--y", "6px"})
+	if err := root.Execute(); err != nil {
+		t.Fatalf("css-shadow: %v\n%s", err, buf.String())
+	}
+	if !strings.Contains(buf.String(), "5px") {
+		t.Fatalf("stdout=%q", buf.String())
+	}
+}
+
 func TestChecksumVerifyPlainKeepsReport(t *testing.T) {
 	root, _, err := cmd.NewRoot()
 	if err != nil {

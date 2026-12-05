@@ -13,8 +13,14 @@ import (
 )
 
 func aspectRatio(ctx context.Context, in registry.Input) (registry.Output, error) {
-	w, _ := strconv.Atoi(toolutil.Flag(in, "width", "1920"))
-	h, _ := strconv.Atoi(toolutil.Flag(in, "height", "1080"))
+	w, err := strconv.Atoi(toolutil.Flag(in, "width", "1920"))
+	if err != nil || w <= 0 {
+		return registry.Output{}, fmt.Errorf("width must be > 0")
+	}
+	h, err := strconv.Atoi(toolutil.Flag(in, "height", "1080"))
+	if err != nil || h <= 0 {
+		return registry.Output{}, fmt.Errorf("height must be > 0")
+	}
 	g := gcd(w, h)
 	return registry.Output{Stdout: fmt.Sprintf("%d:%d\n", w/g, h/g), ContentType: "text/plain"}, nil
 }
@@ -43,7 +49,12 @@ func textShadowGenerator(ctx context.Context, in registry.Input) (registry.Outpu
 func gradientGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	from := toolutil.Flag(in, "from", "#111")
 	to := toolutil.Flag(in, "to", "#666")
-	angle := toolutil.Flag(in, "angle", "135deg")
+	angle := strings.TrimSpace(toolutil.Flag(in, "angle", "135deg"))
+	if angle == "" {
+		angle = "135deg"
+	} else if matched, _ := regexp.MatchString(`^-?\d+(\.\d+)?$`, angle); matched {
+		angle += "deg"
+	}
 	return registry.Output{Stdout: fmt.Sprintf("background: linear-gradient(%s, %s, %s);\n", angle, from, to), ContentType: "text/css"}, nil
 }
 
