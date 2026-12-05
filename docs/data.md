@@ -263,10 +263,10 @@ vu run json-patch
 
 **JSONPath Tester**
 
-Query JSON with $.store.book[*].title and filters.
+Query JSON via $.key, $.arr[0], and $['quoted'] paths (no wildcards or filters).
 
 ```bash
-vu run json-path
+printf '%s' '{"items":[{"n":1},{"n":2}]}' | vu run json-path --path '$.items[1].n'
 ```
 
 ## `json-schema`

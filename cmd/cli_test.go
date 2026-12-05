@@ -3,6 +3,7 @@ package cmd_test
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 
@@ -94,6 +95,34 @@ func TestRunJSONPathAcceptsPath(t *testing.T) {
 	}
 	if strings.TrimSpace(buf.String()) != "1" {
 		t.Fatalf("stdout=%q", buf.String())
+	}
+}
+
+func TestChecksumVerifyPlainKeepsReport(t *testing.T) {
+	root, _, err := cmd.NewRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	target := dir + "/a.txt"
+	if err := os.WriteFile(target, []byte("hi"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	manifest := dir + "/bad.sha256"
+	if err := os.WriteFile(manifest, []byte(strings.Repeat("0", 64)+"  "+target+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var stdout, stderr bytes.Buffer
+	root.SetOut(&stdout)
+	root.SetErr(&stderr)
+	root.SetArgs([]string{"run", "checksum-verify", "--algo", "sha256", "--in", manifest})
+	err = root.Execute()
+	if err == nil || !strings.Contains(err.Error(), "checksum verification failed") {
+		t.Fatalf("want failure, err=%v", err)
+	}
+	got := stdout.String()
+	if !strings.Contains(got, `"ok": false`) || !strings.Contains(got, target) || !strings.Contains(got, "mismatch") {
+		t.Fatalf("stdout missing report: %q stderr=%q", got, stderr.String())
 	}
 }
 

@@ -40,6 +40,7 @@ EXAMPLES: dict[str, str] = {
     "csv-to-json": "printf 'name,age\\nbob,2\\n' | vu run csv-to-json",
     "yaml-json": "printf 'a: 1\\n' | vu run yaml-json --to json",
     "json-diff": "vu run json-diff '{\"a\":1}' '{\"a\":2}'",
+    "json-path": "printf '%s' '{\"items\":[{\"n\":1},{\"n\":2}]}' | vu run json-path --path '$.items[1].n'",
     "base64": 'vu run base64 "hi"',
     "base64-decode": 'vu run base64-decode "aGk="',
     "hash-generator": 'vu run hash-generator --algo sha256 "abc"',
@@ -95,7 +96,7 @@ EXAMPLES: dict[str, str] = {
     "dtmf-generator": 'vu run dtmf-generator --seconds 0.1 --rate 8000 --out dtmf.wav "12#"',
 }
 
-KEEP_DOCS = {"vulcan-catalog.md", "vulcan-cli-framing.md", "README.md"}
+KEEP_DOCS = {"vulcan-cli-framing.md", "README.md"}
 
 
 def implemented_ids() -> set[str]:
@@ -191,7 +192,7 @@ def write_docs_index(by_cat: dict[str, list[dict]], total_impl: int) -> None:
             "python3 scripts/gen-tool-docs.py",
             "```",
             "",
-            "Catalog JSON comes from `python3 scripts/gen-catalog.py` using `docs/vulcan-catalog.md`.",
+            "Catalog source of truth: `internal/catalog/tools.json` (normalize with `python3 scripts/gen-catalog.py`).",
             "",
             "## Design notes",
             "",
