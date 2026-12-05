@@ -2,7 +2,7 @@
 
 Generate simple audio and GIF output without ffmpeg.
 
-35 tools.
+36 tools.
 
 ## Contents
 
@@ -22,6 +22,7 @@ Generate simple audio and GIF output without ffmpeg.
 - [`extract-audio`](#extract-audio)
 - [`frequency-sweep`](#frequency-sweep)
 - [`gif-maker-media`](#gif-maker-media)
+- [`media-inspect`](#media-inspect)
 - [`mute-video`](#mute-video)
 - [`normalize-audio`](#normalize-audio)
 - [`remove-silence`](#remove-silence)
@@ -200,6 +201,16 @@ Turn a set of images into an animated GIF.
 
 ```bash
 vu run gif-maker-media --delay 50 --out out.gif a.png b.png
+```
+
+## `media-inspect`
+
+**Media Inspect**
+
+ffprobe-backed media container and stream inspection.
+
+```bash
+vu run media-inspect
 ```
 
 ## `mute-video`

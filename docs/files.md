@@ -2,11 +2,13 @@
 
 Archives, hashes, and file type detection.
 
-12 tools.
+15 tools.
 
 ## Contents
 
+- [`archive-inspect`](#archive-inspect)
 - [`batch-rename`](#batch-rename)
+- [`checksum-verify`](#checksum-verify)
 - [`decrypt-file`](#decrypt-file)
 - [`duplicate-files`](#duplicate-files)
 - [`encrypt-file`](#encrypt-file)
@@ -15,9 +17,20 @@ Archives, hashes, and file type detection.
 - [`file-size-analyzer`](#file-size-analyzer)
 - [`file-type-detector`](#file-type-detector)
 - [`folder-inspector`](#folder-inspector)
+- [`gzip`](#gzip)
 - [`zip-browser`](#zip-browser)
 - [`zip-create`](#zip-create)
 - [`zip-tool`](#zip-tool)
+
+## `archive-inspect`
+
+**Archive Inspect**
+
+Report ZIP, TAR, and gzip metadata under one command.
+
+```bash
+vu run archive-inspect
+```
 
 ## `batch-rename`
 
@@ -27,6 +40,16 @@ Rename many files with patterns, then download as ZIP.
 
 ```bash
 vu run batch-rename
+```
+
+## `checksum-verify`
+
+**Checksum Verify**
+
+Verify a SHA-256 or SHA-512 manifest against local files.
+
+```bash
+vu run checksum-verify
 ```
 
 ## `decrypt-file`
@@ -107,6 +130,16 @@ Count files by type across a dropped folder.
 
 ```bash
 vu run folder-inspector
+```
+
+## `gzip`
+
+**Gzip**
+
+Compress and decompress gzip streams.
+
+```bash
+vu run gzip
 ```
 
 ## `zip-browser`

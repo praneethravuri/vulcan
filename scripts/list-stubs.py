@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def implemented() -> set[str]:
     ids: set[str] = set()
     for path in (ROOT / "internal" / "tools").rglob("register.go"):
-        ids.update(re.findall(r'MustRegister\("([^"]+)"', path.read_text()))
+        text = path.read_text()
+        ids.update(re.findall(r'MustRegister(?:Unavailable)?\("([^"]+)"', text))
     return ids
 
 

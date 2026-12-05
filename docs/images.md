@@ -53,9 +53,9 @@ Resize, convert, and inspect images with Go's image packages.
 - [`image-flip`](#image-flip)
 - [`image-metadata`](#image-metadata)
 - [`image-optimizer`](#image-optimizer)
+- [`image-orient`](#image-orient)
 - [`image-palette`](#image-palette)
 - [`image-pixelate`](#image-pixelate)
-- [`image-redact`](#image-redact)
 - [`image-resize`](#image-resize)
 - [`image-rotate`](#image-rotate)
 - [`image-split`](#image-split)
@@ -576,6 +576,16 @@ One-click WebP optimization for the web.
 vu run image-optimizer
 ```
 
+## `image-orient`
+
+**Image Orient**
+
+Apply EXIF orientation so pixels and metadata agree.
+
+```bash
+vu run image-orient
+```
+
 ## `image-palette`
 
 **Palette from Image**
@@ -594,16 +604,6 @@ Pixelate selected areas of an image.
 
 ```bash
 vu run image-pixelate
-```
-
-## `image-redact`
-
-**Blur & Redact**
-
-Hide faces, names and numbers before sharing.
-
-```bash
-vu run image-redact
 ```
 
 ## `image-resize`

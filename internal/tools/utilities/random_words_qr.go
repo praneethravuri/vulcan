@@ -159,79 +159,12 @@ func intToWords(n int64) string {
 	return strings.Join(strings.Fields(out), " ")
 }
 
-func qrGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return renderMatrixPNG(in, qrMatrix(s), 8)
-}
-
-func wifiQR(ctx context.Context, in registry.Input) (registry.Output, error) {
-	ssid := toolutil.Flag(in, "ssid", "network")
-	pass := toolutil.Flag(in, "password", "")
-	enc := toolutil.Flag(in, "encryption", "WPA")
-	payload := fmt.Sprintf("WIFI:T:%s;S:%s;P:%s;;", enc, ssid, pass)
-	return renderMatrixPNG(in, qrMatrix(payload), 8)
-}
-
-func vcardQR(ctx context.Context, in registry.Input) (registry.Output, error) {
-	name := toolutil.Flag(in, "name", "Contact")
-	phone := toolutil.Flag(in, "phone", "")
-	email := toolutil.Flag(in, "email", "")
-	payload := fmt.Sprintf("BEGIN:VCARD\nVERSION:3.0\nFN:%s\nTEL:%s\nEMAIL:%s\nEND:VCARD", name, phone, email)
-	return renderMatrixPNG(in, qrMatrix(payload), 8)
-}
-
-func qrScanner(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return registry.Output{}, fmt.Errorf("qr-scanner requires image decode support not bundled; pass text to qr-generator instead")
-}
-
 func barcodeGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
 	return renderMatrixPNG(in, code39Matrix(strings.ToUpper(strings.TrimSpace(s))), 3)
-}
-
-func eanBarcode(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return barcodeGenerator(ctx, in)
-}
-func upcBarcode(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return barcodeGenerator(ctx, in)
-}
-
-func qrMatrix(s string) [][]bool {
-	size := 21
-	m := make([][]bool, size)
-	for i := range m {
-		m[i] = make([]bool, size)
-	}
-	for i := 0; i < 7; i++ {
-		for j := 0; j < 7; j++ {
-			on := i == 0 || i == 6 || j == 0 || j == 6 || (i >= 2 && i <= 4 && j >= 2 && j <= 4)
-			m[i][j] = on
-			m[i][size-1-j] = on
-			m[size-1-i][j] = on
-		}
-	}
-	data := []byte(s)
-	bit := 0
-	for y := 0; y < size; y++ {
-		for x := 0; x < size; x++ {
-			if (x < 8 && y < 8) || (x >= size-8 && y < 8) || (x < 8 && y >= size-8) {
-				continue
-			}
-			if bit/8 < len(data) {
-				m[y][x] = (data[bit/8]>>(7-bit%8))&1 == 1
-			} else {
-				m[y][x] = (x+y)%2 == 0
-			}
-			bit++
-		}
-	}
-	return m
 }
 
 func code39Matrix(s string) [][]bool {

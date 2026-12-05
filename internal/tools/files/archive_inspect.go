@@ -192,7 +192,7 @@ func inspectTar(raw []byte) (map[string]any, error) {
 
 func tarKind(flag byte) string {
 	switch flag {
-	case tar.TypeReg, tar.TypeRegA:
+	case tar.TypeReg:
 		return "file"
 	case tar.TypeDir:
 		return "dir"
