@@ -56,4 +56,24 @@ run pin-generator --length 4
 run passphrase-generator --count 3
 run jwt-decoder "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0."
 
+IMG_TMP="$(mktemp -d)"
+python3 - <<'PY' "$IMG_TMP/in.png"
+import struct, sys, zlib
+path = sys.argv[1]
+def chunk(tag, data):
+    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+raw = b"".join(b"\x00" + bytes([255,0,0,0,255,0,0,0,255]) for _ in range(3))
+open(path, "wb").write(
+    b"\x89PNG\r\n\x1a\n"
+    + chunk(b"IHDR", struct.pack(">IIBBBBB", 3, 3, 8, 2, 0, 0, 0))
+    + chunk(b"IDAT", zlib.compress(raw))
+    + chunk(b"IEND", b"")
+)
+PY
+echo "== run image-dimensions =="
+"$BIN" --json run image-dimensions --in "$IMG_TMP/in.png" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; m=d["data"]["meta"]; assert m["width"]==3 and m["height"]==3, m'
+echo "== run image-resize =="
+"$BIN" --json run image-resize --in "$IMG_TMP/in.png" --out "$IMG_TMP/out.png" --width 6 --height 6 | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+rm -rf "$IMG_TMP"
+
 echo "smoke ok"

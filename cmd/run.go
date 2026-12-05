@@ -15,9 +15,9 @@ var errStub = fmt.Errorf("stub")
 
 func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "run <tool-id> [args...]",
-		Short: "Run a tool by catalog slug",
-		Args:  cobra.MinimumNArgs(1),
+		Use:                "run <tool-id> [args...]",
+		Short:              "Run a tool by catalog slug",
+		Args:               cobra.MinimumNArgs(1),
 		DisableFlagParsing: false,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id := args[0]
@@ -101,6 +101,17 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("unit", "auto", "bytes-converter unit")
 	cmd.Flags().Int("version", 4, "uuid version (4)")
 	cmd.Flags().String("key", "", "hmac key for hash-generator")
+	cmd.Flags().String("in", "", "input file path (image bytes)")
+	cmd.Flags().String("out", "", "output file path (image bytes)")
+	cmd.Flags().Int("width", 0, "target width in pixels")
+	cmd.Flags().Int("height", 0, "target height in pixels")
+	cmd.Flags().Float64("percent", 0, "scale percent for image-resize")
+	cmd.Flags().Int("angle", 90, "rotation angle (90|180|270)")
+	cmd.Flags().String("direction", "h", "flip direction (h|v|horizontal|vertical)")
+	cmd.Flags().Int("x", 0, "crop origin x")
+	cmd.Flags().Int("y", 0, "crop origin y")
+	cmd.Flags().String("format", "", "output image format (png|jpeg|gif)")
+	cmd.Flags().Int("quality", 75, "jpeg quality 1-100")
 
 	return cmd
 }
