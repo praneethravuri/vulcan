@@ -122,12 +122,12 @@ func isTar(raw []byte) bool {
 }
 
 func tarHeaderChecksum(header []byte) bool {
-	var sum int
+	var sum int64
 	for i, c := range header {
 		if i >= 148 && i < 156 {
 			sum += ' '
 		} else {
-			sum += int(c)
+			sum += int64(c)
 		}
 	}
 	field := strings.Trim(string(header[148:156]), " \x00")
@@ -138,7 +138,7 @@ func tarHeaderChecksum(header []byte) bool {
 	if err != nil {
 		return false
 	}
-	return int(parsed) == sum
+	return parsed == sum
 }
 
 func inspectZip(raw []byte) (map[string]any, error) {
