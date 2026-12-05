@@ -98,14 +98,9 @@ func memberWanted(want map[string]struct{}, name string) bool {
 }
 
 func extractZipEntry(f *zip.File, outDir string) error {
-	name := filepath.Clean(f.Name)
-	if name == "." || strings.HasPrefix(name, "..") || filepath.IsAbs(name) {
-		return fmt.Errorf("refusing unsafe zip entry %q", f.Name)
-	}
-	dest := filepath.Join(outDir, name)
-	rel, err := filepath.Rel(outDir, dest)
-	if err != nil || strings.HasPrefix(rel, "..") {
-		return fmt.Errorf("refusing path escape for zip entry %q", f.Name)
+	dest, err := safeExtractPath(outDir, f.Name)
+	if err != nil {
+		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 		return fmt.Errorf("mkdir %s: %w", filepath.Dir(dest), err)
@@ -124,4 +119,21 @@ func extractZipEntry(f *zip.File, outDir string) error {
 		return fmt.Errorf("extract %s: %w", f.Name, err)
 	}
 	return nil
+}
+
+func safeExtractPath(outDir, entryName string) (string, error) {
+	local, err := filepath.Localize(entryName)
+	if err != nil {
+		return "", fmt.Errorf("refusing unsafe zip entry %q: %w", entryName, err)
+	}
+	root, err := filepath.Abs(outDir)
+	if err != nil {
+		return "", fmt.Errorf("abs --out: %w", err)
+	}
+	dest := filepath.Join(root, local)
+	sep := string(os.PathSeparator)
+	if dest != root && !strings.HasPrefix(dest, root+sep) {
+		return "", fmt.Errorf("refusing path escape for zip entry %q", entryName)
+	}
+	return dest, nil
 }
