@@ -8,4 +8,5 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("json-minifier", jsonMinifier)
 	reg.MustRegister("csv-to-json", csvToJSON)
 	reg.MustRegister("yaml-json", yamlJSON)
+	reg.MustRegister("json-diff", jsonDiff)
 }

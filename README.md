@@ -105,6 +105,14 @@ Path I/O: prefer `vu run pdf-merge a.pdf b.pdf --out out.pdf`. Binary JSON stdou
 
 WAV tools write PCM16 mono (`--freq`, `--seconds`, `--rate`; `--out` or base64). `gif-frames` writes PNG frames under `--out`. `gif-maker` takes image path args and `--delay` ms. Video and lossy codec tools stay stubs (no ffmpeg).
 
+### Wave 5 (it-tools gaps)
+
+Developer: `chmod-calculator`, `html-entities`, `http-status`, `regex-tester`, `url-parser`, `xml-formatter`, `subnet-calculator`, `user-agent`.
+
+Data/Text: `json-diff`, `text-diff`, `markdown-to-html` (minimal).
+
+Utilities: `percentage-calculator`, `temperature-converter`, `roman-numerals`.
+
 ## Layout
 
 Each implemented tool lives in its own Go file under `internal/tools/<category>/`. Shared helpers stay in sibling files such as `register.go`, `jsonutil.go`, or `image_io.go`.

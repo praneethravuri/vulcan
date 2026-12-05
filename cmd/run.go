@@ -115,6 +115,11 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().Float64("seconds", 1, "duration in seconds")
 	cmd.Flags().Int("rate", 44100, "audio sample rate")
 	cmd.Flags().Int("delay", 100, "gif frame delay in milliseconds")
+	cmd.Flags().String("mode", "", "tool mode (encode|decode, of|is|change, …)")
+	cmd.Flags().String("pattern", "", "regex pattern for regex-tester")
+	cmd.Flags().String("from", "", "source unit (temperature C|F|K)")
+	cmd.Flags().String("a", "", "first operand for percentage-calculator")
+	cmd.Flags().String("b", "", "second operand for percentage-calculator")
 
 	return cmd
 }

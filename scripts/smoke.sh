@@ -108,4 +108,16 @@ echo "== run gif-frames =="
 "$BIN" --json run gif-frames --in "$MEDIA_TMP/out.gif" --out "$MEDIA_TMP/frames" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["meta"]["frames"]>=1, d'
 rm -rf "$IMG_TMP" "$WAVE3_TMP" "$MEDIA_TMP"
 
+run chmod-calculator 755
+run html-entities --mode encode "<a>"
+run http-status 404
+run url-parser "https://example.com/path?q=1#f"
+run subnet-calculator "10.0.0.5/24"
+run temperature-converter --from C --to F 0
+run roman-numerals --to roman 42
+printf '%s\n' '{"a":1}' '{"a":2}' >/dev/null
+run json-diff '{"a":1}' '{"a":2}'
+run text-diff "one" "two"
+run markdown-to-html "# hi"
+
 echo "smoke ok"
