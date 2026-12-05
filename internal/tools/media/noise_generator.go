@@ -26,7 +26,10 @@ func noiseGenerator(ctx context.Context, in registry.Input) (registry.Output, er
 	for i := range samples {
 		samples[i] = int16(rng.Int31n(2*amp+1) - amp)
 	}
-	data := encodeWAV(samples, rate)
+	data, err := encodeWAV(samples, rate)
+	if err != nil {
+		return registry.Output{}, err
+	}
 	return emitBytes(in, data, "audio/wav", map[string]any{
 		"kind":    "white",
 		"seconds": seconds,

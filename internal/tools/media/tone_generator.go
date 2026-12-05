@@ -24,7 +24,10 @@ func toneGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 		return registry.Output{}, fmt.Errorf("invalid --freq %v", freq)
 	}
 	samples := sineSamples(freq, seconds, rate, 0.4*32767)
-	data := encodeWAV(samples, rate)
+	data, err := encodeWAV(samples, rate)
+	if err != nil {
+		return registry.Output{}, err
+	}
 	return emitBytes(in, data, "audio/wav", map[string]any{
 		"freq":    freq,
 		"seconds": seconds,

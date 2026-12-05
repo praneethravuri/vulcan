@@ -278,6 +278,16 @@ func TestToneRejectsBadFlags(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "freq") {
 		t.Fatalf("err=%v", err)
 	}
+	_, err = tool.Run(context.Background(), registry.Input{
+		Flags: map[string]string{
+			"freq":    "440",
+			"seconds": "0.01",
+			"rate":    "4294967296",
+		},
+	})
+	if err == nil || !strings.Contains(err.Error(), "rate") {
+		t.Fatalf("huge rate err=%v", err)
+	}
 }
 
 func newMediaReg(t *testing.T) *registry.Registry {

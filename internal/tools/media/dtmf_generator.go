@@ -65,7 +65,10 @@ func dtmfGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 		gapN := int(gap * float64(rate))
 		samples = append(samples, make([]int16, gapN)...)
 	}
-	data := encodeWAV(samples, rate)
+	data, err := encodeWAV(samples, rate)
+	if err != nil {
+		return registry.Output{}, err
+	}
 	return emitBytes(in, data, "audio/wav", map[string]any{
 		"digits":  digits,
 		"seconds": seconds,
