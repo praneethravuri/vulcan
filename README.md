@@ -28,13 +28,14 @@ vu run password-generator --length 24 --charset ascii
 
 ## Agent / JSON usage
 
-Every `--json` response uses schema `vu.v1`:
+Every `--json` response uses schema `vu.v1` on stdout. In `--json` mode, Fang does not print styled errors on stderr. Usage and flag parse failures also emit a `vu.v1` envelope with `error.code=usage` and a non-zero exit.
 
 ```bash
 vu list --json
 vu describe hash-generator --json
 vu --json run character-counter "hello agents"
-vu --json run image-border   # stub → ok:false, error.code=stub
+vu --json run image-border   # stub → ok:false, error.code=stub, exit 1
+vu --json describe missing-tool   # ok:false, error.code=not_found, exit 1
 ```
 
 Success envelope:
@@ -62,7 +63,19 @@ Stub / failure envelope:
 }
 ```
 
-## Wave 1 (implemented)
+Binary tool output in JSON mode may set `meta.encoding=base64` and put base64 in `data.stdout` so non-UTF-8 bytes stay intact.
+
+## Wave status
+
+| Wave | Status | Scope |
+| --- | --- | --- |
+| 0 | Done | CLI scaffold, registry, meta commands |
+| 1 | Done | Text, Data, Developer, Utilities, Security |
+| 2 | Done | Images (stdlib `image`) |
+| 3 | Next | PDF, file archives |
+| 4 | Later | Media (audio/video; often ffmpeg) |
+
+### Wave 1 (implemented)
 
 | Category | Tools |
 | --- | --- |
@@ -72,12 +85,41 @@ Stub / failure envelope:
 | Utilities | `bytes-converter`, `unix-timestamp`, `timestamp-converter` |
 | Security | `password-generator`, `pin-generator`, `passphrase-generator`, `random-string`, `jwt-decoder` |
 
+### Wave 2 (implemented)
+
+`image-dimensions`, `image-resize`, `image-rotate`, `image-flip`, `image-crop`, `grayscale-image`, `invert-image`, `image-convert`, `image-compress`.
+
+Image I/O: `--in` / stdin in, `--out` file or base64 `stdout` with `meta.encoding=base64`. `image-convert` supports png|jpeg|gif only.
+
+## Layout
+
+Each implemented tool lives in its own Go file under `internal/tools/<category>/`. Shared helpers stay in sibling files such as `register.go`, `jsonutil.go`, or `image_io.go`.
+
+```text
+internal/tools/
+  text/character_counter.go
+  data/json_formatter.go
+  developer/uuid_generator.go
+  utilities/bytes_converter.go
+  security/password_generator.go
+  images/image_resize.go
+```
+
+## Contract notes
+
+- Zero `--length` / `--count` / `--words` values error. They do not fall back to defaults.
+- `uuid-generator` supports version 4 only.
+- `json-validator` rejects trailing data after the first value.
+- `yaml-json` rejects multi-document YAML.
+- `csv-to-json` rejects duplicate headers.
+- JSON number tools keep integer digits beyond float64 precision via `json.Number`.
+
 ## Develop
 
 ```bash
 python3 scripts/gen-catalog.py   # rebuild internal/catalog/tools.json
 go test ./...
-bash scripts/smoke.sh
+VU_BIN=$PWD/bin/vu bash scripts/smoke.sh   # preferred offline; or let smoke build with GOTOOLCHAIN=local
 ```
 
 Catalog source for generation: `docs/vulcan-catalog.md` (547 tools). Framing: `docs/vulcan-cli-framing.md`.

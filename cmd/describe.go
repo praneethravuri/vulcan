@@ -16,10 +16,10 @@ func newDescribeCmd(reg *registry.Registry) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id := args[0]
 			t, ok := reg.Get(id)
+			jsonOut, _ := cmd.Flags().GetBool("json")
 			if !ok {
-				jsonOut, _ := cmd.Flags().GetBool("json")
 				if jsonOut {
-					return output.WriteErr(cmd.OutOrStdout(), output.Error{
+					_ = output.WriteErr(cmd.OutOrStdout(), output.Error{
 						Code:    "not_found",
 						Message: fmt.Sprintf("unknown tool id %q", id),
 						Tool:    id,
@@ -28,7 +28,6 @@ func newDescribeCmd(reg *registry.Registry) *cobra.Command {
 				return fmt.Errorf("unknown tool id %q", id)
 			}
 			info := t.Info()
-			jsonOut, _ := cmd.Flags().GetBool("json")
 			if jsonOut {
 				return output.WriteOK(cmd.OutOrStdout(), info)
 			}

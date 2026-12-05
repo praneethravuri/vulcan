@@ -187,8 +187,8 @@ func TestImageCrop(t *testing.T) {
 
 func TestGrayscaleAndInvert(t *testing.T) {
 	reg := newImagesReg(t)
-	src := image.NewRGBA(image.Rect(0, 0, 1, 1))
-	src.Set(0, 0, color.RGBA{R: 200, G: 100, B: 50, A: 255})
+	src := image.NewNRGBA(image.Rect(0, 0, 1, 1))
+	src.Set(0, 0, color.NRGBA{R: 200, G: 100, B: 50, A: 128})
 	raw := encodePNG(t, src)
 
 	grayTool, _ := reg.Get("grayscale-image")
@@ -197,9 +197,12 @@ func TestGrayscaleAndInvert(t *testing.T) {
 		t.Fatal(err)
 	}
 	grayImg := decodePNGOut(t, grayOut)
-	r, g, b, _ := grayImg.At(0, 0).RGBA()
-	if r != g || g != b {
-		t.Fatalf("not gray: %d %d %d", r, g, b)
+	gn := color.NRGBAModel.Convert(grayImg.At(0, 0)).(color.NRGBA)
+	if gn.R != gn.G || gn.G != gn.B {
+		t.Fatalf("not gray: %+v", gn)
+	}
+	if gn.A != 128 {
+		t.Fatalf("grayscale alpha=%d", gn.A)
 	}
 
 	invTool, _ := reg.Get("invert-image")
@@ -208,9 +211,21 @@ func TestGrayscaleAndInvert(t *testing.T) {
 		t.Fatal(err)
 	}
 	invImg := decodePNGOut(t, invOut)
-	ir, ig, ib, _ := invImg.At(0, 0).RGBA()
-	if uint8(ir>>8) != 55 || uint8(ig>>8) != 155 || uint8(ib>>8) != 205 {
-		t.Fatalf("invert got %d %d %d", ir>>8, ig>>8, ib>>8)
+	in := color.NRGBAModel.Convert(invImg.At(0, 0)).(color.NRGBA)
+	if in.R != 55 || in.G != 155 || in.B != 205 || in.A != 128 {
+		t.Fatalf("invert got %+v", in)
+	}
+}
+
+func TestImageResizeRejectsNonfinitePercent(t *testing.T) {
+	reg := newImagesReg(t)
+	tool, _ := reg.Get("image-resize")
+	_, err := tool.Run(context.Background(), registry.Input{
+		Stdin: bytes.NewReader(tinyPNG(t, 2, 2)),
+		Flags: map[string]string{"percent": "NaN"},
+	})
+	if err == nil || !strings.Contains(err.Error(), "invalid --percent") {
+		t.Fatalf("err=%v", err)
 	}
 }
 

@@ -95,13 +95,26 @@ type Tool struct {
 
 One registry map. Meta commands read it. Category commands are views over it. No parallel catalogs.
 
+## Code layout
+
+Implemented tools use one Go file per tool id under `internal/tools/<category>/`. Package `Register` lives in `register.go`. Shared helpers stay in small sibling files (`jsonutil.go`, `image_io.go`, `transform.go`).
+
+Waves 0 to 2 are implemented. Waves 3 (PDF/archives) and 4 (media) remain.
+
+## CLI contract notes
+
+- `--json` writes only `vu.v1` on stdout for success and failure. Fang styled stderr is suppressed in that mode.
+- Unknown `describe` targets exit non-zero with `error.code=not_found`.
+- Cobra usage and flag parse errors in `--json` mode emit `error.code=usage`.
+- Zero generator sizes error. UUID version must be 4.
+
 ## Designed workflow (for the implementation worker)
 
 1. Work only under `/Users/praneethravuri/projects/vulcan` (clone of `github.com/praneethravuri/vulcan`, branch `main`). Cobra+Fang root, CI test job.
 2. Build lever: generate `internal/catalog/tools.json` + Go registry stubs from the tools catalog.
-3. Verification harness: `scripts/smoke.sh` against the binary (baseline empty then grow).
-4. Implement wave-1 tools in small verified batches (text/data/dev first).
-5. Expand waves. Keep stubs honest.
+3. Verification harness: `scripts/smoke.sh` against the binary (baseline empty then grow). Prefer `VU_BIN` when offline.
+4. Implement tools as one file per id. Keep stubs honest.
+5. Expand waves 3 and 4.
 
 ## Open choices (proceeded without blocking)
 
