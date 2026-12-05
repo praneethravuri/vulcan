@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: catalog-consistency
+        name: Check catalog consistency
+        entry: sh -c 'python3 scripts/gen-catalog.py && git diff --exit-code -- internal/catalog/tools.json'
+        language: system
+        files: ^(internal/catalog/tools\.json|internal/tools/.*/register\.go|scripts/gen-catalog\.py)$
+        pass_filenames: false

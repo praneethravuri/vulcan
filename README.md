@@ -41,3 +41,18 @@ vu --json run character-counter "hello"
 ```
 
 See [docs/README.md](docs/README.md) for categories, each implemented tool, and copy-paste examples.
+
+## Develop
+
+Install [pre-commit](https://pre-commit.com/) and make sure Python 3 is on your
+PATH. From the repository root, enable the hook and run it once over the checkout.
+
+```bash
+pre-commit install --allow-missing-config
+pre-commit run --all-files
+```
+
+The hooks validate JSON and YAML, check for unresolved merge conflict markers,
+and check catalog consistency when catalog or registration files change. If
+catalog normalization updates the catalog, review and stage the changes before
+retrying the commit.
