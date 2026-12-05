@@ -652,9 +652,6 @@ func greenScreenRemover(ctx context.Context, in registry.Input) (registry.Output
 		})
 	})(ctx, in)
 }
-func imageRedact(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return imagePixelate(ctx, in)
-}
 func signatureExtractor(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return thresholdImage(ctx, in)
 }

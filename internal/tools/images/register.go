@@ -10,6 +10,7 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("image-dimensions", imageDimensions)
 	reg.MustRegister("image-resize", imageResize)
 	reg.MustRegister("image-rotate", imageRotate)
+	reg.MustRegister("image-orient", imageOrient)
 	reg.MustRegister("image-flip", imageFlip)
 	reg.MustRegister("image-crop", imageCrop)
 	reg.MustRegister("grayscale-image", grayscaleImage)
