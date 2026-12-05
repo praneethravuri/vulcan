@@ -539,37 +539,6 @@ func jsonUnflatten(ctx context.Context, in registry.Input) (registry.Output, err
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
 }
 
-func jsonPath(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	path := toolutil.Flag(in, "path", "")
-	if path == "" {
-		return registry.Output{}, fmt.Errorf("--path required")
-	}
-	var v any
-	if err := json.Unmarshal([]byte(s), &v); err != nil {
-		return registry.Output{}, err
-	}
-	cur := v
-	for _, p := range strings.Split(strings.TrimPrefix(path, "$."), ".") {
-		if p == "" || p == "$" {
-			continue
-		}
-		m, ok := cur.(map[string]any)
-		if !ok {
-			return registry.Output{}, fmt.Errorf("path miss at %s", p)
-		}
-		cur, ok = m[p]
-		if !ok {
-			return registry.Output{}, fmt.Errorf("missing key %s", p)
-		}
-	}
-	b, _ := json.MarshalIndent(cur, "", "  ")
-	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
-}
-
 func jsonViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return jsonFormatter(ctx, in)
 }

@@ -1,8 +1,8 @@
 # Developer
 
-Encoding, hashing, URLs, and other developer utilities.
+Encoding, hashing, URLs, and other developer helpers.
 
-109 tools.
+105 tools.
 
 ## Contents
 
@@ -62,7 +62,6 @@ Encoding, hashing, URLs, and other developer utilities.
 - [`kebab-case`](#kebab-case)
 - [`key-pair-generator`](#key-pair-generator)
 - [`keyboard-tester`](#keyboard-tester)
-- [`lowercase`](#lowercase)
 - [`mime-lookup`](#mime-lookup)
 - [`mock-json`](#mock-json)
 - [`morse-code`](#morse-code)
@@ -95,13 +94,10 @@ Encoding, hashing, URLs, and other developer utilities.
 - [`sql-minifier`](#sql-minifier)
 - [`ssh-key-generator`](#ssh-key-generator)
 - [`subnet-calculator`](#subnet-calculator)
-- [`timestamp-converter`](#timestamp-converter)
 - [`title-case`](#title-case)
 - [`totp-generator`](#totp-generator)
 - [`unicode-converter`](#unicode-converter)
 - [`unicode-inspector`](#unicode-inspector)
-- [`unix-timestamp`](#unix-timestamp)
-- [`uppercase`](#uppercase)
 - [`url-cleaner`](#url-cleaner)
 - [`url-decoder`](#url-decoder)
 - [`url-encoder`](#url-encoder)
@@ -676,16 +672,6 @@ See key, code and modifiers for any keypress, plus app shortcuts.
 vu run keyboard-tester
 ```
 
-## `lowercase`
-
-**lowercase**
-
-Convert text to lowercase.
-
-```bash
-vu run lowercase "ABC"
-```
-
 ## `mime-lookup`
 
 **MIME Type Lookup**
@@ -1006,16 +992,6 @@ Network, broadcast, host range and mask for any IPv4 CIDR.
 vu run subnet-calculator 10.0.0.5/24
 ```
 
-## `timestamp-converter`
-
-**Timestamp Converter**
-
-Unix time, ISO 8601 and time zones.
-
-```bash
-vu run timestamp-converter 1700000000
-```
-
 ## `title-case`
 
 **Title Case**
@@ -1054,26 +1030,6 @@ Code point, UTF-8/16 bytes and type of every character.
 
 ```bash
 vu run unicode-inspector
-```
-
-## `unix-timestamp`
-
-**Unix Timestamp**
-
-Current epoch time and conversions.
-
-```bash
-vu run unix-timestamp
-```
-
-## `uppercase`
-
-**UPPERCASE**
-
-Convert text to UPPERCASE.
-
-```bash
-vu run uppercase "abc"
 ```
 
 ## `url-cleaner`

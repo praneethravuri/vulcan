@@ -2,7 +2,7 @@
 
 Generate simple audio and GIF output without ffmpeg.
 
-36 tools.
+38 tools.
 
 ## Contents
 
@@ -24,11 +24,13 @@ Generate simple audio and GIF output without ffmpeg.
 - [`gif-maker-media`](#gif-maker-media)
 - [`media-inspect`](#media-inspect)
 - [`mute-video`](#mute-video)
+- [`noise-generator`](#noise-generator)
 - [`normalize-audio`](#normalize-audio)
 - [`remove-silence`](#remove-silence)
 - [`reverse-audio`](#reverse-audio)
 - [`screen-recorder`](#screen-recorder)
 - [`stereo-to-mono`](#stereo-to-mono)
+- [`tone-generator`](#tone-generator)
 - [`video-compress`](#video-compress)
 - [`video-converter`](#video-converter)
 - [`video-crop`](#video-crop)
@@ -223,6 +225,16 @@ A silent copy of your video.
 vu run mute-video
 ```
 
+## `noise-generator`
+
+**Noise Generator**
+
+Generate white-noise WAV audio.
+
+```bash
+vu run noise-generator --seconds 0.5 --rate 44100 --out noise.wav
+```
+
 ## `normalize-audio`
 
 **Normalize Audio**
@@ -271,6 +283,16 @@ Mix to mono, duplicate to stereo, swap or extract channels.
 
 ```bash
 vu run stereo-to-mono
+```
+
+## `tone-generator`
+
+**Tone Generator**
+
+Generate a sine-wave WAV tone.
+
+```bash
+vu run tone-generator --freq 440 --seconds 0.5 --rate 44100 --out tone.wav
 ```
 
 ## `video-compress`

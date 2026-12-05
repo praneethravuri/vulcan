@@ -15,17 +15,14 @@ DOCS = ROOT / "docs"
 TOOLS_DIR = DOCS / "tools"
 
 CATEGORY_BLURBS = {
-    "text": "Transform and analyze plain text.",
     "data": "Convert and validate structured data formats.",
-    "developer": "Encoding, hashing, URLs, and other developer utilities.",
-    "utilities": "Everyday converters and calculators.",
+    "developer": "Encoding, hashing, URLs, and other developer helpers.",
     "security": "Password, PIN, and token helpers that run locally.",
     "images": "Resize, convert, and inspect images with Go's image packages.",
     "files": "Archives, hashes, and file type detection.",
     "pdf": "Merge, split, and create PDFs.",
     "media": "Generate simple audio and GIF output without ffmpeg.",
     "design": "CSS, SVG, and layout helpers for design work.",
-    "social": "Social and content formatting helpers.",
 }
 
 EXAMPLES: dict[str, str] = {

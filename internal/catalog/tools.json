@@ -1,7 +1,7 @@
 {
   "schema": "vu.catalog.v1",
   "source": "vulcan-catalog",
-  "count": 539,
+  "count": 389,
   "tools": [
     {
       "id": "add-caption",
@@ -9,18 +9,7 @@
       "description": "A clean caption bar above or below an image",
       "category": "images",
       "categories": [
-        "images",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "add-days",
-      "name": "Add / Subtract Days",
-      "description": "The date N days before or after another",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "images"
       ],
       "status": "stub"
     },
@@ -31,27 +20,6 @@
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "age-calculator",
-      "name": "Age Calculator",
-      "description": "Exact age in years, months and days, and the next birthday",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "amount-in-words",
-      "name": "Amount in Words (Cheque Writer)",
-      "description": "Money amounts written out for cheques and invoices",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
       ],
       "status": "stub"
     },
@@ -77,18 +45,8 @@
       "status": "stub"
     },
     {
-      "id": "area-converter",
-      "name": "Area Converter",
-      "description": "Convert area units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "ascii-converter",
-      "name": "Text \u21c4 ASCII Codes",
+      "name": "Text ⇄ ASCII Codes",
       "description": "Characters to decimal byte values and back",
       "category": "developer",
       "categories": [
@@ -112,8 +70,7 @@
       "description": "Calculate and scale dimensions by ratio",
       "category": "design",
       "categories": [
-        "design",
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -228,16 +185,6 @@
       "status": "stub"
     },
     {
-      "id": "average-calculator",
-      "name": "Average Calculator",
-      "description": "Mean, sum and count of a list of numbers",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "avif-to-jpg",
       "name": "AVIF to JPG",
       "description": "Convert AVIF images to JPG, one or many",
@@ -275,17 +222,6 @@
       "categories": [
         "images",
         "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "barcode-generator",
-      "name": "Barcode Generator",
-      "description": "Code 128, EAN-13, UPC-A, EAN-8 and Code 39",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
       ],
       "status": "stub"
     },
@@ -393,7 +329,7 @@
     },
     {
       "id": "binary-converter",
-      "name": "Text \u21c4 Binary",
+      "name": "Text ⇄ Binary",
       "description": "Text to 8-bit binary and back",
       "category": "developer",
       "categories": [
@@ -422,33 +358,12 @@
       "status": "stub"
     },
     {
-      "id": "bmi-calculator",
-      "name": "BMI Calculator",
-      "description": "Body mass index and the healthy weight range for your height",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "bmp-to-png",
       "name": "BMP to PNG",
       "description": "Convert BMP images to PNG, one or many",
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "bold-text-generator",
-      "name": "Bold Text Generator",
-      "description": "\ud835\udc01\ud835\udc28\ud835\udc25\ud835\udc1d Unicode text for posts and bios",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
       ],
       "status": "stub"
     },
@@ -483,84 +398,12 @@
       "status": "stub"
     },
     {
-      "id": "bubble-text",
-      "name": "Bubble Text",
-      "description": "\u24b8\u24d8\u24e1\u24d2\u24db\u24d4\u24d3 and squared letters",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "bytes-converter",
-      "name": "Bytes Converter",
-      "description": "Convert bytes units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "cagr-calculator",
-      "name": "CAGR Calculator",
-      "description": "Compound annual growth rate between two values",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "calorie-calculator",
-      "name": "Calorie Calculator (TDEE)",
-      "description": "Daily calories to maintain, lose or gain weight",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "camel-case",
       "name": "camelCase",
       "description": "Convert text to camelCase",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "caption-formatter",
-      "name": "Caption Formatter",
-      "description": "Instagram-safe line breaks and tidy hashtags",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "case-converter",
-      "name": "Case Converter",
-      "description": "UPPER, lower, Title, Sentence and code cases",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "character-counter",
-      "name": "Character Counter",
-      "description": "Characters with and without spaces, bytes",
-      "category": "text",
-      "categories": [
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -617,7 +460,7 @@
     },
     {
       "id": "code-point-converter",
-      "name": "Text \u21c4 Unicode Code Points",
+      "name": "Text ⇄ Unicode Code Points",
       "description": "U+0041 notation for every character",
       "category": "developer",
       "categories": [
@@ -632,8 +475,7 @@
       "category": "developer",
       "categories": [
         "developer",
-        "design",
-        "social"
+        "design"
       ],
       "status": "stub"
     },
@@ -681,23 +523,12 @@
       "status": "stub"
     },
     {
-      "id": "compound-interest",
-      "name": "Compound Interest",
-      "description": "Growth with contributions, year by year",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "constant-case",
       "name": "CONSTANT_CASE",
       "description": "Convert text to CONSTANT_CASE",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -730,16 +561,6 @@
       "category": "developer",
       "categories": [
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "countdown-timer",
-      "name": "Countdown",
-      "description": "Live countdown to (or time since) any date",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -1008,27 +829,6 @@
       "status": "stub"
     },
     {
-      "id": "cursive-text-generator",
-      "name": "Cursive Text Generator",
-      "description": "\ud835\udcae\ud835\udcb8\ud835\udcc7\ud835\udcbe\ud835\udcc5\ud835\udcc9 and cursive Unicode letters",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "date-difference",
-      "name": "Date Difference",
-      "description": "Days, weeks and business days between dates",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "decrypt-file",
       "name": "Decrypt File",
       "description": "Open a .enc file encrypted with Encrypt File",
@@ -1040,43 +840,12 @@
       "status": "stub"
     },
     {
-      "id": "decrypt-text",
-      "name": "Decrypt Text",
-      "description": "Read a message encrypted with Encrypt Text",
-      "category": "text",
-      "categories": [
-        "text",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "dice-roller",
-      "name": "Dice Roller & Coin Flip",
-      "description": "Roll any dice (d4\u2013d100) or flip a coin",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "diff-checker",
       "name": "Diff Checker",
       "description": "Compare text, JSON or code side by side",
       "category": "developer",
       "categories": [
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "discount-calculator",
-      "name": "Discount Calculator",
-      "description": "Sale price, savings and stacked discounts",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -1096,8 +865,7 @@
       "description": "Convert text to dot.case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -1107,8 +875,7 @@
       "description": "Pixels, inches and DPI for printing",
       "category": "design",
       "categories": [
-        "design",
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -1143,52 +910,12 @@
       "status": "stub"
     },
     {
-      "id": "duplicate-word-finder",
-      "name": "Duplicate Word Finder",
-      "description": "Overused words and accidental doubles like \u201cthe the\u201d",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "duration-calculator",
-      "name": "Duration Calculator",
-      "description": "Add durations like 1h 30m + 2:20:00, convert to ISO 8601",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "ean-barcode",
-      "name": "EAN-13 Barcode",
-      "description": "Retail product barcodes with automatic check digit",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "edge-detection",
       "name": "Edge Detection",
       "description": "Sobel edges: outlines of an image",
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "electricity-cost-calculator",
-      "name": "Electricity Cost Calculator",
-      "description": "Running cost of a device per day, month and year",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -1203,33 +930,12 @@
       "status": "stub"
     },
     {
-      "id": "emi-calculator",
-      "name": "EMI Calculator",
-      "description": "Equated monthly installment for any loan",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "encrypt-file",
       "name": "Encrypt File",
       "description": "Lock any file with a password (AES-256-GCM)",
       "category": "files",
       "categories": [
         "files",
-        "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "encrypt-text",
-      "name": "Encrypt Text",
-      "description": "Turn a message into password-protected Base64",
-      "category": "text",
-      "categories": [
-        "text",
         "security"
       ],
       "status": "stub"
@@ -1255,115 +961,12 @@
       "status": "stub"
     },
     {
-      "id": "exponent-calculator",
-      "name": "Exponent & Root Calculator",
-      "description": "Powers and nth roots",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "extract-audio",
       "name": "Extract Audio from Video",
-      "description": "Save a video\u2019s soundtrack as WAV (trim and fade optional)",
+      "description": "Save a video’s soundtrack as WAV (trim and fade optional)",
       "category": "media",
       "categories": [
         "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-emails",
-      "name": "Extract Emails",
-      "description": "Find every email address",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-hashtags",
-      "name": "Extract Hashtags",
-      "description": "Collect #hashtags from posts",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-mentions",
-      "name": "Extract Mentions",
-      "description": "Collect @mentions from posts",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-numbers",
-      "name": "Extract Numbers",
-      "description": "Pull every number out of text",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-phone-numbers",
-      "name": "Extract Phone Numbers",
-      "description": "Find phone numbers in text",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "extract-urls",
-      "name": "Extract URLs",
-      "description": "Pull every link out of text",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "factorial-calculator",
-      "name": "Factorial Calculator",
-      "description": "Exact n! for large numbers",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "fancy-text-generator",
-      "name": "Fancy Text Generator",
-      "description": "30 Unicode styles: bold, script, bubbles, upside-down, that paste anywhere",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "fancy-to-plain-text",
-      "name": "Fancy Text to Plain Text",
-      "description": "Turn Unicode-styled text back into normal letters",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -1453,16 +1056,6 @@
       "status": "stub"
     },
     {
-      "id": "find-replace",
-      "name": "Find & Replace",
-      "description": "Replace text with plain or regex search",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "folder-inspector",
       "name": "Folder Overview",
       "description": "Count files by type across a dropped folder",
@@ -1493,27 +1086,6 @@
       "status": "stub"
     },
     {
-      "id": "fraction-calculator",
-      "name": "Fraction Calculator",
-      "description": "Add, subtract, multiply and divide fractions",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "freelance-rate-calculator",
-      "name": "Freelance Rate Calculator",
-      "description": "Hourly and day rate from your income goal, costs and tax",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "frequency-sweep",
       "name": "Frequency Sweep",
       "description": "A tone gliding from low to high, test speakers and hearing",
@@ -1524,32 +1096,12 @@
       "status": "stub"
     },
     {
-      "id": "fuel-cost-calculator",
-      "name": "Fuel Cost Calculator",
-      "description": "Trip fuel cost from distance, economy and price",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "gamma-correction",
       "name": "Gamma Correction",
       "description": "Brighten or darken midtones",
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "gcd-lcm",
-      "name": "GCD & LCM Calculator",
-      "description": "Greatest common divisor and least common multiple",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -1648,12 +1200,11 @@
     {
       "id": "golden-ratio",
       "name": "Golden Ratio Calculator",
-      "description": "Split a size by \u03c6 and build a golden type scale",
+      "description": "Split a size by φ and build a golden type scale",
       "category": "developer",
       "categories": [
         "developer",
-        "design",
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -1694,8 +1245,7 @@
       "category": "developer",
       "categories": [
         "developer",
-        "design",
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -1727,16 +1277,6 @@
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "hashtag-formatter",
-      "name": "Hashtag Formatter",
-      "description": "Turn words into clean, unique #CamelCase hashtags",
-      "category": "social",
-      "categories": [
-        "social"
       ],
       "status": "stub"
     },
@@ -1818,16 +1358,6 @@
       "category": "developer",
       "categories": [
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "html-to-markdown",
-      "name": "HTML to Markdown",
-      "description": "Convert HTML (sanitized first) into Markdown",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -2101,8 +1631,7 @@
       "description": "Text art from an image, plain, Unicode blocks or coloured HTML",
       "category": "images",
       "categories": [
-        "images",
-        "text"
+        "images"
       ],
       "status": "stub"
     },
@@ -2169,36 +1698,6 @@
       "status": "stub"
     },
     {
-      "id": "inflation-calculator",
-      "name": "Inflation Calculator",
-      "description": "Future cost and purchasing power over time",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "instagram-post-image",
-      "name": "Instagram Post (1080\u00d71080)",
-      "description": "Square posts",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "instagram-story-image",
-      "name": "Instagram Story (1080\u00d71920)",
-      "description": "Stories and Reels covers with safe areas",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "invert-image",
       "name": "Invert Colors",
       "description": "Negative of an image",
@@ -2235,27 +1734,6 @@
       "category": "developer",
       "categories": [
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "iso-8601-formatter",
-      "name": "ISO 8601 Formatter",
-      "description": "A date in ISO 8601, RFC 2822, Unix and more",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "italic-text-generator",
-      "name": "Italic Text Generator",
-      "description": "\ud835\ude10\ud835\ude35\ud835\ude22\ud835\ude2d\ud835\ude2a\ud835\ude24 Unicode text that pastes anywhere",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
       ],
       "status": "stub"
     },
@@ -2519,7 +1997,7 @@
     {
       "id": "jwt-inspect",
       "name": "Token Inspector",
-      "description": "Check a JWT\u2019s claims and expiry before using it",
+      "description": "Check a JWT’s claims and expiry before using it",
       "category": "security",
       "categories": [
         "security"
@@ -2532,8 +2010,7 @@
       "description": "Convert text to kebab-case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -2569,108 +2046,6 @@
       "status": "stub"
     },
     {
-      "id": "length-converter",
-      "name": "Length Converter",
-      "description": "Convert length units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "line-break-formatter",
-      "name": "Line Break Formatter",
-      "description": "Keep blank lines in Instagram and LinkedIn posts",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "line-counter",
-      "name": "Line Counter",
-      "description": "Lines, blank lines and the longest line",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "line-numbers",
-      "name": "Line Numbers",
-      "description": "Add or remove line numbers",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "linkedin-banner-image",
-      "name": "LinkedIn Banner (1584\u00d7396)",
-      "description": "Profile background banner",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "linkedin-post-image",
-      "name": "LinkedIn Post (1200\u00d7627)",
-      "description": "Feed images and article covers",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "loan-calculator",
-      "name": "Loan Calculator",
-      "description": "Monthly payment, total interest and amortization",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "logarithm-calculator",
-      "name": "Logarithm Calculator",
-      "description": "log in any base, ln and log\u2082",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "lorem-ipsum",
-      "name": "Lorem Ipsum",
-      "description": "Placeholder paragraphs, sentences or words",
-      "category": "text",
-      "categories": [
-        "text",
-        "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "lowercase",
-      "name": "lowercase",
-      "description": "Convert text to lowercase",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "macos-window-frame",
       "name": "macOS Window Frame",
       "description": "Screenshot in a macOS window with traffic lights",
@@ -2681,83 +2056,12 @@
       "status": "stub"
     },
     {
-      "id": "markdown-diff",
-      "name": "Markdown Diff",
-      "description": "Compare two Markdown documents line by line",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-editor",
-      "name": "Markdown Editor",
-      "description": "Write Markdown with a live, sanitized preview",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-formatter",
-      "name": "Markdown Formatter",
-      "description": "Consistent headings, bullets and spacing",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-link-extractor",
-      "name": "Markdown Link Extractor",
-      "description": "Every link, image and reference in a Markdown file",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-preview",
-      "name": "Markdown Preview",
-      "description": "Render a Markdown file full-width",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-to-html",
-      "name": "Markdown to HTML",
-      "description": "Convert Markdown to clean, sanitized HTML",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "markdown-to-pdf",
       "name": "Markdown to PDF",
       "description": "Print Markdown as a styled PDF (any language)",
       "category": "pdf",
       "categories": [
-        "pdf",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "markdown-toc",
-      "name": "Markdown TOC Generator",
-      "description": "Table of contents with GitHub-style anchors",
-      "category": "text",
-      "categories": [
-        "text"
+        "pdf"
       ],
       "status": "stub"
     },
@@ -2777,8 +2081,7 @@
       "description": "Classic top and bottom text on any image",
       "category": "images",
       "categories": [
-        "images",
-        "social"
+        "images"
       ],
       "status": "stub"
     },
@@ -2790,17 +2093,6 @@
       "categories": [
         "images",
         "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "metronome",
-      "name": "Metronome",
-      "description": "Accurate clicks with accents, 30\u2013260 BPM",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "media"
       ],
       "status": "stub"
     },
@@ -2848,33 +2140,12 @@
       "status": "stub"
     },
     {
-      "id": "modulo-calculator",
-      "name": "Modulo Calculator",
-      "description": "Modulo vs. remainder, and the integer quotient",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "morse-code",
       "name": "Morse Code Translator",
-      "description": "Text \u21c4 Morse code",
+      "description": "Text ⇄ Morse code",
       "category": "developer",
       "categories": [
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "mortgage-calculator",
-      "name": "Mortgage Calculator",
-      "description": "Monthly payment, total interest and amortization",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
       ],
       "status": "stub"
     },
@@ -2920,11 +2191,10 @@
     },
     {
       "id": "noise-generator",
-      "name": "White / Pink / Brown Noise",
-      "description": "Noise for focus, sleep or acoustic testing",
-      "category": "utilities",
+      "name": "Noise Generator",
+      "description": "Generate white-noise WAV audio",
+      "category": "media",
       "categories": [
-        "utilities",
         "media"
       ],
       "status": "stub"
@@ -2953,27 +2223,16 @@
     {
       "id": "number-base-converter",
       "name": "Number Base Converter",
-      "description": "Binary, octal, decimal, hex and any base 2\u201336, any size",
+      "description": "Binary, octal, decimal, hex and any base 2–36, any size",
       "category": "developer",
       "categories": [
-        "developer",
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "number-to-words",
-      "name": "Number to Words",
-      "description": "Write any number out in English words",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "developer"
       ],
       "status": "stub"
     },
     {
       "id": "octal-converter",
-      "name": "Text \u21c4 Octal",
+      "name": "Text ⇄ Octal",
       "description": "Characters to octal byte values",
       "category": "developer",
       "categories": [
@@ -2983,22 +2242,11 @@
     },
     {
       "id": "og-image-maker",
-      "name": "Open Graph Image (1200\u00d7630)",
+      "name": "Open Graph Image (1200×630)",
       "description": "Link-preview images for websites and blogs",
       "category": "developer",
       "categories": [
-        "developer",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "pace-calculator",
-      "name": "Running Pace Calculator",
-      "description": "Pace, speed and race-time predictions",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "developer"
       ],
       "status": "stub"
     },
@@ -3013,23 +2261,12 @@
       "status": "stub"
     },
     {
-      "id": "paragraph-counter",
-      "name": "Paragraph Counter",
-      "description": "How many paragraphs, words per paragraph",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "pascal-case",
       "name": "PascalCase",
       "description": "Convert text to PascalCase",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -3059,8 +2296,7 @@
       "description": "Convert text to path/case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -3078,7 +2314,7 @@
     {
       "id": "pdf-add-date",
       "name": "Add Date to PDF",
-      "description": "Stamp today\u2019s (or any) date on every page",
+      "description": "Stamp today’s (or any) date on every page",
       "category": "pdf",
       "categories": [
         "pdf"
@@ -3290,7 +2526,7 @@
     {
       "id": "pdf-interleave",
       "name": "Merge Front & Back Scans",
-      "description": "Interleave two PDFs: front 1, back 1, front 2\u2026",
+      "description": "Interleave two PDFs: front 1, back 1, front 2…",
       "category": "pdf",
       "categories": [
         "pdf"
@@ -3391,7 +2627,7 @@
     {
       "id": "pdf-redact",
       "name": "Redact PDF (secure)",
-      "description": "Black out text so it\u2019s truly removed, search or draw, then flatten",
+      "description": "Black out text so it’s truly removed, search or draw, then flatten",
       "category": "pdf",
       "categories": [
         "pdf",
@@ -3578,8 +2814,7 @@
       "description": "Extract the text layer from every page",
       "category": "pdf",
       "categories": [
-        "pdf",
-        "text"
+        "pdf"
       ],
       "status": "stub"
     },
@@ -3596,7 +2831,7 @@
     {
       "id": "pdf-unlock",
       "name": "Unlock PDF",
-      "description": "Remove a PDF\u2019s password or printing/copying restrictions",
+      "description": "Remove a PDF’s password or printing/copying restrictions",
       "category": "pdf",
       "categories": [
         "pdf",
@@ -3655,29 +2890,9 @@
       "status": "stub"
     },
     {
-      "id": "percentage-calculator",
-      "name": "Percentage Calculator",
-      "description": "Percent of, what percent, change and difference",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "percentage-change",
-      "name": "Percentage Change",
-      "description": "Increase or decrease between two values",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "percentile-calculator",
       "name": "Percentile Calculator",
-      "description": "Quartiles, IQR and P10\u2013P99",
+      "description": "Quartiles, IQR and P10–P99",
       "category": "data",
       "categories": [
         "data"
@@ -3767,16 +2982,6 @@
       "status": "stub"
     },
     {
-      "id": "pomodoro-timer",
-      "name": "Pomodoro Timer",
-      "description": "Focus and break rounds (25/5/15) with sound",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "posterize-image",
       "name": "Posterize Image",
       "description": "Reduce to a few color levels",
@@ -3797,76 +3002,13 @@
       "status": "stub"
     },
     {
-      "id": "prime-checker",
-      "name": "Prime Number Checker",
-      "description": "Is it prime? Prime factorization and the next prime",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "profile-picture-maker",
-      "name": "Profile Picture Maker",
-      "description": "Square or round avatars from any photo",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "proportion-calculator",
-      "name": "Proportion Calculator",
-      "description": "Solve a : b = c : x and simplify ratios",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "px-to-rem",
-      "name": "px \u21c4 rem / em Converter",
+      "name": "px ⇄ rem / em Converter",
       "description": "Pixels to rem and em (and back) for any root size",
       "category": "developer",
       "categories": [
         "developer",
-        "design",
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "qr-generator",
-      "name": "QR Code Generator",
-      "description": "Links, text, Wi-Fi, contacts and more, PNG or SVG",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "qr-scanner",
-      "name": "QR Code Scanner",
-      "description": "Read QR codes from images, screenshots or your camera",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "quadratic-solver",
-      "name": "Quadratic Equation Solver",
-      "description": "Real and complex roots of ax\u00b2 + bx + c",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -3901,52 +3043,12 @@
       "status": "stub"
     },
     {
-      "id": "random-color",
-      "name": "Random Color Generator",
-      "description": "Random colors with HEX, RGB and HSL",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "random-hex",
       "name": "Random Hex Generator",
       "description": "Secure random hexadecimal strings",
       "category": "security",
       "categories": [
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "random-name",
-      "name": "Random Name Generator",
-      "description": "Made-up names and usernames for testing",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "random-number",
-      "name": "Random Number Generator",
-      "description": "Secure random numbers in any range, unique or sorted",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "random-picker",
-      "name": "Random Picker",
-      "description": "Pick winners or shuffle a list fairly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -3958,26 +3060,6 @@
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "ratio-calculator",
-      "name": "Ratio Calculator",
-      "description": "Simplify ratios and solve a : b = c : x",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "reading-time",
-      "name": "Reading Time",
-      "description": "Estimate reading and speaking time",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -4032,52 +3114,12 @@
       "status": "stub"
     },
     {
-      "id": "relative-time",
-      "name": "Relative Time",
-      "description": "\u201c3 days ago\u201d or \u201cin 2 hours\u201d for any date",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "remove-background",
       "name": "Remove Solid Background",
       "description": "Make plain or white backgrounds transparent, logos, products, signatures",
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "remove-duplicate-lines",
-      "name": "Remove Duplicate Lines",
-      "description": "Keep the first of every repeated line",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "remove-empty-lines",
-      "name": "Remove Empty Lines",
-      "description": "Delete blank lines",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "remove-extra-spaces",
-      "name": "Remove Extra Spaces",
-      "description": "Collapse runs of spaces into one",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -4113,26 +3155,6 @@
       "status": "stub"
     },
     {
-      "id": "repeated-phrase-finder",
-      "name": "Repeated Phrase Finder",
-      "description": "Phrases you used more than once",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "resolution-calculator",
-      "name": "Resolution Calculator",
-      "description": "Megapixels, aspect ratio and pixel density",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "responsive-font-calculator",
       "name": "Responsive Font Calculator",
       "description": "Font size that scales with the viewport, as clamp()",
@@ -4149,37 +3171,6 @@
       "category": "media",
       "categories": [
         "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "reverse-lines",
-      "name": "Reverse Lines",
-      "description": "Flip the order of lines",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "roi-calculator",
-      "name": "ROI Calculator",
-      "description": "Return on investment, with annualized return",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "roman-numerals",
-      "name": "Roman Numeral Converter",
-      "description": "Numbers to Roman numerals and back (1\u20133999)",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -4206,62 +3197,11 @@
     {
       "id": "rsa-key-generator",
       "name": "RSA Key Generator",
-      "description": "2048\u20134096-bit RSA keys in PEM (SPKI / PKCS#8)",
+      "description": "2048–4096-bit RSA keys in PEM (SPKI / PKCS#8)",
       "category": "developer",
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "rule-of-72",
-      "name": "Rule of 72",
-      "description": "Years for an investment to double",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "salary-calculator",
-      "name": "Hourly \u2194 Annual Salary",
-      "description": "Convert between hourly, weekly, monthly and yearly pay",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "savings-goal",
-      "name": "Savings Goal Calculator",
-      "description": "How long until you reach a savings target",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "scientific-calculator",
-      "name": "Scientific Calculator",
-      "description": "Trigonometry, logs, powers, factorials and history",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "scientific-calculator-pro",
-      "name": "Scientific Calculator Pro",
-      "description": "Full scientific calculator: trig, logs, powers, roots, factorials, nCr, memory and history",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -4342,18 +3282,7 @@
       "description": "Convert text to Sentence case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "sentence-counter",
-      "name": "Sentence Counter",
-      "description": "Sentences, average length and readability",
-      "category": "text",
-      "categories": [
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -4378,44 +3307,12 @@
       "status": "stub"
     },
     {
-      "id": "shuffle-lines",
-      "name": "Shuffle Lines",
-      "description": "Randomize the order of lines",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "signature-extractor",
       "name": "Signature Extractor",
       "description": "Lift a handwritten signature off paper as a transparent PNG",
       "category": "images",
       "categories": [
-        "images",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "simple-interest",
-      "name": "Simple Interest",
-      "description": "Interest on a principal without compounding",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "sip-calculator",
-      "name": "SIP Calculator",
-      "description": "Future value of a monthly investment plan",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "images"
       ],
       "status": "stub"
     },
@@ -4425,29 +3322,7 @@
       "description": "Turn titles into clean URL slugs",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "small-caps-text",
-      "name": "Small Caps Text",
-      "description": "s\u1d0d\u1d00\u029f\u029f \u1d04\u1d00\u1d18s Unicode text",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "smart-quotes",
-      "name": "Smart Quotes to Straight",
-      "description": "Replace curly quotes and apostrophes with straight ones",
-      "category": "text",
-      "categories": [
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -4457,38 +3332,7 @@
       "description": "Convert text to snake_case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "social-character-counter",
-      "name": "Social Character Counter",
-      "description": "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "social-image-maker",
-      "name": "Social Image Maker",
-      "description": "Post images for every platform, photo, background, headline",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "social-image-resizer",
-      "name": "Social Image Resizer",
-      "description": "Fit a photo to any platform size with safe areas",
-      "category": "social",
-      "categories": [
-        "social"
+        "developer"
       ],
       "status": "stub"
     },
@@ -4503,42 +3347,12 @@
       "status": "stub"
     },
     {
-      "id": "sort-lines",
-      "name": "Sort Lines",
-      "description": "Alphabetical, natural or by length",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "spacing-calculator",
       "name": "Spacing Calculator",
-      "description": "px \u21c4 rem and spacing scales as CSS tokens",
+      "description": "px ⇄ rem and spacing scales as CSS tokens",
       "category": "design",
       "categories": [
         "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "speed-converter",
-      "name": "Speed Converter",
-      "description": "Convert speed units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "split-bill",
-      "name": "Split Bill Calculator",
-      "description": "Split a bill and tip between people",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -4567,7 +3381,7 @@
     {
       "id": "sql-in-clause",
       "name": "SQL IN Clause Generator",
-      "description": "Turn a list of values into IN (\u2026)",
+      "description": "Turn a list of values into IN (…)",
       "category": "developer",
       "categories": [
         "developer"
@@ -4621,49 +3435,17 @@
       "description": "Mean, median, mode, standard deviation, percentiles and outliers",
       "category": "data",
       "categories": [
-        "data",
-        "utilities"
+        "data"
       ],
       "status": "stub"
     },
     {
       "id": "stereo-to-mono",
-      "name": "Stereo \u2194 Mono",
+      "name": "Stereo ↔ Mono",
       "description": "Mix to mono, duplicate to stereo, swap or extract channels",
       "category": "media",
       "categories": [
         "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "stopwatch",
-      "name": "Stopwatch",
-      "description": "Precise stopwatch with lap times",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "strikethrough-text",
-      "name": "Strikethrough Text",
-      "description": "S\u0336t\u0336r\u0336i\u0336k\u0336e\u0336 through text with combining marks",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "strip-html-tags",
-      "name": "Strip HTML Tags",
-      "description": "Plain text from HTML markup",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -4719,56 +3501,6 @@
       "status": "stub"
     },
     {
-      "id": "temperature-converter",
-      "name": "Temperature Converter",
-      "description": "Convert temperature units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-analyzer",
-      "name": "Text Analyzer",
-      "description": "Words, sentences, paragraphs, reading time",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-cleaner",
-      "name": "Text Cleaner",
-      "description": "Trim, dedupe, sort and clean up messy text",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-diff",
-      "name": "Text Diff",
-      "description": "Compare two versions of any text",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-encoding",
-      "name": "Text Encoding",
-      "description": "Transcode between explicitly chosen text encodings",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "text-favicon",
       "name": "Letter / Emoji Favicon",
       "description": "A favicon from a letter, initials or an emoji",
@@ -4776,17 +3508,6 @@
       "categories": [
         "images",
         "design"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "text-redactor",
-      "name": "Text Redactor",
-      "description": "Black out emails, phone numbers, cards and names",
-      "category": "text",
-      "categories": [
-        "text",
-        "security"
       ],
       "status": "stub"
     },
@@ -4806,18 +3527,7 @@
       "description": "Turn plain text into a clean, paginated PDF",
       "category": "pdf",
       "categories": [
-        "pdf",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "thread-splitter",
-      "name": "Thread Splitter",
-      "description": "Split long text into numbered posts for X, Threads, Bluesky or Mastodon",
-      "category": "social",
-      "categories": [
-        "social"
+        "pdf"
       ],
       "status": "stub"
     },
@@ -4832,64 +3542,12 @@
       "status": "stub"
     },
     {
-      "id": "time-calculator",
-      "name": "Time Calculator",
-      "description": "Add and subtract hours, minutes and seconds",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "timer",
-      "name": "Countdown Timer",
-      "description": "Minutes-and-seconds timer with an alarm",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "timestamp-converter",
-      "name": "Timestamp Converter",
-      "description": "Unix time, ISO 8601 and time zones",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "timezone-converter",
-      "name": "Time Zone Converter",
-      "description": "Compare a moment across time zones",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "tip-calculator",
-      "name": "Tip Calculator",
-      "description": "Tip and split the bill",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "title-case",
       "name": "Title Case",
       "description": "Convert text to Title Case",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
+        "developer"
       ],
       "status": "stub"
     },
@@ -4906,10 +3564,9 @@
     {
       "id": "tone-generator",
       "name": "Tone Generator",
-      "description": "Sine, square, saw and triangle tones at any frequency",
-      "category": "utilities",
+      "description": "Generate a sine-wave WAV tone",
+      "category": "media",
       "categories": [
-        "utilities",
         "media"
       ],
       "status": "stub"
@@ -4922,16 +3579,6 @@
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "trim-whitespace",
-      "name": "Trim Whitespace",
-      "description": "Remove spaces at the start and end of every line",
-      "category": "text",
-      "categories": [
-        "text"
       ],
       "status": "stub"
     },
@@ -4958,7 +3605,7 @@
     {
       "id": "unicode-converter",
       "name": "Unicode Escape Converter",
-      "description": "Text \u21c4 \\u escapes, code points and back",
+      "description": "Text ⇄ \\u escapes, code points and back",
       "category": "developer",
       "categories": [
         "developer"
@@ -4971,71 +3618,7 @@
       "description": "Code point, UTF-8/16 bytes and type of every character",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "unit-converter",
-      "name": "Unit Converter",
-      "description": "Length, mass, temperature, data, speed and more",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "unit-price",
-      "name": "Unit Price Comparison",
-      "description": "Which pack is better value per gram, ml or piece",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "unix-timestamp",
-      "name": "Unix Timestamp",
-      "description": "Current epoch time and conversions",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "upc-barcode",
-      "name": "UPC-A Barcode",
-      "description": "US/Canada retail barcodes",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "uppercase",
-      "name": "UPPERCASE",
-      "description": "Convert text to UPPERCASE",
-      "category": "developer",
-      "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "upside-down-text",
-      "name": "Upside Down Text",
-      "description": "Flip text upside down (\u0287x\u01dd\u0287 u\u028dop \u01ddp\u0131sdn)",
-      "category": "text",
-      "categories": [
-        "text",
-        "social"
+        "developer"
       ],
       "status": "stub"
     },
@@ -5046,7 +3629,6 @@
       "category": "developer",
       "categories": [
         "developer",
-        "social",
         "security"
       ],
       "status": "stub"
@@ -5097,9 +3679,7 @@
       "description": "Campaign URLs with utm_source, medium and campaign",
       "category": "developer",
       "categories": [
-        "developer",
-        "business",
-        "social"
+        "developer"
       ],
       "status": "stub"
     },
@@ -5121,28 +3701,6 @@
       "categories": [
         "developer",
         "security"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "vat-calculator",
-      "name": "VAT / GST / Sales Tax",
-      "description": "Add or remove tax from a price",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "vcard-qr",
-      "name": "Contact QR Code (vCard)",
-      "description": "A scannable business card",
-      "category": "utilities",
-      "categories": [
-        "utilities",
-        "business"
       ],
       "status": "stub"
     },
@@ -5263,8 +3821,7 @@
       "category": "developer",
       "categories": [
         "developer",
-        "design",
-        "utilities"
+        "design"
       ],
       "status": "stub"
     },
@@ -5285,16 +3842,6 @@
       "category": "media",
       "categories": [
         "media"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "volume-converter",
-      "name": "Volume Converter",
-      "description": "Convert volume units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
       ],
       "status": "stub"
     },
@@ -5340,53 +3887,12 @@
       "status": "stub"
     },
     {
-      "id": "week-number",
-      "name": "Week Number",
-      "description": "ISO week number, day of year and week date ranges",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "weight-converter",
-      "name": "Weight Converter",
-      "description": "Convert weight units instantly",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "weighted-average",
-      "name": "Weighted Average",
-      "description": "Average where each value has a weight",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
       "id": "whitespace-visualizer",
       "name": "Whitespace Visualizer",
       "description": "Reveal tabs, NBSPs and invisible characters",
       "category": "developer",
       "categories": [
-        "developer",
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "wifi-qr",
-      "name": "Wi-Fi QR Code",
-      "description": "Let guests join your Wi-Fi by scanning",
-      "category": "utilities",
-      "categories": [
-        "utilities"
+        "developer"
       ],
       "status": "stub"
     },
@@ -5397,56 +3903,6 @@
       "category": "images",
       "categories": [
         "images"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "word-counter",
-      "name": "Word Counter",
-      "description": "Count words as you type or paste",
-      "category": "text",
-      "categories": [
-        "text"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "working-days",
-      "name": "Working Days Calculator",
-      "description": "Business days between dates, skipping weekends and holidays",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "world-clock",
-      "name": "World Clock",
-      "description": "Current time across cities and time zones",
-      "category": "utilities",
-      "categories": [
-        "utilities"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "x-header-image",
-      "name": "X / Twitter Header (1500\u00d7500)",
-      "description": "Profile header with avatar overlap guide",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "x-post-image",
-      "name": "X / Twitter Post Image (1600\u00d7900)",
-      "description": "In-feed images that don\u2019t get cropped",
-      "category": "social",
-      "categories": [
-        "social"
       ],
       "status": "stub"
     },
@@ -5482,32 +3938,12 @@
     },
     {
       "id": "yaml-json",
-      "name": "YAML \u21c4 JSON",
+      "name": "YAML ⇄ JSON",
       "description": "Convert between YAML and JSON both ways",
       "category": "data",
       "categories": [
         "data",
         "developer"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "youtube-banner-image",
-      "name": "YouTube Banner (2560\u00d71440)",
-      "description": "Channel art with the TV/desktop/mobile safe area",
-      "category": "social",
-      "categories": [
-        "social"
-      ],
-      "status": "stub"
-    },
-    {
-      "id": "youtube-thumbnail-image",
-      "name": "YouTube Thumbnail (1280\u00d7720)",
-      "description": "Bold thumbnails with big readable text",
-      "category": "social",
-      "categories": [
-        "social"
       ],
       "status": "stub"
     },

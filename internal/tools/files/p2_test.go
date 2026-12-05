@@ -72,8 +72,8 @@ func TestChecksumVerifyMatchMismatchMissing(t *testing.T) {
 		Stdin: strings.NewReader(manifest),
 		Flags: map[string]string{"algo": "sha256"},
 	})
-	if err != nil {
-		t.Fatal(err)
+	if err == nil || !strings.Contains(err.Error(), "checksum verification failed") {
+		t.Fatalf("want verification failure, err=%v", err)
 	}
 	report := decodeChecksumReport(t, out.Stdout)
 	if report.Algo != "sha256" || report.OK || report.Matches != 2 || report.Missing != 1 || report.Failures != 2 {

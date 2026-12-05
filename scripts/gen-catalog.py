@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Generate internal/catalog/tools.json from the vulcan catalog markdown.
+"""Normalize and validate internal/catalog/tools.json.
+
+tools.json is the catalog source of truth. This script does not read
+docs/vulcan-catalog.md. It sorts tools by id, rewrites count, and checks
+that every MustRegister / MustRegisterUnavailable id appears in the catalog
+and that every catalog id is registered.
 
 Rerun:
-  python3 scripts/gen-catalog.py [/path/to/vulcan-catalog.md]
+  python3 scripts/gen-catalog.py
 """
 
 from __future__ import annotations
@@ -10,84 +15,68 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SRC = ROOT / "docs" / "vulcan-catalog.md"
 OUT = ROOT / "internal" / "catalog" / "tools.json"
-
-HEADING_RE = re.compile(r"^## (.+)$")
-TOOL_RE = re.compile(r"^- \*\*(.+?)\*\* — (.+)$")
-URL_RE = re.compile(r"(?:https://[^/\s]+)?/tools/([^/]+)/")
-ALSO_RE = re.compile(r"\s*_?\(also listed under:.*?\)_?\s*$")
+TOOLS_DIR = ROOT / "internal" / "tools"
+REGISTER_RE = re.compile(r'MustRegister(?:Unavailable)?\("([^"]+)"')
 
 
-def parse(md: str) -> list[dict]:
-    tools: OrderedDict[str, dict] = OrderedDict()
-    cur: str | None = None
-    pending: dict | None = None
-
-    for line in md.splitlines():
-        hm = HEADING_RE.match(line)
-        if hm:
-            name = hm.group(1).strip()
-            cur = None if name == "Overview" else name.lower()
-            pending = None
-            continue
-        if cur is None:
-            continue
-
-        tm = TOOL_RE.match(line)
-        if tm:
-            pending = {
-                "name": tm.group(1).strip(),
-                "description": ALSO_RE.sub("", tm.group(2)).strip(),
-                "category": cur,
-            }
-            continue
-
-        um = URL_RE.search(line)
-        if um and pending:
-            slug = um.group(1)
-            if slug not in tools:
-                tools[slug] = {
-                    "id": slug,
-                    "name": pending["name"],
-                    "description": pending["description"],
-                    "category": pending["category"],
-                    "categories": [pending["category"]],
-                    "status": "stub",
-                }
-            else:
-                cat = pending["category"]
-                if cat not in tools[slug]["categories"]:
-                    tools[slug]["categories"].append(cat)
-            pending = None
-
-    return list(tools.values())
+def registered_ids() -> set[str]:
+    ids: set[str] = set()
+    for path in TOOLS_DIR.rglob("register.go"):
+        ids.update(REGISTER_RE.findall(path.read_text(encoding="utf-8")))
+    return ids
 
 
 def main() -> int:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
-    if not src.is_file():
-        print(f"catalog source not found: {src}", file=sys.stderr)
+    if not OUT.is_file():
+        print(f"catalog not found: {OUT}", file=sys.stderr)
         return 1
 
-    tools = parse(src.read_text(encoding="utf-8"))
-    if len(tools) < 1:
-        print("expected tools in catalog source", file=sys.stderr)
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    tools = data.get("tools")
+    if not isinstance(tools, list) or not tools:
+        print("catalog tools list is empty", file=sys.stderr)
         return 1
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "schema": "vu.catalog.v1",
-        "source": "vulcan-catalog",
-        "count": len(tools),
-        "tools": tools,
-    }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {OUT} ({len(tools)} tools)")
+    for t in tools:
+        if not isinstance(t, dict) or not t.get("id"):
+            print(f"invalid tool entry: {t!r}", file=sys.stderr)
+            return 1
+
+    tools = sorted(tools, key=lambda t: t["id"])
+    seen: set[str] = set()
+    for t in tools:
+        tid = t["id"]
+        if tid in seen:
+            print(f"duplicate catalog id {tid}", file=sys.stderr)
+            return 1
+        seen.add(tid)
+        cats = t.get("categories") or []
+        for banned in ("business", "social", "utilities", "text"):
+            if t.get("category") == banned or banned in cats:
+                print(f"{tid}: banned category {banned!r}", file=sys.stderr)
+                return 1
+
+    data["schema"] = "vu.catalog.v1"
+    data["source"] = "vulcan-catalog"
+    data["count"] = len(tools)
+    data["tools"] = tools
+    OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    reg = registered_ids()
+    missing_reg = sorted(seen - reg)
+    missing_cat = sorted(reg - seen)
+    if missing_reg:
+        print("catalog ids not registered:", ", ".join(missing_reg), file=sys.stderr)
+        return 1
+    if missing_cat:
+        print("registered ids missing from catalog:", ", ".join(missing_cat), file=sys.stderr)
+        return 1
+
+    print(f"wrote {OUT} ({len(tools)} tools; register match ok)")
     return 0
 
 

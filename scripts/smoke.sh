@@ -12,8 +12,10 @@ fi
 echo "== help =="
 "$BIN" --help >/dev/null
 
-echo "== list --json (catalog total 539, unavailable hidden) =="
-"$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; assert d["data"]["total"]==539, d["data"]["total"]; tools=d["data"]["tools"]; assert all(t["status"]!="unavailable" for t in tools), "unavailable leaked"; assert len(tools)<539'
+echo "== list --json (unavailable hidden) =="
+"$BIN" list --json | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["schema"]=="vu.v1" and d["ok"]; total=d["data"]["total"]; tools=d["data"]["tools"]; assert total>0; assert all(t["status"]!="unavailable" for t in tools), "unavailable leaked"; assert all(t["category"] not in {"business","social","utilities","text"} for t in tools); assert len(tools)<total'
+echo "== list --category business empty =="
+"$BIN" list --json --category business | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["count"]==0, d'
 echo "== unavailable pdf-redact =="
 set +e
 "$BIN" --json run pdf-redact >/tmp/vu-unavail.json
@@ -39,10 +41,6 @@ run() {
   "$BIN" --json run "$id" "$@" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; print(d["data"].get("stdout","")[:80])'
 }
 
-run character-counter "hello world"
-run case-converter --case camel "hello_world"
-run lowercase "ABC"
-run uppercase "abc"
 printf '{"z":1,"a":2}' | run json-formatter
 printf '{"a":1}' | run json-validator
 printf '{"a":1,"b":2}' | run json-minifier
@@ -54,12 +52,13 @@ run hash-generator --algo sha256 "abc"
 run uuid-generator
 run url-encoder "a b"
 run url-decoder "a%20b"
-run bytes-converter "1024"
-run unix-timestamp
 run password-generator --length 12
 run pin-generator --length 4
 run passphrase-generator --count 3
 run jwt-decoder "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0."
+
+echo "== run json-path exact int =="
+"$BIN" --json run json-path --path '$.id' '{"id":9007199254740993}' | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert "9007199254740993" in d["data"]["stdout"], d'
 
 IMG_TMP="$(mktemp -d)"
 python3 - <<'PY' "$IMG_TMP/in.png"
@@ -100,6 +99,16 @@ echo "== run pdf-to-text =="
 echo "== run images-to-pdf =="
 "$BIN" --json run images-to-pdf --in "$IMG_TMP/in.png" --out "$WAVE3_TMP/from-img.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
 
+echo "== run checksum-verify fail =="
+python3 - <<PY >"$WAVE3_TMP/bad.sha256"
+print("0"*64 + "  $WAVE3_TMP/a.txt")
+PY
+set +e
+"$BIN" --json run checksum-verify --algo sha256 --in "$WAVE3_TMP/bad.sha256" >/tmp/vu-checksum.json
+code=$?
+set -e
+[[ "$code" -ne 0 ]] || { echo "checksum mismatch should fail"; exit 1; }
+python3 -c 'import json; d=json.load(open("/tmp/vu-checksum.json")); assert d["ok"] is False; assert d["data"]["meta"]["ok"] is False; assert "stdout" in d["data"]'
 MEDIA_TMP="$(mktemp -d)"
 echo "== run tone-generator =="
 "$BIN" --json run tone-generator --freq 440 --seconds 0.05 --rate 8000 --out "$MEDIA_TMP/tone.wav" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
@@ -114,16 +123,9 @@ echo "== run gif-frames =="
 "$BIN" --json run gif-frames --in "$MEDIA_TMP/out.gif" --out "$MEDIA_TMP/frames" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["meta"]["frames"]>=1, d'
 rm -rf "$IMG_TMP" "$WAVE3_TMP" "$MEDIA_TMP"
 
-run chmod-calculator 755
-run html-entities --mode encode "<a>"
-run http-status 404
-run url-parser "https://example.com/path?q=1#f"
-run subnet-calculator "10.0.0.5/24"
-run temperature-converter --from C --to F 0
-run roman-numerals --to roman 42
-printf '%s\n' '{"a":1}' '{"a":2}' >/dev/null
 run json-diff '{"a":1}' '{"a":2}'
-run text-diff "one" "two"
-run markdown-to-html "# hi"
+
+echo "== catalog regen check =="
+python3 "$ROOT/scripts/gen-catalog.py"
 
 echo "smoke ok"

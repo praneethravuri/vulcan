@@ -22,17 +22,14 @@ Binary outputs in JSON mode may set `meta.encoding=base64` with base64 in `data.
 | --- | ---: |
 | [data](data.md) | 42 |
 | [design](design.md) | 21 |
-| [developer](developer.md) | 109 |
+| [developer](developer.md) | 105 |
 | [files](files.md) | 15 |
 | [images](images.md) | 99 |
-| [media](media.md) | 36 |
+| [media](media.md) | 38 |
 | [pdf](pdf.md) | 57 |
 | [security](security.md) | 8 |
-| [social](social.md) | 16 |
-| [text](text.md) | 51 |
-| [utilities](utilities.md) | 75 |
 
-Implemented tools documented: **529**.
+Implemented tools documented: **385**.
 
 ## Regenerating
 

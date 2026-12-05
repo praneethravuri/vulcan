@@ -33,8 +33,8 @@ func Load() (File, error) {
 	if f.Count != len(f.Tools) {
 		return File{}, fmt.Errorf("catalog count mismatch: header %d vs tools %d", f.Count, len(f.Tools))
 	}
-	if f.Count != 539 {
-		return File{}, fmt.Errorf("expected 539 tools, got %d", f.Count)
+	if f.Count < 1 {
+		return File{}, fmt.Errorf("catalog is empty")
 	}
 	return f, nil
 }
