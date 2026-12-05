@@ -278,6 +278,42 @@ func TestToneRejectsBadFlags(t *testing.T) {
 	}
 }
 
+
+func TestAudioSpeedRespectsFactor(t *testing.T) {
+	reg := newMediaReg(t)
+	dir := t.TempDir()
+	src := filepath.Join(dir, "tone.wav")
+	out := filepath.Join(dir, "fast.wav")
+	tone, _ := reg.Get("tone-generator")
+	if _, err := tone.Run(context.Background(), registry.Input{Flags: map[string]string{
+		"freq": "440", "seconds": "0.1", "rate": "8000", "out": src,
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	tool, ok := reg.Get("audio-speed")
+	if !ok || tool.Run == nil {
+		t.Fatal("missing audio-speed")
+	}
+	res, err := tool.Run(context.Background(), registry.Input{
+		Flags: map[string]string{"in": src, "out": out, "factor": "2"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = res
+	srcInfo, err := os.Stat(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	outInfo, err := os.Stat(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if outInfo.Size()*2 < srcInfo.Size()-100 || outInfo.Size()*2 > srcInfo.Size()+100 {
+		t.Fatalf("src=%d out=%d", srcInfo.Size(), outInfo.Size())
+	}
+}
+
 func newMediaReg(t *testing.T) *registry.Registry {
 	t.Helper()
 	reg := registry.New(mustCatalog(t))

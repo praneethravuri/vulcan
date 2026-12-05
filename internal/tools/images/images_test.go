@@ -312,6 +312,56 @@ func TestImageCompressQuality(t *testing.T) {
 	}
 }
 
+
+func TestBMPToPNG(t *testing.T) {
+	reg := newImagesReg(t)
+	dir := t.TempDir()
+	bmpPath := filepath.Join(dir, "in.bmp")
+	outPath := filepath.Join(dir, "out.png")
+	bmp := []byte{
+		0x42, 0x4D, 0x46, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x36, 0x00, 0x00, 0x00,
+		0x28, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x01, 0x00, 0x18, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x13, 0x0B, 0x00, 0x00, 0x13, 0x0B, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00, 0x00,
+		0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00,
+	}
+	if err := os.WriteFile(bmpPath, bmp, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	tool, ok := reg.Get("bmp-to-png")
+	if !ok || tool.Run == nil {
+		t.Fatal("missing bmp-to-png")
+	}
+	if _, err := tool.Run(context.Background(), registry.Input{
+		Flags: map[string]string{"in": bmpPath, "out": outPath},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(outPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(raw) < 8 || raw[0] != 0x89 || string(raw[1:4]) != "PNG" {
+		t.Fatalf("not png: %v", raw[:8])
+	}
+}
+
+func TestGammaCorrectionUsesFlag(t *testing.T) {
+	reg := newImagesReg(t)
+	dir := t.TempDir()
+	inPath := filepath.Join(dir, "in.png")
+	if err := os.WriteFile(inPath, tinyPNG(t, 4, 4), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	tool, _ := reg.Get("gamma-correction")
+	if _, err := tool.Run(context.Background(), registry.Input{
+		Flags: map[string]string{"in": inPath, "gamma": "1.2", "out": filepath.Join(dir, "out.png")},
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func newImagesReg(t *testing.T) *registry.Registry {
 	t.Helper()
 	reg := registry.New(mustCatalog(t))

@@ -14,6 +14,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"golang.org/x/image/webp"
@@ -173,11 +174,14 @@ func posterizeImage(ctx context.Context, in registry.Input) (registry.Output, er
 }
 
 func gammaCorrection(ctx context.Context, in registry.Input) (registry.Output, error) {
-	g, _ := atoiFlag(in, "gamma", 1)
-	_ = g
+	raw := toolutil.Flag(in, "gamma", "0.8")
+	g, err := strconv.ParseFloat(raw, 64)
+	if err != nil || g <= 0 || math.IsNaN(g) || math.IsInf(g, 0) {
+		return registry.Output{}, fmt.Errorf("invalid --gamma %q", raw)
+	}
 	return filterTool(func(src image.Image) image.Image {
 		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			fn := func(v uint8) uint8 { return uint8(math.Pow(float64(v)/255, 0.8) * 255) }
+			fn := func(v uint8) uint8 { return uint8(math.Pow(float64(v)/255, g) * 255) }
 			return color.NRGBA{R: fn(c.R), G: fn(c.G), B: fn(c.B), A: c.A}
 		})
 	})(ctx, in)
@@ -260,7 +264,13 @@ func vignetteEffect(ctx context.Context, in registry.Input) (registry.Output, er
 }
 
 func imagePixelate(ctx context.Context, in registry.Input) (registry.Output, error) {
-	block, _ := atoiFlag(in, "size", 8)
+	block, err := atoiFlag(in, "size", 8)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	if block < 1 {
+		return registry.Output{}, fmt.Errorf("invalid --size %d", block)
+	}
 	return filterTool(func(src image.Image) image.Image {
 		b := src.Bounds()
 		dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
@@ -455,8 +465,17 @@ func imageSplit(ctx context.Context, in registry.Input) (registry.Output, error)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	cols, _ := atoiFlag(in, "cols", 2)
-	rows, _ := atoiFlag(in, "rows", 2)
+	cols, err := atoiFlag(in, "cols", 2)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	rows, err := atoiFlag(in, "rows", 2)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	if cols < 1 || rows < 1 {
+		return registry.Output{}, fmt.Errorf("cols and rows must be >= 1")
+	}
 	outDir := toolutil.Flag(in, "out", ".")
 	b := img.Bounds()
 	tw, th := b.Dx()/cols, b.Dy()/rows

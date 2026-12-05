@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 
+	_ "golang.org/x/image/bmp"
+
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )

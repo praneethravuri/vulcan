@@ -134,8 +134,8 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().Float64("percent", 0, "scale percent for image-resize")
 	cmd.Flags().Int("angle", 90, "rotation angle (90|180|270)")
 	cmd.Flags().String("direction", "h", "flip direction (h|v|horizontal|vertical)")
-	cmd.Flags().Int("x", 0, "crop origin x")
-	cmd.Flags().Int("y", 0, "crop origin y")
+	cmd.Flags().String("x", "", "offset or crop origin x")
+	cmd.Flags().String("y", "", "offset or crop origin y")
 	cmd.Flags().String("format", "", "output image format (png|jpeg|gif)")
 	cmd.Flags().Int("quality", 75, "jpeg quality 1-100")
 	cmd.Flags().Int("span", 1, "pdf-split pages per output file")
@@ -150,6 +150,13 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("b", "", "second operand for percentage-calculator")
 	cmd.Flags().String("renderer", "", "pdf-render renderer (pdftoppm)")
 	cmd.Flags().String("dpi", "", "pdf-render resolution in DPI")
+	cmd.Flags().String("factor", "", "speed/scale factor")
+	cmd.Flags().String("gamma", "", "gamma exponent")
+	cmd.Flags().String("padding", "", "border padding in pixels")
+	cmd.Flags().String("size", "", "block or tile size")
+	cmd.Flags().String("cols", "", "column count")
+	cmd.Flags().String("levels", "", "posterize levels")
+	cmd.Flags().String("threshold", "", "threshold value")
 
 	for _, name := range []string{
 		"apply",
