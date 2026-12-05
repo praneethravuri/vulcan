@@ -28,6 +28,9 @@ func csvToJSON(ctx context.Context, in registry.Input) (registry.Output, error) 
 	headers := rows[0]
 	seen := make(map[string]struct{}, len(headers))
 	for _, h := range headers {
+		if h == "" {
+			return registry.Output{}, fmt.Errorf("empty csv header")
+		}
 		if _, ok := seen[h]; ok {
 			return registry.Output{}, fmt.Errorf("duplicate csv header %q", h)
 		}

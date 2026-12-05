@@ -14,7 +14,7 @@ func decodeJSONStrict(s string) (any, error) {
 	if err := dec.Decode(&v); err != nil {
 		return nil, fmt.Errorf("invalid json: %w", err)
 	}
-	if dec.More() {
+	if rest := strings.TrimSpace(s[dec.InputOffset():]); rest != "" {
 		return nil, fmt.Errorf("invalid json: trailing data after first value")
 	}
 	return v, nil
@@ -29,10 +29,14 @@ func convertJSONNumbers(v any) any {
 		if u, err := strconv.ParseUint(string(x), 10, 64); err == nil {
 			return u
 		}
+		s := string(x)
+		if !strings.ContainsAny(s, ".eE") {
+			return s
+		}
 		if f, err := x.Float64(); err == nil {
 			return f
 		}
-		return x.String()
+		return s
 	case map[string]any:
 		m := make(map[string]any, len(x))
 		for k, val := range x {
