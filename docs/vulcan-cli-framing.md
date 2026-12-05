@@ -31,7 +31,7 @@ Source catalog: `/cursor/stores/self/docs/vulcan-catalog.md` (547 unique tools, 
 | 1 | Text, Data, Developer, Utilities, Security (pure Go) | No CGO. High agent value |
 | 2 | Images, Design helpers that use stdlib/`image` | Common local pipelines |
 | 3 | PDF, Files archives | Heavier deps |
-| 4 | Media (audio/video) | Often needs ffmpeg. Mark stubs until wrapped |
+| 4 | Media (audio/video) | Stdlib WAV/GIF first; mark ffmpeg-backed ids as stubs |
 
 "Most tools" means the registry always lists all 547. Implementation fills in by wave. Stub tools return a structured error with the planned status, never a silent no-op.
 
@@ -99,7 +99,7 @@ One registry map. Meta commands read it. Category commands are views over it. No
 
 Implemented tools use one Go file per tool id under `internal/tools/<category>/`. Package `Register` lives in `register.go`. Shared helpers stay in small sibling files (`jsonutil.go`, `image_io.go`, `transform.go`).
 
-Waves 0 to 3 are implemented. Wave 4 (media) remains.
+Waves 0 to 3 are implemented. Wave 4 ships stdlib WAV/GIF tools; video and codec tools stay stubs.
 
 ## CLI contract notes
 
@@ -114,7 +114,7 @@ Waves 0 to 3 are implemented. Wave 4 (media) remains.
 2. Build lever: generate `internal/catalog/tools.json` + Go registry stubs from the tools catalog.
 3. Verification harness: `scripts/smoke.sh` against the binary (baseline empty then grow). Prefer `VU_BIN` when offline.
 4. Implement tools as one file per id. Keep stubs honest.
-5. Expand wave 4 (media).
+5. Expand remaining wave-4 media stubs if needed.
 
 ## Open choices (proceeded without blocking)
 

@@ -93,6 +93,19 @@ echo "== run pdf-to-text =="
 "$BIN" --json run pdf-to-text --in "$WAVE3_TMP/smoke.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d; assert "smoke pdf" in d["data"]["stdout"], d'
 echo "== run images-to-pdf =="
 "$BIN" --json run images-to-pdf --in "$IMG_TMP/in.png" --out "$WAVE3_TMP/from-img.pdf" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
-rm -rf "$IMG_TMP" "$WAVE3_TMP"
+
+MEDIA_TMP="$(mktemp -d)"
+echo "== run tone-generator =="
+"$BIN" --json run tone-generator --freq 440 --seconds 0.05 --rate 8000 --out "$MEDIA_TMP/tone.wav" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+python3 -c 'import pathlib; b=pathlib.Path("'"$MEDIA_TMP"'/tone.wav").read_bytes(); assert b[:4]==b"RIFF" and b[8:12]==b"WAVE"'
+echo "== run noise-generator =="
+"$BIN" --json run noise-generator --seconds 0.05 --rate 8000 --out "$MEDIA_TMP/noise.wav" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+echo "== run dtmf-generator =="
+"$BIN" --json run dtmf-generator --seconds 0.05 --rate 8000 --out "$MEDIA_TMP/dtmf.wav" "12" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+echo "== run gif-maker =="
+"$BIN" --json run gif-maker --delay 100 --out "$MEDIA_TMP/out.gif" "$IMG_TMP/in.png" "$IMG_TMP/in.png" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"], d'
+echo "== run gif-frames =="
+"$BIN" --json run gif-frames --in "$MEDIA_TMP/out.gif" --out "$MEDIA_TMP/frames" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] and d["data"]["meta"]["frames"]>=1, d'
+rm -rf "$IMG_TMP" "$WAVE3_TMP" "$MEDIA_TMP"
 
 echo "smoke ok"

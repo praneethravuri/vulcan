@@ -111,6 +111,10 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 	cmd.Flags().String("format", "", "output image format (png|jpeg|gif)")
 	cmd.Flags().Int("quality", 75, "jpeg quality 1-100")
 	cmd.Flags().Int("span", 1, "pdf-split pages per output file")
+	cmd.Flags().Float64("freq", 440, "tone frequency in Hz")
+	cmd.Flags().Float64("seconds", 1, "duration in seconds")
+	cmd.Flags().Int("rate", 44100, "audio sample rate")
+	cmd.Flags().Int("delay", 100, "gif frame delay in milliseconds")
 
 	return cmd
 }
