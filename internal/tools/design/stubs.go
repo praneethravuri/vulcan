@@ -30,20 +30,26 @@ func borderRadius(ctx context.Context, in registry.Input) (registry.Output, erro
 	return registry.Output{Stdout: fmt.Sprintf("border-radius: %s;\n", r), ContentType: "text/css"}, nil
 }
 
-func cssShadow(ctx context.Context, in registry.Input) (registry.Output, error) {
-	x := toolutil.Flag(in, "x", "0")
-	y := toolutil.Flag(in, "y", "4px")
-	blur := toolutil.Flag(in, "blur", "12px")
-	color := toolutil.Flag(in, "color", "rgba(0,0,0,.2)")
-	return registry.Output{Stdout: fmt.Sprintf("box-shadow: %s %s %s %s;\n", x, y, blur, color), ContentType: "text/css"}, nil
+func shadowCSS(property, defX, defY, defBlur, defColor string) func(context.Context, registry.Input) (registry.Output, error) {
+	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
+		x := toolutil.Flag(in, "x", defX)
+		y := toolutil.Flag(in, "y", defY)
+		blur := toolutil.Flag(in, "blur", defBlur)
+		color := toolutil.Flag(in, "color", defColor)
+		return registry.Output{Stdout: fmt.Sprintf("%s: %s %s %s %s;\n", property, x, y, blur, color), ContentType: "text/css"}, nil
+	}
 }
 
-func textShadowGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	x := toolutil.Flag(in, "x", "1px")
-	y := toolutil.Flag(in, "y", "1px")
-	blur := toolutil.Flag(in, "blur", "2px")
-	color := toolutil.Flag(in, "color", "#000")
-	return registry.Output{Stdout: fmt.Sprintf("text-shadow: %s %s %s %s;\n", x, y, blur, color), ContentType: "text/css"}, nil
+func staticCSS(out string) func(context.Context, registry.Input) (registry.Output, error) {
+	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
+		return registry.Output{Stdout: out, ContentType: "text/css"}, nil
+	}
+}
+
+func staticText(out string) func(context.Context, registry.Input) (registry.Output, error) {
+	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
+		return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
+	}
 }
 
 func gradientGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -56,43 +62,6 @@ func gradientGenerator(ctx context.Context, in registry.Input) (registry.Output,
 		angle += "deg"
 	}
 	return registry.Output{Stdout: fmt.Sprintf("background: linear-gradient(%s, %s, %s);\n", angle, from, to), ContentType: "text/css"}, nil
-}
-
-func glassmorphismGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out := `background: rgba(255,255,255,.15);
-backdrop-filter: blur(12px);
-border: 1px solid rgba(255,255,255,.3);
-`
-	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
-}
-
-func neumorphismGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out := `background: #e0e0e0;
-box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
-border-radius: 16px;
-`
-	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
-}
-
-func neoBrutalismGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out := `background: #ffeb3b;
-border: 3px solid #000;
-box-shadow: 6px 6px 0 #000;
-`
-	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
-}
-
-func cssButtonGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out := `.btn {
-  display: inline-flex;
-  padding: 0.75rem 1.25rem;
-  border-radius: 999px;
-  background: #111;
-  color: #fff;
-  text-decoration: none;
-}
-`
-	return registry.Output{Stdout: out, ContentType: "text/css"}, nil
 }
 
 func dpiCalculator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -147,18 +116,14 @@ func paletteGenerator(ctx context.Context, in registry.Input) (registry.Output, 
 	return registry.Output{Stdout: strings.Join(lines, "\n") + "\n", ContentType: "text/plain"}, nil
 }
 
-func fontPairing(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out := "heading: Fraunces\nbody: Source Sans 3\nmono: IBM Plex Mono\n"
-	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
-}
-
 func svgInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	meta := map[string]any{"bytes": len(s), "has_svg": strings.Contains(s, "<svg")}
-	return registry.Output{Stdout: fmt.Sprintf("bytes=%d\nhas_svg=%v\n", len(s), meta["has_svg"]), ContentType: "text/plain", Meta: meta}, nil
+	hasSVG := strings.Contains(s, "<svg")
+	meta := map[string]any{"bytes": len(s), "has_svg": hasSVG}
+	return registry.Output{Stdout: fmt.Sprintf("bytes=%d\nhas_svg=%v\n", len(s), hasSVG), ContentType: "text/plain", Meta: meta}, nil
 }
 
 func svgOptimizer(ctx context.Context, in registry.Input) (registry.Output, error) {
