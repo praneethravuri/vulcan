@@ -19,7 +19,7 @@ func zipTool(ctx context.Context, in registry.Input) (registry.Output, error) {
 	if outDir == "" {
 		return registry.Output{}, fmt.Errorf("--out directory is required")
 	}
-	raw, _, members, err := readZipForExtract(in)
+	raw, members, err := readZipForExtract(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -61,30 +61,20 @@ func zipTool(ctx context.Context, in registry.Input) (registry.Output, error) {
 	}, nil
 }
 
-func readZipForExtract(in registry.Input) (raw []byte, src string, members []string, err error) {
-	if path := toolutil.Flag(in, "in", ""); path != "" {
-		b, err := os.ReadFile(path)
-		if err != nil {
-			return nil, "", nil, fmt.Errorf("read --in: %w", err)
-		}
-		if len(b) == 0 {
-			return nil, "", nil, fmt.Errorf("no input: --in file is empty")
-		}
-		return b, path, in.Args, nil
-	}
-	if len(in.Args) == 0 {
-		b, err := toolutil.ReadBytes(in)
-		return b, "", nil, err
-	}
-	path := in.Args[0]
-	b, err := os.ReadFile(path)
+func readZipForExtract(in registry.Input) ([]byte, []string, error) {
+	hasIn := toolutil.Flag(in, "in", "") != ""
+	raw, src, err := readInputBytes(in)
 	if err != nil {
-		return nil, "", nil, fmt.Errorf("read %s: %w", path, err)
+		return nil, nil, err
 	}
-	if len(b) == 0 {
-		return nil, "", nil, fmt.Errorf("no input: %s is empty", path)
+	switch {
+	case hasIn:
+		return raw, in.Args, nil
+	case src != "":
+		return raw, in.Args[1:], nil
+	default:
+		return raw, nil, nil
 	}
-	return b, path, in.Args[1:], nil
 }
 
 func memberWanted(want map[string]struct{}, name string) bool {
