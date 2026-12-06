@@ -145,12 +145,12 @@ func asciiConverter(ctx context.Context, in registry.Input) (registry.Output, er
 	}
 }
 
-func binaryConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return baseConvert(in, 2)
+func baseConverter(to int) func(context.Context, registry.Input) (registry.Output, error) {
+	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
+		return baseConvert(in, to)
+	}
 }
-func octalConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return baseConvert(in, 8)
-}
+
 func numberBaseConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
 	from, err := strconv.Atoi(toolutil.Flag(in, "from", "10"))
 	if err != nil {

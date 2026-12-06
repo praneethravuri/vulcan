@@ -10,13 +10,13 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("border-radius", borderRadius,
 		registry.Flag("radius", "8px", "CSS border radius"),
 	)
-	reg.MustRegister("css-shadow", cssShadow,
+	reg.MustRegister("css-shadow", shadowCSS("box-shadow", "0", "4px", "12px", "rgba(0,0,0,.2)"),
 		registry.Flag("blur", "12px", "CSS blur radius"),
 		registry.Flag("color", "rgba(0,0,0,.2)", "CSS color"),
 		registry.Flag("x", "0", "Horizontal offset as a CSS length"),
 		registry.Flag("y", "4px", "Vertical offset as a CSS length"),
 	)
-	reg.MustRegister("text-shadow-generator", textShadowGenerator,
+	reg.MustRegister("text-shadow-generator", shadowCSS("text-shadow", "1px", "1px", "2px", "#000"),
 		registry.Flag("blur", "2px", "CSS blur radius"),
 		registry.Flag("color", "#000", "CSS color"),
 		registry.Flag("x", "1px", "Horizontal offset as a CSS length"),
@@ -27,10 +27,27 @@ func Register(reg *registry.Registry) {
 		registry.Flag("from", "#111", "Starting CSS color"),
 		registry.Flag("to", "#666", "Ending CSS color"),
 	)
-	reg.MustRegister("glassmorphism-generator", glassmorphismGenerator)
-	reg.MustRegister("neumorphism-generator", neumorphismGenerator)
-	reg.MustRegister("neo-brutalism-generator", neoBrutalismGenerator)
-	reg.MustRegister("css-button-generator", cssButtonGenerator)
+	reg.MustRegister("glassmorphism-generator", staticCSS(`background: rgba(255,255,255,.15);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,.3);
+`))
+	reg.MustRegister("neumorphism-generator", staticCSS(`background: #e0e0e0;
+box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
+border-radius: 16px;
+`))
+	reg.MustRegister("neo-brutalism-generator", staticCSS(`background: #ffeb3b;
+border: 3px solid #000;
+box-shadow: 6px 6px 0 #000;
+`))
+	reg.MustRegister("css-button-generator", staticCSS(`.btn {
+  display: inline-flex;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+`))
 	reg.MustRegister("dpi-calculator", dpiCalculator,
 		registry.Flag("inches", 1.0, "Length in inches"),
 		registry.Flag("px", 300.0, "Size in pixels"),
@@ -52,7 +69,7 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("palette-generator", paletteGenerator,
 		registry.Flag("base", "#336699", "Base hex color"),
 	)
-	reg.MustRegister("font-pairing", fontPairing)
+	reg.MustRegister("font-pairing", staticText("heading: Fraunces\nbody: Source Sans 3\nmono: IBM Plex Mono\n"))
 	reg.MustRegister("svg-inspector", svgInspector)
 	reg.MustRegister("svg-optimizer", svgOptimizer)
 }
