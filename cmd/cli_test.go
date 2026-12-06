@@ -2,6 +2,7 @@ package cmd_test
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"os"
 	"strings"
@@ -67,8 +68,7 @@ func TestImplementedRunJSONError(t *testing.T) {
 	var buf bytes.Buffer
 	root.SetOut(&buf)
 	root.SetErr(&buf)
-	root.SetArgs([]string{"--json", "run", "image-border"})
-	err = root.Execute()
+	err = cmd.Execute(context.Background(), root, []string{"--json", "run", "image-border"})
 	if err == nil {
 		t.Fatal("expected missing-input error")
 	}

@@ -11,6 +11,7 @@ import (
 )
 
 func TestPDFToHTMLNoOperatorLeak(t *testing.T) {
+	requirePDFToText(t)
 	reg := newPDFReg(t)
 	dir := t.TempDir()
 	pdfPath := filepath.Join(dir, "doc.pdf")

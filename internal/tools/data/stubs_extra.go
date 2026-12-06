@@ -343,7 +343,7 @@ func csvToSQL(ctx context.Context, in registry.Input) (registry.Output, error) {
 	for _, row := range rows[1:] {
 		vals := make([]string, len(row))
 		for i, c := range row {
-			vals[i] = "'" + strings.ReplaceAll(c, "'", "''") + "'"
+			vals[i] = sqlStringLiteral(c)
 		}
 		fmt.Fprintf(&b, "INSERT INTO %s (%s) VALUES (%s);\n", table, strings.Join(cols, ", "), strings.Join(vals, ", "))
 	}
@@ -379,14 +379,6 @@ func jsonToCSV(ctx context.Context, in registry.Input) (registry.Output, error) 
 	}
 	w.Flush()
 	return registry.Output{Stdout: buf.String(), ContentType: "text/csv"}, nil
-}
-
-func jsonToSQL(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out, err := jsonToCSV(ctx, in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return csvToSQL(ctx, registry.Input{Args: []string{out.Stdout}, Flags: in.Flags})
 }
 
 func jsonToTypescript(ctx context.Context, in registry.Input) (registry.Output, error) {

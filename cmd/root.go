@@ -28,10 +28,14 @@ Tool ids are stable kebab-case slugs (e.g. json-formatter). The registry lists
 all catalogued tools; unimplemented ones return a structured stub error.`,
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		RunE:          func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 	}
 
 	root.PersistentFlags().Bool("json", false, "emit vu.v1 JSON envelopes")
 	root.PersistentFlags().Bool("quiet", false, "suppress non-essential human output")
+	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
+		return &flagParseError{err}
+	})
 
 	root.AddCommand(newListCmd(reg))
 	root.AddCommand(newSearchCmd(reg))

@@ -292,8 +292,10 @@ vu run json-to-csv
 
 INSERT statements from an array of JSON objects.
 
+Columns include all fields across the input records. Missing fields and JSON nulls become SQL `NULL`. Arrays and objects become JSON text. The table name is quoted as one identifier.
+
 ```bash
-vu run json-to-sql
+vu run json-to-sql --table records '[{"id":1},{"id":2,"active":true}]'
 ```
 
 ## `json-to-typescript`

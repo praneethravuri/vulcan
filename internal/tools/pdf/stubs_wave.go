@@ -169,11 +169,11 @@ func pdfPageDimensions(ctx context.Context, in registry.Input) (registry.Output,
 }
 
 func pdfWordCounter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	out, err := pdfToText(ctx, in)
+	text, err := extractPDFText(ctx, in)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	words := len(strings.Fields(out.Stdout))
+	words := len(strings.Fields(text.content))
 	return registry.Output{Stdout: fmt.Sprintf("words=%d\n", words), ContentType: "text/plain", Meta: map[string]any{"words": words}}, nil
 }
 

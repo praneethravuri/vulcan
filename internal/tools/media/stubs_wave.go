@@ -2,7 +2,6 @@ package media
 
 import (
 	"context"
-	"encoding/binary"
 	"fmt"
 	"image"
 	"image/color"
@@ -20,16 +19,7 @@ func readWAV(in registry.Input) ([]int16, int, error) {
 	if err != nil {
 		return nil, 0, err
 	}
-	if len(b) < 44 || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
-		return nil, 0, fmt.Errorf("not a WAV file")
-	}
-	rate := int(binary.LittleEndian.Uint32(b[24:28]))
-	data := b[44:]
-	samples := make([]int16, len(data)/2)
-	for i := range samples {
-		samples[i] = int16(binary.LittleEndian.Uint16(data[i*2:]))
-	}
-	return samples, rate, nil
+	return decodeWAVBytes(b)
 }
 
 func emitWAV(in registry.Input, samples []int16, rate int) (registry.Output, error) {
@@ -92,18 +82,15 @@ func audioVolume(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, fmt.Errorf("invalid --gain")
 	}
-	out := make([]int16, len(samples))
+	applyGain(samples, gain)
+	return emitWAV(in, samples, rate)
+}
+
+func applyGain(samples []int16, gain float64) {
 	for i, s := range samples {
 		v := float64(s) * gain
-		if v > math.MaxInt16 {
-			v = math.MaxInt16
-		}
-		if v < math.MinInt16 {
-			v = math.MinInt16
-		}
-		out[i] = int16(v)
+		samples[i] = int16(min(max(v, math.MinInt16), math.MaxInt16))
 	}
-	return emitWAV(in, out, rate)
 }
 
 func normalizeAudio(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -111,20 +98,14 @@ func normalizeAudio(ctx context.Context, in registry.Input) (registry.Output, er
 	if err != nil {
 		return registry.Output{}, err
 	}
-	var peak int16
+	var peak float64
 	for _, s := range samples {
-		if s < 0 {
-			s = -s
-		}
-		if s > peak {
-			peak = s
-		}
+		peak = max(peak, math.Abs(float64(s)))
 	}
-	if peak == 0 {
-		return emitWAV(in, samples, rate)
+	if peak > 0 {
+		applyGain(samples, math.MaxInt16/peak)
 	}
-	gain := float64(math.MaxInt16) / float64(peak)
-	return audioVolume(ctx, withMediaFlag(in, "gain", fmt.Sprintf("%g", gain)))
+	return emitWAV(in, samples, rate)
 }
 
 func reverseAudio(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -171,31 +152,18 @@ func audioJoiner(ctx context.Context, in registry.Input) (registry.Output, error
 		if err != nil {
 			return registry.Output{}, err
 		}
-		one := registry.Input{Flags: map[string]string{}}
-		_ = one
 		samples, r, err := decodeWAVBytes(raw)
 		if err != nil {
-			return registry.Output{}, err
+			return registry.Output{}, fmt.Errorf("read %q: %w", p, err)
 		}
 		if rate == 0 {
 			rate = r
+		} else if r != rate {
+			return registry.Output{}, fmt.Errorf("%q has WAV sample rate %d, expected %d", p, r, rate)
 		}
 		all = append(all, samples...)
 	}
 	return emitWAV(in, all, rate)
-}
-
-func decodeWAVBytes(b []byte) ([]int16, int, error) {
-	if len(b) < 44 {
-		return nil, 0, fmt.Errorf("short wav")
-	}
-	rate := int(binary.LittleEndian.Uint32(b[24:28]))
-	data := b[44:]
-	samples := make([]int16, len(data)/2)
-	for i := range samples {
-		samples[i] = int16(binary.LittleEndian.Uint16(data[i*2:]))
-	}
-	return samples, rate, nil
 }
 
 func audioInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -227,6 +195,9 @@ func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, err
 	if err != nil {
 		return registry.Output{}, err
 	}
+	if len(samples) == 0 {
+		return registry.Output{}, fmt.Errorf("WAV contains no samples")
+	}
 	w, h := 800, 200
 	img := image.NewNRGBA(image.Rect(0, 0, w, h))
 	for x := 0; x < w; x++ {
@@ -246,16 +217,6 @@ func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, err
 		return registry.Output{}, err
 	}
 	return toolutil.EmitBytes(in, buf.b, "image/png", map[string]any{"width": w, "height": h})
-}
-
-func withMediaFlag(in registry.Input, k, v string) registry.Input {
-	flags := map[string]string{}
-	for kk, vv := range in.Flags {
-		flags[kk] = vv
-	}
-	flags[k] = v
-	in.Flags = flags
-	return in
 }
 
 type wbuf struct{ b []byte }

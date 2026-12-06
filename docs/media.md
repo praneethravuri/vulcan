@@ -1,6 +1,6 @@
 # Media
 
-Generate simple audio and GIF output without ffmpeg.
+Generate simple audio and GIF output without ffmpeg. WAV input tools accept 16-bit mono PCM. Joining requires a common sample rate.
 
 13 tools.
 

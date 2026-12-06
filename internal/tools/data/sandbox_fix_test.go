@@ -79,7 +79,7 @@ func TestJSONTransformsPreserveNumbers(t *testing.T) {
 		{tool: "json-flatten", input: `{"row":{"id":9007199254740993}}`, want: "{\n  \"row.id\": 9007199254740993\n}\n"},
 		{tool: "json-unflatten", input: `{"row.id":9007199254740993}`, want: "{\n  \"row\": {\n    \"id\": 9007199254740993\n  }\n}\n"},
 		{tool: "json-to-csv", input: `[{"id":9007199254740993,"rate":1.00}]`, want: "id,rate\n9007199254740993,1.00\n"},
-		{tool: "json-to-sql", input: `[{"id":9007199254740993}]`, want: "INSERT INTO data (id) VALUES ('9007199254740993');\n"},
+		{tool: "json-to-sql", input: `[{"id":9007199254740993}]`, want: "INSERT INTO \"data\" (\"id\") VALUES (9007199254740993);\n"},
 		{tool: "json-to-typescript", input: `{"value":1e400}`, want: "export type Generated = {\n  value: number;\n};\n"},
 	}
 	for _, tc := range cases {
@@ -94,6 +94,66 @@ func TestJSONTransformsPreserveNumbers(t *testing.T) {
 			}
 			if out.Stdout != tc.want {
 				t.Fatalf("stdout = %q, want %q", out.Stdout, tc.want)
+			}
+		})
+	}
+}
+
+func TestJSONToSQL(t *testing.T) {
+	reg := registry.New(mustCatalog(t))
+	data.Register(reg)
+	tool, _ := reg.Get("json-to-sql")
+	cases := []struct {
+		name  string
+		input string
+		table string
+		want  string
+	}{
+		{
+			name:  "includes later columns and fills missing values with null",
+			input: `[{"a":1},{"a":2,"b":3},{"b":null}]`,
+			want: `INSERT INTO "data" ("a", "b") VALUES (1, NULL);` + "\n" +
+				`INSERT INTO "data" ("a", "b") VALUES (2, 3);` + "\n" +
+				`INSERT INTO "data" ("a", "b") VALUES (NULL, NULL);` + "\n",
+		},
+		{
+			name:  "quotes identifiers and preserves SQL value types",
+			input: `[{"select":"O'Neil","active":true,"double\"quote":false,"rate":1.00,"code":"001","small":1e-60,"empty":""}]`,
+			table: `sales"2026`,
+			want:  `INSERT INTO "sales""2026" ("active", "code", "double""quote", "empty", "rate", "select", "small") VALUES (TRUE, '001', FALSE, '', 1.00, 'O''Neil', 1e-60);` + "\n",
+		},
+		{
+			name:  "keeps empty objects and encodes nested values as JSON text",
+			input: `[{}, {"payload":{"words":["it's",9007199254740993],"z":false},"list":[null]}]`,
+			want: `INSERT INTO "data" ("list", "payload") VALUES (NULL, NULL);` + "\n" +
+				`INSERT INTO "data" ("list", "payload") VALUES ('[null]', '{"words":["it''s",9007199254740993],"z":false}');` + "\n",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			out, err := tool.Run(context.Background(), registry.Input{
+				Args:  []string{tc.input},
+				Flags: map[string]string{"table": tc.table},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if out.Stdout != tc.want || out.ContentType != "text/plain" {
+				t.Fatalf("output = %+v, want text/plain with stdout %q", out, tc.want)
+			}
+		})
+	}
+}
+
+func TestJSONToSQLRejectsInvalidRows(t *testing.T) {
+	reg := registry.New(mustCatalog(t))
+	data.Register(reg)
+	tool, _ := reg.Get("json-to-sql")
+	for _, input := range []string{`[]`, `null`, `[{}]`, `{}`, `[{"a":1},null]`, `[{"a":1},2]`, `[{"a":1}] []`} {
+		t.Run(input, func(t *testing.T) {
+			out, err := tool.Run(context.Background(), registry.Input{Args: []string{input}})
+			if err == nil || out.Stdout != "" {
+				t.Fatalf("stdout = %q, err = %v, want an error and no SQL", out.Stdout, err)
 			}
 		})
 	}

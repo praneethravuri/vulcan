@@ -2,6 +2,7 @@ package cmd_test
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"os"
 	"os/exec"
@@ -20,8 +21,7 @@ func TestDescribeUnknownExitsError(t *testing.T) {
 	}
 	var buf bytes.Buffer
 	root.SetOut(&buf)
-	root.SetArgs([]string{"describe", "unknown-tool-vulcan-test", "--json"})
-	err = root.Execute()
+	err = cmd.Execute(context.Background(), root, []string{"describe", "unknown-tool-vulcan-test", "--json"})
 	if err == nil {
 		t.Fatal("expected error")
 	}
@@ -53,6 +53,119 @@ func TestJSONRunErrorNoFangStderr(t *testing.T) {
 	}
 	if env.OK || env.Error == nil || env.Error.Code == "stub" {
 		t.Fatalf("envelope=%+v", env)
+	}
+}
+
+func TestInvocationErrorHasOnePresentation(t *testing.T) {
+	bin := buildTestBinary(t)
+	cases := []struct {
+		name string
+		args []string
+		code string
+	}{
+		{"unknown tool with usage-like name", []string{"--json", "run", "unknown command"}, "not_found"},
+		{"unknown command", []string{"does-not-exist", "--json"}, "usage"},
+		{"literal JSON flag after separator", []string{"run", "image-border", "--", "--json"}, ""},
+		{"last JSON flag wins", []string{"--json", "run", "image-border", "--json=false"}, ""},
+		{"JSON flag after bad value", []string{"run", "image-resize", "--width", "bad", "--json"}, "usage"},
+		{"JSON flag after bad syntax", []string{"run", "image-resize", "---malformed", "--json"}, "usage"},
+		{"JSON disabled after bad syntax", []string{"--json", "run", "image-resize", "---malformed", "--json=false"}, ""},
+		{"JSON token used as a flag value", []string{"run", "regex-tester", "--pattern", "--json"}, ""},
+		{"unknown tool option", []string{"run", "json-minifier", "--width", "20", "{}", "--json"}, "usage"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			c := exec.Command(bin, tc.args...)
+			var stdout, stderr bytes.Buffer
+			c.Stdout, c.Stderr = &stdout, &stderr
+			if err := c.Run(); err == nil {
+				t.Fatal("expected a command error")
+			}
+			if tc.code == "" {
+				if stdout.Len() != 0 || stderr.Len() == 0 {
+					t.Fatalf("stdout=%q stderr=%q", stdout.String(), stderr.String())
+				}
+				return
+			}
+			var env output.Envelope
+			if err := json.Unmarshal(stdout.Bytes(), &env); err != nil {
+				t.Fatalf("expected one envelope: %v\n%s", err, stdout.String())
+			}
+			if stderr.Len() != 0 || env.OK || env.Error == nil || env.Error.Code != tc.code {
+				t.Fatalf("stdout=%q stderr=%q", stdout.String(), stderr.String())
+			}
+		})
+	}
+}
+
+func TestToolOptionsDriveDescribeAndRunHelp(t *testing.T) {
+	bin := buildTestBinary(t)
+	out, err := exec.Command(bin, "describe", "image-resize", "--json").Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var described struct {
+		Data struct {
+			Options []struct {
+				Name string
+				Type string
+				Help string
+			}
+		}
+	}
+	if err := json.Unmarshal(out, &described); err != nil {
+		t.Fatal(err)
+	}
+	options := make(map[string]string)
+	for _, opt := range described.Data.Options {
+		if opt.Help == "" {
+			t.Fatalf("missing help for %s", opt.Name)
+		}
+		options[opt.Name] = opt.Type
+	}
+	if len(options) != 5 || options["width"] != "int" || options["percent"] != "float64" {
+		t.Fatalf("image-resize options = %v", options)
+	}
+	out, err = exec.Command(bin, "run", "json-formatter", "--help").Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(out, []byte("--indent")) || bytes.Contains(out, []byte("--width")) {
+		t.Fatalf("unexpected help: %s", out)
+	}
+	out, err = exec.Command(bin, "run", "--minify", "json-formatter", `{ "a": 1 }`).Output()
+	if err != nil || string(out) != "{\"a\":1}\n" {
+		t.Fatalf("flag before tool ID: %q, %v", out, err)
+	}
+}
+
+func TestToolOptionsPreserveExplicitValues(t *testing.T) {
+	bin := buildTestBinary(t)
+	cases := []struct {
+		args []string
+		key  string
+		want any
+	}{
+		{[]string{"totp-generator", "--period", "030"}, "period", float64(30)},
+		{[]string{"batch-rename", "--apply", "1", "--find", "old", "--replace", "new"}, "apply", false},
+		{[]string{"passphrase-generator", "--words", "3"}, "words", float64(3)},
+	}
+	for _, tc := range cases {
+		t.Run(tc.args[0], func(t *testing.T) {
+			out, err := exec.Command(bin, append([]string{"--json", "run"}, tc.args...)...).CombinedOutput()
+			if err != nil {
+				t.Fatalf("%v: %s", err, out)
+			}
+			var env struct {
+				Data struct{ Meta map[string]any }
+			}
+			if err := json.Unmarshal(out, &env); err != nil {
+				t.Fatal(err)
+			}
+			if got := env.Data.Meta[tc.key]; got != tc.want {
+				t.Fatalf("%s=%v, want %v", tc.key, got, tc.want)
+			}
+		})
 	}
 }
 
@@ -160,8 +273,7 @@ func TestListUnknownStatusJSON(t *testing.T) {
 	}
 	var buf bytes.Buffer
 	root.SetOut(&buf)
-	root.SetArgs([]string{"list", "--json", "--status", "unknown"})
-	err = root.Execute()
+	err = cmd.Execute(context.Background(), root, []string{"list", "--json", "--status", "unknown"})
 	if err == nil {
 		t.Fatal("expected error")
 	}

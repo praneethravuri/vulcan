@@ -51,13 +51,7 @@ func ReadBytes(in registry.Input) ([]byte, error) {
 }
 
 func Flag(in registry.Input, key, def string) string {
-	if in.Flags == nil {
-		return def
-	}
-	if v, ok := in.Flags[key]; ok && v != "" {
-		return v
-	}
-	return def
+	return in.Flag(key, def)
 }
 
 func EmitBytes(in registry.Input, data []byte, contentType string, meta map[string]any) (registry.Output, error) {

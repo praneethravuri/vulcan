@@ -37,20 +37,33 @@ func New(file catalog.File) *Registry {
 	return r
 }
 
-func (r *Registry) Register(id string, run func(ctx context.Context, in Input) (Output, error)) error {
+func (r *Registry) Register(id string, run func(ctx context.Context, in Input) (Output, error), options ...Option) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	t, ok := r.byID[id]
 	if !ok {
 		return fmt.Errorf("unknown tool id %q", id)
 	}
+	t.Options = append([]Option(nil), options...)
 	t.Run = run
+	if len(options) != 0 && run != nil {
+		defaults := make(map[string]string, len(options))
+		for _, option := range options {
+			if option.Default != nil {
+				defaults[option.Name] = fmt.Sprint(option.Default)
+			}
+		}
+		t.Run = func(ctx context.Context, in Input) (Output, error) {
+			in.defaults = defaults
+			return run(ctx, in)
+		}
+	}
 	t.Status = StatusImplemented
 	return nil
 }
 
-func (r *Registry) MustRegister(id string, run func(ctx context.Context, in Input) (Output, error)) {
-	if err := r.Register(id, run); err != nil {
+func (r *Registry) MustRegister(id string, run func(ctx context.Context, in Input) (Output, error), options ...Option) {
+	if err := r.Register(id, run, options...); err != nil {
 		panic(err)
 	}
 }

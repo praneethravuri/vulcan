@@ -3,7 +3,6 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/praneethravuri/vulcan/internal/output"
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/spf13/cobra"
 )
@@ -13,22 +12,21 @@ func newSearchCmd(reg *registry.Registry) *cobra.Command {
 		Use:   "search <query>",
 		Short: "Search tools by id, name, description, or category",
 		Args:  cobra.MinimumNArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: respond(func(cmd *cobra.Command, args []string) (any, error) {
 			query := args[0]
 			items := reg.Search(query)
-			jsonOut, _ := cmd.Flags().GetBool("json")
-			if jsonOut {
-				return output.WriteOK(cmd.OutOrStdout(), map[string]any{
+			if jsonEnabled(cmd) {
+				return map[string]any{
 					"query": query,
 					"count": len(items),
 					"tools": items,
-				})
+				}, nil
 			}
 			fmt.Fprintf(cmd.OutOrStdout(), "%d matches for %q\n", len(items), query)
 			for _, t := range items {
 				fmt.Fprintf(cmd.OutOrStdout(), "%-28s %-12s %-12s %s\n", t.ID, t.Category, t.Status, t.Name)
 			}
-			return nil
-		},
+			return nil, nil
+		}),
 	}
 }
