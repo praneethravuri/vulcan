@@ -2,7 +2,6 @@ package data
 
 import (
 	"context"
-	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -14,100 +13,50 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-func csvToTSV(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
+func csvToTSV(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	w.Comma = '\t'
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/tab-separated-values"}, nil
+	return writeCSV(rows, '\t', "text/tab-separated-values"), nil
 }
 
-func tsvToCSV(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
+func tsvToCSV(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, '\t')
 	if err != nil {
 		return registry.Output{}, err
 	}
-	r := csv.NewReader(strings.NewReader(s))
-	r.Comma = '\t'
-	rows, err := r.ReadAll()
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/csv"}, nil
+	return writeCSV(rows, ',', "text/csv"), nil
 }
 
-func csvDelimiterConverter(ctx context.Context, in registry.Input) (registry.Output, error) {
+func csvDelimiterConverter(_ context.Context, in registry.Input) (registry.Output, error) {
 	from := rune(toolutil.Flag(in, "from", ",")[0])
 	to := rune(toolutil.Flag(in, "to", "\t")[0])
-	s, err := toolutil.ReadText(in)
+	rows, err := readCSV(in, from)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	r := csv.NewReader(strings.NewReader(s))
-	r.Comma = from
-	rows, err := r.ReadAll()
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	w.Comma = to
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
+	return writeCSV(rows, to, "text/plain"), nil
 }
 
-func csvFormatter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
+func csvFormatter(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/csv"}, nil
+	return writeCSV(rows, ',', "text/csv"), nil
 }
 
-func csvValidator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvValidator(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
 	return registry.Output{Stdout: fmt.Sprintf("valid\nrows=%d\n", len(rows)), ContentType: "text/plain", Meta: map[string]any{"rows": len(rows), "valid": true}}, nil
 }
 
-func csvCleaner(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvCleaner(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -124,20 +73,11 @@ func csvCleaner(ctx context.Context, in registry.Input) (registry.Output, error)
 			out = append(out, row)
 		}
 	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	_ = w.WriteAll(out)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/csv"}, nil
+	return writeCSV(out, ',', "text/csv"), nil
 }
 
-func csvDuplicates(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvDuplicates(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -151,20 +91,11 @@ func csvDuplicates(ctx context.Context, in registry.Input) (registry.Output, err
 		seen[key] = struct{}{}
 		out = append(out, row)
 	}
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	_ = w.WriteAll(out)
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/csv"}, nil
+	return writeCSV(out, ',', "text/csv"), nil
 }
 
-func csvMissing(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvMissing(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -183,13 +114,8 @@ func csvMissing(ctx context.Context, in registry.Input) (registry.Output, error)
 	return registry.Output{Stdout: out, ContentType: "text/plain", Meta: map[string]any{"missing": len(lines)}}, nil
 }
 
-func csvAnalyzer(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvAnalyzer(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -200,13 +126,8 @@ func csvAnalyzer(ctx context.Context, in registry.Input) (registry.Output, error
 	return registry.Output{Stdout: fmt.Sprintf("rows=%d\ncols=%d\n", len(rows), cols), ContentType: "text/plain", Meta: map[string]any{"rows": len(rows), "cols": cols}}, nil
 }
 
-func csvChart(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvChart(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -225,16 +146,11 @@ func csvChart(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
 }
 
-func csvMergeColumns(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
+func csvMergeColumns(_ context.Context, in registry.Input) (registry.Output, error) {
 	sep := toolutil.Flag(in, "sep", " ")
 	a, _ := strconv.Atoi(toolutil.Flag(in, "a", "1"))
 	b, _ := strconv.Atoi(toolutil.Flag(in, "b", "2"))
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -244,22 +160,13 @@ func csvMergeColumns(ctx context.Context, in registry.Input) (registry.Output, e
 		}
 		rows[i] = append(row, row[a-1]+sep+row[b-1])
 	}
-	var buf strings.Builder
-	w := csv.NewWriter(&buf)
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: buf.String(), ContentType: "text/csv"}, nil
+	return writeCSV(rows, ',', "text/csv"), nil
 }
 
-func csvSplitColumn(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
+func csvSplitColumn(_ context.Context, in registry.Input) (registry.Output, error) {
 	col, _ := strconv.Atoi(toolutil.Flag(in, "column", "1"))
 	sep := toolutil.Flag(in, "sep", " ")
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -274,20 +181,11 @@ func csvSplitColumn(ctx context.Context, in registry.Input) (registry.Output, er
 		}
 		rows[i] = row
 	}
-	var buf strings.Builder
-	w := csv.NewWriter(&buf)
-	_ = w.WriteAll(rows)
-	w.Flush()
-	return registry.Output{Stdout: buf.String(), ContentType: "text/csv"}, nil
+	return writeCSV(rows, ',', "text/csv"), nil
 }
 
-func csvSortFilter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+func csvSortFilter(_ context.Context, in registry.Input) (registry.Output, error) {
+	rows, err := readCSV(in, ',')
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -320,21 +218,12 @@ func csvSortFilter(ctx context.Context, in registry.Input) (registry.Output, err
 	if header != nil {
 		outRows = append([][]string{header}, body...)
 	}
-	var buf strings.Builder
-	w := csv.NewWriter(&buf)
-	_ = w.WriteAll(outRows)
-	w.Flush()
-	return registry.Output{Stdout: buf.String(), ContentType: "text/csv"}, nil
+	return writeCSV(outRows, ',', "text/csv"), nil
 }
 
-func csvToSQL(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
+func csvToSQL(_ context.Context, in registry.Input) (registry.Output, error) {
 	table := toolutil.Flag(in, "table", "data")
-	r := csv.NewReader(strings.NewReader(s))
-	rows, err := r.ReadAll()
+	rows, err := readCSV(in, ',')
 	if err != nil || len(rows) < 2 {
 		return registry.Output{}, fmt.Errorf("need header + rows")
 	}
@@ -350,7 +239,7 @@ func csvToSQL(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
 }
 
-func jsonToCSV(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonToCSV(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -367,21 +256,19 @@ func jsonToCSV(ctx context.Context, in registry.Input) (registry.Output, error) 
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	var buf strings.Builder
-	w := csv.NewWriter(&buf)
-	_ = w.Write(keys)
+	out := make([][]string, 0, len(rows)+1)
+	out = append(out, keys)
 	for _, row := range rows {
 		rec := make([]string, len(keys))
 		for i, k := range keys {
 			rec[i] = fmt.Sprint(row[k])
 		}
-		_ = w.Write(rec)
+		out = append(out, rec)
 	}
-	w.Flush()
-	return registry.Output{Stdout: buf.String(), ContentType: "text/csv"}, nil
+	return writeCSV(out, ',', "text/csv"), nil
 }
 
-func jsonToTypescript(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonToTypescript(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -430,7 +317,7 @@ func tsType(v any, depth int) string {
 	}
 }
 
-func jsonEscape(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonEscape(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -439,7 +326,7 @@ func jsonEscape(ctx context.Context, in registry.Input) (registry.Output, error)
 	return registry.Output{Stdout: string(b), ContentType: "application/json"}, nil
 }
 
-func jsonUnescape(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonUnescape(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -451,7 +338,7 @@ func jsonUnescape(ctx context.Context, in registry.Input) (registry.Output, erro
 	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
 }
 
-func jsonSortKeys(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonSortKeys(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -467,7 +354,7 @@ func jsonSortKeys(ctx context.Context, in registry.Input) (registry.Output, erro
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
 }
 
-func jsonFlatten(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonFlatten(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -497,7 +384,7 @@ func flatten(prefix string, v any, out map[string]any) {
 	}
 }
 
-func jsonUnflatten(ctx context.Context, in registry.Input) (registry.Output, error) {
+func jsonUnflatten(_ context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -527,19 +414,17 @@ func jsonUnflatten(ctx context.Context, in registry.Input) (registry.Output, err
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
 }
 
-func mockCSV(ctx context.Context, in registry.Input) (registry.Output, error) {
+func mockCSV(_ context.Context, in registry.Input) (registry.Output, error) {
 	n, _ := strconv.Atoi(toolutil.Flag(in, "rows", "3"))
-	var b strings.Builder
-	w := csv.NewWriter(&b)
-	_ = w.Write([]string{"id", "name", "value"})
+	rows := make([][]string, 0, n+1)
+	rows = append(rows, []string{"id", "name", "value"})
 	for i := 1; i <= n; i++ {
-		_ = w.Write([]string{strconv.Itoa(i), fmt.Sprintf("item-%d", i), strconv.Itoa(i * 10)})
+		rows = append(rows, []string{strconv.Itoa(i), fmt.Sprintf("item-%d", i), strconv.Itoa(i * 10)})
 	}
-	w.Flush()
-	return registry.Output{Stdout: b.String(), ContentType: "text/csv"}, nil
+	return writeCSV(rows, ',', "text/csv"), nil
 }
 
-func mockDataGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
+func mockDataGenerator(_ context.Context, in registry.Input) (registry.Output, error) {
 	n, _ := strconv.Atoi(toolutil.Flag(in, "count", "3"))
 	items := make([]map[string]any, 0, n)
 	for i := 1; i <= n; i++ {
@@ -549,7 +434,7 @@ func mockDataGenerator(ctx context.Context, in registry.Input) (registry.Output,
 	return registry.Output{Stdout: string(b) + "\n", ContentType: "application/json"}, nil
 }
 
-func statisticsCalculator(ctx context.Context, in registry.Input) (registry.Output, error) {
+func statisticsCalculator(_ context.Context, in registry.Input) (registry.Output, error) {
 	nums, err := readNums(in)
 	if err != nil {
 		return registry.Output{}, err
@@ -580,7 +465,7 @@ func standardDeviation(ctx context.Context, in registry.Input) (registry.Output,
 	return registry.Output{Stdout: fmt.Sprintf("stddev=%v\n", out.Meta["stddev"]), ContentType: "text/plain", Meta: out.Meta}, nil
 }
 
-func percentileCalculator(ctx context.Context, in registry.Input) (registry.Output, error) {
+func percentileCalculator(_ context.Context, in registry.Input) (registry.Output, error) {
 	nums, err := readNums(in)
 	if err != nil {
 		return registry.Output{}, err
