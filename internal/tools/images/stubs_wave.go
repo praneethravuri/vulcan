@@ -8,9 +8,6 @@ import (
 	"image"
 	"image/color"
 	"image/draw"
-	_ "image/gif"
-	_ "image/jpeg"
-	_ "image/png"
 	"math"
 	"os"
 	"path/filepath"
@@ -51,12 +48,6 @@ func convertTool(format string) func(context.Context, registry.Input) (registry.
 		if err != nil {
 			return registry.Output{}, err
 		}
-		if format == "webp" {
-			return registry.Output{}, fmt.Errorf("webp encoding is not available in pure Go; use png or jpeg")
-		}
-		if format == "avif" {
-			return registry.Output{}, fmt.Errorf("avif encoding is not available")
-		}
 		return emitImage(in, img, format, map[string]any{"format": format})
 	}
 }
@@ -92,44 +83,56 @@ func solidImage(w, h int, c color.Color) *image.NRGBA {
 	return dst
 }
 
-func blurImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		b := src.Bounds()
-		dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
-		for y := b.Min.Y; y < b.Max.Y; y++ {
-			for x := b.Min.X; x < b.Max.X; x++ {
-				var r, g, bl, a, n uint32
-				for dy := -1; dy <= 1; dy++ {
-					for dx := -1; dx <= 1; dx++ {
-						xx, yy := x+dx, y+dy
-						if xx < b.Min.X || yy < b.Min.Y || xx >= b.Max.X || yy >= b.Max.Y {
-							continue
-						}
-						c := color.NRGBAModel.Convert(src.At(xx, yy)).(color.NRGBA)
-						r += uint32(c.R)
-						g += uint32(c.G)
-						bl += uint32(c.B)
-						a += uint32(c.A)
-						n++
-					}
-				}
-				dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: uint8(r / n), G: uint8(g / n), B: uint8(bl / n), A: uint8(a / n)})
-			}
+func loadImagesFromPaths(paths []string) ([]image.Image, error) {
+	imgs := make([]image.Image, 0, len(paths))
+	for _, p := range paths {
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			return nil, err
 		}
-		return dst
-	})(ctx, in)
+		img, _, err := image.Decode(bytes.NewReader(raw))
+		if err != nil {
+			return nil, err
+		}
+		imgs = append(imgs, img)
+	}
+	return imgs, nil
 }
 
-func sepiaFilter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			tr := uint32(c.R)*393 + uint32(c.G)*769 + uint32(c.B)*189
-			tg := uint32(c.R)*349 + uint32(c.G)*686 + uint32(c.B)*168
-			tb := uint32(c.R)*272 + uint32(c.G)*534 + uint32(c.B)*131
-			return color.NRGBA{R: clamp8(tr / 1000), G: clamp8(tg / 1000), B: clamp8(tb / 1000), A: c.A}
-		})
-	})(ctx, in)
-}
+var blurImage = filterTool(func(src image.Image) image.Image {
+	b := src.Bounds()
+	dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			var r, g, bl, a, n uint32
+			for dy := -1; dy <= 1; dy++ {
+				for dx := -1; dx <= 1; dx++ {
+					xx, yy := x+dx, y+dy
+					if xx < b.Min.X || yy < b.Min.Y || xx >= b.Max.X || yy >= b.Max.Y {
+						continue
+					}
+					c := color.NRGBAModel.Convert(src.At(xx, yy)).(color.NRGBA)
+					r += uint32(c.R)
+					g += uint32(c.G)
+					bl += uint32(c.B)
+					a += uint32(c.A)
+					n++
+				}
+			}
+			dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: uint8(r / n), G: uint8(g / n), B: uint8(bl / n), A: uint8(a / n)})
+		}
+	}
+	return dst
+})
+
+var sepiaFilter = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		tr := uint32(c.R)*393 + uint32(c.G)*769 + uint32(c.B)*189
+		tg := uint32(c.R)*349 + uint32(c.G)*686 + uint32(c.B)*168
+		tb := uint32(c.R)*272 + uint32(c.G)*534 + uint32(c.B)*131
+		return color.NRGBA{R: clamp8(tr / 1000), G: clamp8(tg / 1000), B: clamp8(tb / 1000), A: c.A}
+	})
+})
 
 func thresholdImage(ctx context.Context, in registry.Input) (registry.Output, error) {
 	thr, _ := atoiFlag(in, "threshold", 128)
@@ -145,19 +148,17 @@ func thresholdImage(ctx context.Context, in registry.Input) (registry.Output, er
 	})(ctx, in)
 }
 
-func solarizeImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			inv := func(v uint8) uint8 {
-				if v > 128 {
-					return 255 - v
-				}
-				return v
+var solarizeImage = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		inv := func(v uint8) uint8 {
+			if v > 128 {
+				return 255 - v
 			}
-			return color.NRGBA{R: inv(c.R), G: inv(c.G), B: inv(c.B), A: c.A}
-		})
-	})(ctx, in)
-}
+			return v
+		}
+		return color.NRGBA{R: inv(c.R), G: inv(c.G), B: inv(c.B), A: c.A}
+	})
+})
 
 func posterizeImage(ctx context.Context, in registry.Input) (registry.Output, error) {
 	levels, _ := atoiFlag(in, "levels", 4)
@@ -187,81 +188,73 @@ func gammaCorrection(ctx context.Context, in registry.Input) (registry.Output, e
 	})(ctx, in)
 }
 
-func sharpenImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		b := src.Bounds()
-		dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
-		k := [][]int{{0, -1, 0}, {-1, 5, -1}, {0, -1, 0}}
-		for y := b.Min.Y; y < b.Max.Y; y++ {
-			for x := b.Min.X; x < b.Max.X; x++ {
-				var r, g, bl int
-				for ky := -1; ky <= 1; ky++ {
-					for kx := -1; kx <= 1; kx++ {
-						xx, yy := x+kx, y+ky
-						if xx < b.Min.X || yy < b.Min.Y || xx >= b.Max.X || yy >= b.Max.Y {
-							xx, yy = x, y
-						}
-						c := color.NRGBAModel.Convert(src.At(xx, yy)).(color.NRGBA)
-						f := k[ky+1][kx+1]
-						r += int(c.R) * f
-						g += int(c.G) * f
-						bl += int(c.B) * f
+var sharpenImage = filterTool(func(src image.Image) image.Image {
+	b := src.Bounds()
+	dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+	k := [][]int{{0, -1, 0}, {-1, 5, -1}, {0, -1, 0}}
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			var r, g, bl int
+			for ky := -1; ky <= 1; ky++ {
+				for kx := -1; kx <= 1; kx++ {
+					xx, yy := x+kx, y+ky
+					if xx < b.Min.X || yy < b.Min.Y || xx >= b.Max.X || yy >= b.Max.Y {
+						xx, yy = x, y
 					}
+					c := color.NRGBAModel.Convert(src.At(xx, yy)).(color.NRGBA)
+					f := k[ky+1][kx+1]
+					r += int(c.R) * f
+					g += int(c.G) * f
+					bl += int(c.B) * f
 				}
-				a := color.NRGBAModel.Convert(src.At(x, y)).(color.NRGBA).A
-				dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: clamp8i(r), G: clamp8i(g), B: clamp8i(bl), A: a})
 			}
+			a := color.NRGBAModel.Convert(src.At(x, y)).(color.NRGBA).A
+			dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: clamp8i(r), G: clamp8i(g), B: clamp8i(bl), A: a})
 		}
-		return dst
-	})(ctx, in)
-}
+	}
+	return dst
+})
 
-func embossImage(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		b := src.Bounds()
-		dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
-		for y := b.Min.Y; y < b.Max.Y; y++ {
-			for x := b.Min.X; x < b.Max.X; x++ {
-				xx := x + 1
-				if xx >= b.Max.X {
-					xx = x
-				}
-				c1 := color.NRGBAModel.Convert(src.At(x, y)).(color.NRGBA)
-				c2 := color.NRGBAModel.Convert(src.At(xx, y)).(color.NRGBA)
-				v := clamp8i(int(c1.R) - int(c2.R) + 128)
-				dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: v, G: v, B: v, A: c1.A})
+var embossImage = filterTool(func(src image.Image) image.Image {
+	b := src.Bounds()
+	dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			xx := x + 1
+			if xx >= b.Max.X {
+				xx = x
 			}
+			c1 := color.NRGBAModel.Convert(src.At(x, y)).(color.NRGBA)
+			c2 := color.NRGBAModel.Convert(src.At(xx, y)).(color.NRGBA)
+			v := clamp8i(int(c1.R) - int(c2.R) + 128)
+			dst.SetNRGBA(x-b.Min.X, y-b.Min.Y, color.NRGBA{R: v, G: v, B: v, A: c1.A})
 		}
-		return dst
-	})(ctx, in)
-}
+	}
+	return dst
+})
 
-func filmGrain(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			n := int((int(c.R) + int(c.G) + int(c.B)) % 17)
-			return color.NRGBA{R: clamp8i(int(c.R) + n - 8), G: clamp8i(int(c.G) + n - 8), B: clamp8i(int(c.B) + n - 8), A: c.A}
-		})
-	})(ctx, in)
-}
+var filmGrain = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		n := int((int(c.R) + int(c.G) + int(c.B)) % 17)
+		return color.NRGBA{R: clamp8i(int(c.R) + n - 8), G: clamp8i(int(c.G) + n - 8), B: clamp8i(int(c.B) + n - 8), A: c.A}
+	})
+})
 
-func vignetteEffect(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		b := src.Bounds()
-		cx, cy := float64(b.Dx())/2, float64(b.Dy())/2
-		maxd := math.Hypot(cx, cy)
-		dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
-		for y := 0; y < b.Dy(); y++ {
-			for x := 0; x < b.Dx(); x++ {
-				c := color.NRGBAModel.Convert(src.At(b.Min.X+x, b.Min.Y+y)).(color.NRGBA)
-				d := math.Hypot(float64(x)-cx, float64(y)-cy) / maxd
-				f := 1 - d*d
-				dst.SetNRGBA(x, y, color.NRGBA{R: uint8(float64(c.R) * f), G: uint8(float64(c.G) * f), B: uint8(float64(c.B) * f), A: c.A})
-			}
+var vignetteEffect = filterTool(func(src image.Image) image.Image {
+	b := src.Bounds()
+	cx, cy := float64(b.Dx())/2, float64(b.Dy())/2
+	maxd := math.Hypot(cx, cy)
+	dst := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+	for y := 0; y < b.Dy(); y++ {
+		for x := 0; x < b.Dx(); x++ {
+			c := color.NRGBAModel.Convert(src.At(b.Min.X+x, b.Min.Y+y)).(color.NRGBA)
+			d := math.Hypot(float64(x)-cx, float64(y)-cy) / maxd
+			f := 1 - d*d
+			dst.SetNRGBA(x, y, color.NRGBA{R: uint8(float64(c.R) * f), G: uint8(float64(c.G) * f), B: uint8(float64(c.B) * f), A: c.A})
 		}
-		return dst
-	})(ctx, in)
-}
+	}
+	return dst
+})
 
 func imagePixelate(ctx context.Context, in registry.Input) (registry.Output, error) {
 	block, err := atoiFlag(in, "size", 8)
@@ -288,25 +281,23 @@ func imagePixelate(ctx context.Context, in registry.Input) (registry.Output, err
 	})(ctx, in)
 }
 
-func circleCrop(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		b := src.Bounds()
-		size := b.Dx()
-		if b.Dy() < size {
-			size = b.Dy()
-		}
-		dst := image.NewNRGBA(image.Rect(0, 0, size, size))
-		r := float64(size) / 2
-		for y := 0; y < size; y++ {
-			for x := 0; x < size; x++ {
-				if math.Hypot(float64(x)-r+0.5, float64(y)-r+0.5) <= r {
-					dst.Set(x, y, src.At(b.Min.X+x, b.Min.Y+y))
-				}
+var circleCrop = filterTool(func(src image.Image) image.Image {
+	b := src.Bounds()
+	size := b.Dx()
+	if b.Dy() < size {
+		size = b.Dy()
+	}
+	dst := image.NewNRGBA(image.Rect(0, 0, size, size))
+	r := float64(size) / 2
+	for y := 0; y < size; y++ {
+		for x := 0; x < size; x++ {
+			if math.Hypot(float64(x)-r+0.5, float64(y)-r+0.5) <= r {
+				dst.Set(x, y, src.At(b.Min.X+x, b.Min.Y+y))
 			}
 		}
-		return dst
-	})(ctx, in)
-}
+	}
+	return dst
+})
 
 func roundedCorners(ctx context.Context, in registry.Input) (registry.Output, error) {
 	rad, _ := atoiFlag(in, "radius", 16)
@@ -400,18 +391,12 @@ func imageCombine(ctx context.Context, in registry.Input) (registry.Output, erro
 	if len(in.Args) < 2 {
 		return registry.Output{}, fmt.Errorf("need at least two image paths")
 	}
-	var imgs []image.Image
+	imgs, err := loadImagesFromPaths(in.Args)
+	if err != nil {
+		return registry.Output{}, err
+	}
 	totalW, maxH := 0, 0
-	for _, p := range in.Args {
-		raw, err := os.ReadFile(p)
-		if err != nil {
-			return registry.Output{}, err
-		}
-		img, _, err := image.Decode(bytes.NewReader(raw))
-		if err != nil {
-			return registry.Output{}, err
-		}
-		imgs = append(imgs, img)
+	for _, img := range imgs {
 		b := img.Bounds()
 		totalW += b.Dx()
 		if b.Dy() > maxH {
@@ -432,18 +417,12 @@ func screenshotStitchVertical(ctx context.Context, in registry.Input) (registry.
 	if len(in.Args) < 2 {
 		return registry.Output{}, fmt.Errorf("need at least two image paths")
 	}
-	var imgs []image.Image
+	imgs, err := loadImagesFromPaths(in.Args)
+	if err != nil {
+		return registry.Output{}, err
+	}
 	maxW, totalH := 0, 0
-	for _, p := range in.Args {
-		raw, err := os.ReadFile(p)
-		if err != nil {
-			return registry.Output{}, err
-		}
-		img, _, err := image.Decode(bytes.NewReader(raw))
-		if err != nil {
-			return registry.Output{}, err
-		}
-		imgs = append(imgs, img)
+	for _, img := range imgs {
 		b := img.Bounds()
 		totalH += b.Dy()
 		if b.Dx() > maxW {
@@ -524,45 +503,37 @@ func colorExtractor(ctx context.Context, in registry.Input) (registry.Output, er
 	return registry.Output{Stdout: fmt.Sprintf("#%02X%02X%02X\n", c.R, c.G, c.B), ContentType: "text/plain"}, nil
 }
 
-func imageColorBlindness(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			return color.NRGBA{R: c.R, G: c.R, B: c.B, A: c.A}
-		})
-	})(ctx, in)
-}
-func removeWhiteBackground(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			if c.R > 240 && c.G > 240 && c.B > 240 {
-				c.A = 0
-			}
-			return c
-		})
-	})(ctx, in)
-}
-func greenScreenRemover(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return filterTool(func(src image.Image) image.Image {
-		return mapPixels(src, func(c color.NRGBA) color.NRGBA {
-			if c.G > 120 && c.G > c.R+30 && c.G > c.B+30 {
-				c.A = 0
-			}
-			return c
-		})
-	})(ctx, in)
-}
-func gifToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertTool("png")(ctx, in)
-}
-func bmpToPNG(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertTool("png")(ctx, in)
-}
+var imageColorBlindness = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		return color.NRGBA{R: c.R, G: c.R, B: c.B, A: c.A}
+	})
+})
+
+var removeWhiteBackground = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		if c.R > 240 && c.G > 240 && c.B > 240 {
+			c.A = 0
+		}
+		return c
+	})
+})
+
+var greenScreenRemover = filterTool(func(src image.Image) image.Image {
+	return mapPixels(src, func(c color.NRGBA) color.NRGBA {
+		if c.G > 120 && c.G > c.R+30 && c.G > c.B+30 {
+			c.A = 0
+		}
+		return c
+	})
+})
+
 func clamp8(v uint32) uint8 {
 	if v > 255 {
 		return 255
 	}
 	return uint8(v)
 }
+
 func clamp8i(v int) uint8 {
 	if v < 0 {
 		return 0
