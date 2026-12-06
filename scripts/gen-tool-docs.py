@@ -20,8 +20,8 @@ CATEGORY_BLURBS = {
     "security": "Password, PIN, and token helpers that run locally.",
     "images": "Resize, convert, and inspect images with Go's image packages.",
     "files": "Archives, hashes, and file type detection.",
-    "pdf": "Merge, split, and create PDFs.",
-    "media": "Generate simple audio and GIF output without ffmpeg.",
+    "pdf": "Merge, split, and create PDFs. The text, HTML, and word-count tools require Poppler's `pdftotext` and a searchable text layer.",
+    "media": "Generate simple audio and GIF output without ffmpeg. WAV input tools accept 16-bit mono PCM. Joining requires a common sample rate.",
     "design": "CSS, SVG, and layout helpers for design work.",
 }
 
@@ -41,6 +41,7 @@ EXAMPLES: dict[str, str] = {
     "yaml-json": "printf 'a: 1\\n' | vu run yaml-json --to json",
     "json-diff": "vu run json-diff '{\"a\":1}' '{\"a\":2}'",
     "json-path": "printf '%s' '{\"items\":[{\"n\":1},{\"n\":2}]}' | vu run json-path --path '$.items[1].n'",
+    "json-to-sql": "vu run json-to-sql --table records '[{\"id\":1},{\"id\":2,\"active\":true}]'",
     "base64": 'vu run base64 "hi"',
     "base64-decode": 'vu run base64-decode "aGk="',
     "hash-generator": 'vu run hash-generator --algo sha256 "abc"',
@@ -75,7 +76,7 @@ EXAMPLES: dict[str, str] = {
     "image-crop": "vu run image-crop --in photo.png --out out.png --x 0 --y 0 --width 100 --height 100",
     "grayscale-image": "vu run grayscale-image --in photo.png --out gray.png",
     "invert-image": "vu run invert-image --in photo.png --out inv.png",
-    "image-convert": "vu run image-convert --in photo.png --out photo.jpg --format jpeg --quality 85",
+    "image-convert": "vu run image-convert --in photo.png --out photo.jpg --format jpeg",
     "image-compress": "vu run image-compress --in photo.png --out small.jpg --quality 70",
     "gif-maker": "vu run gif-maker --delay 100 --out out.gif frame1.png frame2.png",
     "gif-frames": "vu run gif-frames --in anim.gif --out ./frames",
@@ -89,11 +90,17 @@ EXAMPLES: dict[str, str] = {
     "pdf-merge": "vu run pdf-merge a.pdf b.pdf --out merged.pdf",
     "pdf-split": "vu run pdf-split --in merged.pdf --out ./pages --span 1",
     "pdf-page-counter": "vu run pdf-page-counter --in doc.pdf",
+    "pdf-to-html": "vu run pdf-to-html --in doc.pdf",
     "pdf-to-text": "vu run pdf-to-text --in doc.pdf",
+    "pdf-word-counter": "vu run pdf-word-counter --in doc.pdf",
     "text-to-pdf": 'vu run text-to-pdf "Hello Vulcan" --out hello.pdf',
     "tone-generator": "vu run tone-generator --freq 440 --seconds 0.5 --rate 44100 --out tone.wav",
     "noise-generator": "vu run noise-generator --seconds 0.5 --rate 44100 --out noise.wav",
     "dtmf-generator": 'vu run dtmf-generator --seconds 0.1 --rate 8000 --out dtmf.wav "12#"',
+}
+
+TOOL_NOTES = {
+    "json-to-sql": "Columns include all fields across the input records. Missing fields and JSON nulls become SQL `NULL`. Arrays and objects become JSON text. The table name is quoted as one identifier.",
 }
 
 KEEP_DOCS = {"vulcan-cli-framing.md", "README.md"}
@@ -121,6 +128,7 @@ def tool_section(tool: dict) -> list[str]:
         "",
         f"{desc}.",
         "",
+        *([TOOL_NOTES[tool_id], ""] if tool_id in TOOL_NOTES else []),
         "```bash",
         example,
         "```",

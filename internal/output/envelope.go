@@ -27,10 +27,6 @@ func WriteOK(w io.Writer, data any) error {
 	return write(w, Envelope{Schema: Schema, OK: true, Data: data})
 }
 
-func WriteErr(w io.Writer, err Error) error {
-	return write(w, Envelope{Schema: Schema, OK: false, Error: &err})
-}
-
 func WriteFail(w io.Writer, err Error, data any) error {
 	return write(w, Envelope{Schema: Schema, OK: false, Error: &err, Data: data})
 }

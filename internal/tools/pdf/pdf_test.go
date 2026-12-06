@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -159,6 +160,22 @@ func TestPDFSplit(t *testing.T) {
 		t.Fatal(err)
 	}
 	outDir := filepath.Join(dir, "spans")
+	if err := os.Mkdir(outDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	replaced := filepath.Join(outDir, "merged_1.pdf")
+	if err := os.WriteFile(replaced, []byte("existing"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.Stat(replaced)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"unrelated.pdf", "notes.txt"} {
+		if err := os.WriteFile(filepath.Join(outDir, name), []byte("existing"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
 	tool, _ := reg.Get("pdf-split")
 	out, err := tool.Run(context.Background(), registry.Input{
 		Flags: map[string]string{"in": merged, "out": outDir, "span": "1"},
@@ -166,16 +183,67 @@ func TestPDFSplit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	want := []string{"merged_1.pdf", "merged_2.pdf"}
+	if !reflect.DeepEqual(out.Meta["files"], want) || out.Meta["count"] != len(want) {
+		t.Fatalf("meta=%v, want only %v", out.Meta, want)
+	}
+	if wantStdout := filepath.Join(outDir, want[0]) + "\n" + filepath.Join(outDir, want[1]) + "\n"; out.Stdout != wantStdout {
+		t.Fatalf("stdout=%q, want %q", out.Stdout, wantStdout)
+	}
+	for _, name := range want {
+		pages, err := api.PageCountFile(context.Background(), filepath.Join(outDir, name))
+		if err != nil || pages != 1 {
+			t.Fatalf("%s pages=%d, err=%v", name, pages, err)
+		}
+	}
+	after, err := os.Stat(replaced)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if before.Mode().Perm() != after.Mode().Perm() {
+		t.Errorf("replacement changed permissions from %v to %v", before.Mode().Perm(), after.Mode().Perm())
+	}
+	for _, name := range []string{"unrelated.pdf", "notes.txt"} {
+		raw, err := os.ReadFile(filepath.Join(outDir, name))
+		if err != nil || string(raw) != "existing" {
+			t.Fatalf("%s = %q, err=%v", name, raw, err)
+		}
+	}
+}
+
+func TestPDFSplitLeavesOutputsUntouchedOnConflict(t *testing.T) {
+	inPath := filepath.Join(t.TempDir(), "text.pdf")
+	if err := os.WriteFile(inPath, makePDFWithTextAndComment(), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	outDir := t.TempDir()
+	existing := filepath.Join(outDir, "text_2.pdf")
+	if err := os.WriteFile(existing, []byte("existing"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(outDir, "text_3.pdf"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	tool, _ := newPDFReg(t).Get("pdf-split")
+	if _, err := tool.Run(context.Background(), registry.Input{
+		Flags: map[string]string{"in": inPath, "out": outDir},
+	}); err == nil {
+		t.Fatal("expected an error for conflicting destination directory")
+	}
+	if raw, err := os.ReadFile(existing); err != nil || string(raw) != "existing" {
+		t.Errorf("existing output changed (size=%d, err=%v)", len(raw), err)
+	}
 	entries, err := os.ReadDir(outDir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(entries) < 2 {
-		t.Fatalf("expected >=2 split files, got %d meta=%v", len(entries), out.Meta)
+	if len(entries) != 2 || entries[0].Name() != "text_2.pdf" || entries[1].Name() != "text_3.pdf" || !entries[1].IsDir() {
+		t.Errorf("output directory changed: %v", entries)
 	}
 }
 
 func TestPDFToText(t *testing.T) {
+	requirePDFToText(t)
 	reg := newPDFReg(t)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "t.pdf")

@@ -11,9 +11,8 @@ import (
 )
 
 func encodeWAV(samples []int16, rate int) ([]byte, error) {
-	const channels = 1
-	const bits = 16
-	if rate < 1 || uint64(rate) > math.MaxUint32 {
+	const blockAlign = 2
+	if rate < 1 || uint64(rate) > math.MaxUint32/blockAlign {
 		return nil, fmt.Errorf("sample rate out of range: %d", rate)
 	}
 	dataBytes := len(samples) * 2
@@ -29,17 +28,73 @@ func encodeWAV(samples []int16, rate int) ([]byte, error) {
 	copy(buf[12:16], "fmt ")
 	binary.LittleEndian.PutUint32(buf[16:20], 16)
 	binary.LittleEndian.PutUint16(buf[20:22], 1)
-	binary.LittleEndian.PutUint16(buf[22:24], channels)
+	binary.LittleEndian.PutUint16(buf[22:24], 1)
 	binary.LittleEndian.PutUint32(buf[24:28], uRate)
-	binary.LittleEndian.PutUint32(buf[28:32], uRate*uint32(channels)*uint32(bits)/8)
-	binary.LittleEndian.PutUint16(buf[32:34], uint16(channels*bits/8))
-	binary.LittleEndian.PutUint16(buf[34:36], bits)
+	binary.LittleEndian.PutUint32(buf[28:32], uRate*blockAlign)
+	binary.LittleEndian.PutUint16(buf[32:34], blockAlign)
+	binary.LittleEndian.PutUint16(buf[34:36], 16)
 	copy(buf[36:40], "data")
 	binary.LittleEndian.PutUint32(buf[40:44], uData)
 	for i, s := range samples {
 		binary.LittleEndian.PutUint16(buf[44+i*2:], uint16(s))
 	}
 	return buf, nil
+}
+
+func decodeWAVBytes(b []byte) ([]int16, int, error) {
+	if len(b) < 12 || string(b[:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
+		return nil, 0, fmt.Errorf("not a WAV file")
+	}
+	end := uint64(binary.LittleEndian.Uint32(b[4:8])) + 8
+	if end < 12 || end > uint64(len(b)) {
+		return nil, 0, fmt.Errorf("invalid WAV RIFF size")
+	}
+	var format, data []byte
+	for chunks := b[12:int(end)]; len(chunks) > 0; {
+		if len(chunks) < 8 {
+			return nil, 0, fmt.Errorf("truncated WAV chunk header")
+		}
+		size := uint64(binary.LittleEndian.Uint32(chunks[4:8]))
+		// RIFF stores a pad byte after chunks with odd payload lengths.
+		paddedSize := size + size%2
+		if paddedSize > uint64(len(chunks)-8) {
+			return nil, 0, fmt.Errorf("truncated WAV %q chunk", chunks[:4])
+		}
+		payload := chunks[8 : 8+int(size)]
+		switch string(chunks[:4]) {
+		case "fmt ":
+			if format != nil {
+				return nil, 0, fmt.Errorf("duplicate WAV format chunk")
+			}
+			format = payload
+		case "data":
+			if data != nil {
+				return nil, 0, fmt.Errorf("duplicate WAV data chunk")
+			}
+			data = payload
+		}
+		chunks = chunks[8+int(paddedSize):]
+	}
+	if len(format) < 16 {
+		return nil, 0, fmt.Errorf("missing or short WAV format chunk")
+	}
+	if binary.LittleEndian.Uint16(format[:2]) != 1 || binary.LittleEndian.Uint16(format[2:4]) != 1 || binary.LittleEndian.Uint16(format[14:16]) != 16 {
+		return nil, 0, fmt.Errorf("unsupported WAV format: expected 16-bit mono PCM")
+	}
+	rate := binary.LittleEndian.Uint32(format[4:8])
+	byteRate := binary.LittleEndian.Uint32(format[8:12])
+	blockAlign := binary.LittleEndian.Uint16(format[12:14])
+	if rate == 0 || blockAlign != 2 || uint64(byteRate) != uint64(rate)*2 {
+		return nil, 0, fmt.Errorf("invalid WAV sample rate or alignment")
+	}
+	if data == nil || len(data)%2 != 0 {
+		return nil, 0, fmt.Errorf("missing or misaligned WAV data chunk")
+	}
+	samples := make([]int16, len(data)/2)
+	for i := range samples {
+		samples[i] = int16(binary.LittleEndian.Uint16(data[i*2:]))
+	}
+	return samples, int(rate), nil
 }
 
 func sineSamples(freq float64, seconds float64, rate int, amp float64) []int16 {

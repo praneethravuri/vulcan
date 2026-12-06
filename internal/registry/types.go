@@ -20,14 +20,16 @@ type Tool struct {
 	Categories  []string                                            `json:"categories,omitempty"`
 	Description string                                              `json:"description"`
 	Status      Status                                              `json:"status"`
+	Options     []Option                                            `json:"-"`
 	Unavailable string                                              `json:"-"`
 	Run         func(ctx context.Context, in Input) (Output, error) `json:"-"`
 }
 
 type Input struct {
-	Args  []string
-	Flags map[string]string
-	Stdin io.Reader
+	Args     []string
+	Flags    map[string]string
+	Stdin    io.Reader
+	defaults map[string]string
 }
 
 type Output struct {

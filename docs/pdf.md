@@ -1,6 +1,6 @@
 # Pdf
 
-Merge, split, and create PDFs.
+Merge, split, and create PDFs. The text, HTML, and word-count tools require Poppler's `pdftotext` and a searchable text layer.
 
 22 tools.
 
@@ -186,7 +186,7 @@ vu run pdf-split --in merged.pdf --out ./pages --span 1
 Convert the text layer into simple semantic HTML.
 
 ```bash
-vu run pdf-to-html
+vu run pdf-to-html --in doc.pdf
 ```
 
 ## `pdf-to-text`
@@ -236,7 +236,7 @@ vu run pdf-watermark
 Words, characters, reading time and per-page counts.
 
 ```bash
-vu run pdf-word-counter
+vu run pdf-word-counter --in doc.pdf
 ```
 
 ## `text-to-pdf`

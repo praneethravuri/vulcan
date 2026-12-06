@@ -229,7 +229,7 @@ vu run image-compress --in photo.png --out small.jpg --quality 70
 Convert between PNG, JPEG, WebP and AVIF.
 
 ```bash
-vu run image-convert --in photo.png --out photo.jpg --format jpeg --quality 85
+vu run image-convert --in photo.png --out photo.jpg --format jpeg
 ```
 
 ## `image-crop`

@@ -10,6 +10,10 @@ Full tool reference: [docs/README.md](docs/README.md).
 
 Requires Go 1.27 or newer.
 
+`pdf-to-text`, `pdf-to-html`, and `pdf-word-counter` use Poppler's
+`pdftotext`. Install `poppler` with Homebrew on macOS or `poppler-utils` on
+Debian and Ubuntu. Text extraction requires a searchable text layer.
+
 ```bash
 go install github.com/praneethravuri/vulcan@latest
 ```
@@ -31,6 +35,10 @@ vu run json-formatter '{"a":1}'
 echo '{"a":1}' | vu run json-minifier
 vu run password-generator --length 24 --charset ascii
 ```
+
+Use `vu run <tool-id> --help` or `vu describe <tool-id>` for the options
+accepted by a specific tool. Use `--` after the tool ID to pass arguments
+that start with a dash.
 
 For agents and scripts, pass `--json` to get a `vu.v1` envelope on stdout:
 
