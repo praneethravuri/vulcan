@@ -47,7 +47,6 @@ func jsonToSQL(_ context.Context, in registry.Input) (registry.Output, error) {
 	values := make([]string, len(keys))
 	for _, row := range rows {
 		for i, key := range keys {
-			// A missing field and an explicit JSON null both become SQL NULL.
 			value, err := jsonSQLValue(row[key])
 			if err != nil {
 				return registry.Output{}, err
