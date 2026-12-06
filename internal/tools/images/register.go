@@ -160,11 +160,11 @@ func Register(reg *registry.Registry) {
 		inputPath,
 		binaryOutput,
 	)
-	reg.MustRegister("gif-to-png", gifToPNG,
+	reg.MustRegister("gif-to-png", convertTool("png"),
 		inputPath,
 		binaryOutput,
 	)
-	reg.MustRegister("bmp-to-png", bmpToPNG,
+	reg.MustRegister("bmp-to-png", convertTool("png"),
 		inputPath,
 		binaryOutput,
 	)
@@ -184,5 +184,4 @@ func Register(reg *registry.Registry) {
 		inputPath,
 		binaryOutput,
 	)
-
 }

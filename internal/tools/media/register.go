@@ -79,5 +79,4 @@ func Register(reg *registry.Registry) {
 		inputPath,
 		binaryOutput,
 	)
-
 }
