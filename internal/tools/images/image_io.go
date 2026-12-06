@@ -2,13 +2,11 @@ package images
 
 import (
 	"bytes"
-	"encoding/base64"
 	"fmt"
 	"image"
 	"image/gif"
 	"image/jpeg"
 	"image/png"
-	"os"
 	"strconv"
 	"strings"
 
@@ -36,28 +34,7 @@ func emitImage(in registry.Input, img image.Image, format string, meta map[strin
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return emitBytes(in, data, ct, meta)
-}
-
-func emitBytes(in registry.Input, data []byte, contentType string, meta map[string]any) (registry.Output, error) {
-	if meta == nil {
-		meta = map[string]any{}
-	}
-	if outPath := toolutil.Flag(in, "out", ""); outPath != "" {
-		if err := os.WriteFile(outPath, data, 0o644); err != nil {
-			return registry.Output{}, fmt.Errorf("write --out: %w", err)
-		}
-		meta["path"] = outPath
-		meta["bytes"] = len(data)
-		return registry.Output{ContentType: contentType, Meta: meta}, nil
-	}
-	meta["encoding"] = "base64"
-	meta["bytes"] = len(data)
-	return registry.Output{
-		Stdout:      base64.StdEncoding.EncodeToString(data) + "\n",
-		ContentType: contentType,
-		Meta:        meta,
-	}, nil
+	return toolutil.EmitBytes(in, data, ct, meta)
 }
 
 func encodeImage(img image.Image, format string, quality int) ([]byte, string, error) {

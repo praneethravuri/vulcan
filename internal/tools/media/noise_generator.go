@@ -5,6 +5,7 @@ import (
 	"math/rand"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
 func noiseGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -30,7 +31,7 @@ func noiseGenerator(ctx context.Context, in registry.Input) (registry.Output, er
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return emitBytes(in, data, "audio/wav", map[string]any{
+	return toolutil.EmitBytes(in, data, "audio/wav", map[string]any{
 		"kind":    "white",
 		"seconds": seconds,
 		"rate":    rate,

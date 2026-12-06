@@ -41,16 +41,23 @@ func marshalJSON(v any) ([]byte, error) {
 }
 
 func decodeJSONStrict(s string) (any, error) {
-	dec := json.NewDecoder(strings.NewReader(s))
-	dec.UseNumber()
 	var v any
-	if err := dec.Decode(&v); err != nil {
-		return nil, fmt.Errorf("invalid json: %w", err)
-	}
-	if rest := strings.TrimSpace(s[dec.InputOffset():]); rest != "" {
-		return nil, fmt.Errorf("invalid json: trailing data after first value")
+	if err := decodeJSONInto(s, &v); err != nil {
+		return nil, err
 	}
 	return v, nil
+}
+
+func decodeJSONInto(s string, dst any) error {
+	dec := json.NewDecoder(strings.NewReader(s))
+	dec.UseNumber()
+	if err := dec.Decode(dst); err != nil {
+		return fmt.Errorf("invalid json: %w", err)
+	}
+	if rest := strings.Trim(s[dec.InputOffset():], " \t\r\n"); rest != "" {
+		return fmt.Errorf("invalid json: trailing data after first value")
+	}
+	return nil
 }
 
 func convertJSONNumbers(v any) any {

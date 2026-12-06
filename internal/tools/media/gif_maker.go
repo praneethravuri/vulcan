@@ -62,7 +62,7 @@ func gifMaker(ctx context.Context, in registry.Input) (registry.Output, error) {
 	if err := gif.EncodeAll(&buf, g); err != nil {
 		return registry.Output{}, fmt.Errorf("encode gif: %w", err)
 	}
-	return emitBytes(in, buf.Bytes(), "image/gif", map[string]any{
+	return toolutil.EmitBytes(in, buf.Bytes(), "image/gif", map[string]any{
 		"frames":   len(g.Image),
 		"delay_ms": delayMs,
 	})

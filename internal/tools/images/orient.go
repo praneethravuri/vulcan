@@ -29,7 +29,7 @@ func imageOrient(ctx context.Context, in registry.Input) (registry.Output, error
 		return registry.Output{}, fmt.Errorf("decode image: %w", err)
 	}
 	if orient == 1 {
-		return emitBytes(in, raw, imageContentType(format), map[string]any{
+		return toolutil.EmitBytes(in, raw, imageContentType(format), map[string]any{
 			"orientation_in":  1,
 			"orientation_out": 1,
 			"width":           cfg.Width,
@@ -60,7 +60,7 @@ func imageOrient(ctx context.Context, in registry.Input) (registry.Output, error
 		return registry.Output{}, err
 	}
 	b := dst.Bounds()
-	return emitBytes(in, encoded, ct, map[string]any{
+	return toolutil.EmitBytes(in, encoded, ct, map[string]any{
 		"orientation_in":  orient,
 		"orientation_out": 1,
 		"width":           b.Dx(),

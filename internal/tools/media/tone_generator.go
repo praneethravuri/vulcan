@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
+	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
 func toneGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -28,7 +29,7 @@ func toneGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return emitBytes(in, data, "audio/wav", map[string]any{
+	return toolutil.EmitBytes(in, data, "audio/wav", map[string]any{
 		"freq":    freq,
 		"seconds": seconds,
 		"rate":    rate,

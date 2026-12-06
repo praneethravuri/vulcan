@@ -69,7 +69,7 @@ func dtmfGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 	if err != nil {
 		return registry.Output{}, err
 	}
-	return emitBytes(in, data, "audio/wav", map[string]any{
+	return toolutil.EmitBytes(in, data, "audio/wav", map[string]any{
 		"digits":  digits,
 		"seconds": seconds,
 		"rate":    rate,

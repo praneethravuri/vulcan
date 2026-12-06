@@ -356,7 +356,7 @@ func jsonToCSV(ctx context.Context, in registry.Input) (registry.Output, error) 
 		return registry.Output{}, err
 	}
 	var rows []map[string]any
-	if err := json.Unmarshal([]byte(s), &rows); err != nil {
+	if err := decodeJSONInto(s, &rows); err != nil {
 		return registry.Output{}, err
 	}
 	if len(rows) == 0 {
@@ -394,8 +394,8 @@ func jsonToTypescript(ctx context.Context, in registry.Input) (registry.Output, 
 	if err != nil {
 		return registry.Output{}, err
 	}
-	var v any
-	if err := json.Unmarshal([]byte(s), &v); err != nil {
+	v, err := decodeJSONStrict(s)
+	if err != nil {
 		return registry.Output{}, err
 	}
 	return registry.Output{Stdout: "export type Generated = " + tsType(v, 0) + ";\n", ContentType: "text/plain"}, nil
@@ -425,7 +425,7 @@ func tsType(v any, depth int) string {
 			return "unknown[]"
 		}
 		return tsType(t[0], depth) + "[]"
-	case float64:
+	case json.Number:
 		return "number"
 	case bool:
 		return "boolean"
@@ -453,7 +453,7 @@ func jsonUnescape(ctx context.Context, in registry.Input) (registry.Output, erro
 		return registry.Output{}, err
 	}
 	var out string
-	if err := json.Unmarshal([]byte(s), &out); err != nil {
+	if err := decodeJSONInto(s, &out); err != nil {
 		return registry.Output{}, err
 	}
 	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
@@ -464,8 +464,8 @@ func jsonSortKeys(ctx context.Context, in registry.Input) (registry.Output, erro
 	if err != nil {
 		return registry.Output{}, err
 	}
-	var v any
-	if err := json.Unmarshal([]byte(s), &v); err != nil {
+	v, err := decodeJSONStrict(s)
+	if err != nil {
 		return registry.Output{}, err
 	}
 	b, err := json.MarshalIndent(v, "", "  ")
@@ -480,8 +480,8 @@ func jsonFlatten(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	var v any
-	if err := json.Unmarshal([]byte(s), &v); err != nil {
+	v, err := decodeJSONStrict(s)
+	if err != nil {
 		return registry.Output{}, err
 	}
 	flat := map[string]any{}
@@ -511,7 +511,7 @@ func jsonUnflatten(ctx context.Context, in registry.Input) (registry.Output, err
 		return registry.Output{}, err
 	}
 	var flat map[string]any
-	if err := json.Unmarshal([]byte(s), &flat); err != nil {
+	if err := decodeJSONInto(s, &flat); err != nil {
 		return registry.Output{}, err
 	}
 	root := map[string]any{}
