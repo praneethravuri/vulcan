@@ -268,25 +268,6 @@ func queryStringBuilder(ctx context.Context, in registry.Input) (registry.Output
 	return registry.Output{Stdout: v.Encode() + "\n", ContentType: "text/plain"}, nil
 }
 
-func queryStringParser(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	s = strings.TrimPrefix(strings.TrimSpace(s), "?")
-	v, err := url.ParseQuery(s)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	var b strings.Builder
-	for k, vals := range v {
-		for _, val := range vals {
-			fmt.Fprintf(&b, "%s=%s\n", k, val)
-		}
-	}
-	return registry.Output{Stdout: b.String(), ContentType: "text/plain"}, nil
-}
-
 func urlCleaner(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
@@ -300,32 +281,6 @@ func urlCleaner(ctx context.Context, in registry.Input) (registry.Output, error)
 	q := u.Query()
 	for _, drop := range []string{"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"} {
 		q.Del(drop)
-	}
-	u.RawQuery = q.Encode()
-	return registry.Output{Stdout: u.String() + "\n", ContentType: "text/plain"}, nil
-}
-
-func utmBuilder(ctx context.Context, in registry.Input) (registry.Output, error) {
-	base := toolutil.Flag(in, "url", "")
-	if base == "" {
-		s, err := toolutil.ReadText(in)
-		if err != nil {
-			return registry.Output{}, fmt.Errorf("--url is required")
-		}
-		base = strings.TrimSpace(s)
-	}
-	u, err := url.Parse(base)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	q := u.Query()
-	for _, k := range []string{"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"} {
-		if v := toolutil.Flag(in, strings.TrimPrefix(k, "utm_"), ""); v != "" {
-			q.Set(k, v)
-		}
-		if v := toolutil.Flag(in, k, ""); v != "" {
-			q.Set(k, v)
-		}
 	}
 	u.RawQuery = q.Encode()
 	return registry.Output{Stdout: u.String() + "\n", ContentType: "text/plain"}, nil

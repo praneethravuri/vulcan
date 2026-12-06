@@ -15,10 +15,7 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-var (
-	literalStringRe = regexp.MustCompile(`\((?:\\.|[^\\])*\)`)
-	hexStringRe     = regexp.MustCompile(`<[0-9A-Fa-f]+>`)
-)
+var hexStringRe = regexp.MustCompile(`<[0-9A-Fa-f]+>`)
 
 func pdfToText(ctx context.Context, in registry.Input) (registry.Output, error) {
 	inPath := toolutil.Flag(in, "in", "")
@@ -81,19 +78,54 @@ func pdfToText(ctx context.Context, in registry.Input) (registry.Output, error) 
 
 func extractStringsFromContent(body []byte) string {
 	parts := make([]string, 0)
-	for _, m := range literalStringRe.FindAll(body, -1) {
-		s, ok := decodePDFLiteral(m)
-		if ok && s != "" {
-			parts = append(parts, s)
+	for i := 0; i < len(body); i++ {
+		if body[i] == '(' {
+			end := findPDFLiteralEnd(body, i)
+			if end < 0 {
+				continue
+			}
+			s, ok := decodePDFLiteral(body[i : end+1])
+			if ok && s != "" {
+				parts = append(parts, s)
+			}
+			i = end
+			continue
 		}
-	}
-	for _, m := range hexStringRe.FindAll(body, -1) {
-		s, ok := decodePDFHex(m)
-		if ok && s != "" {
-			parts = append(parts, s)
+		if body[i] == '<' && i+1 < len(body) && isPDFHexDigit(body[i+1]) {
+			if m := hexStringRe.Find(body[i:]); m != nil && bytes.HasPrefix(body[i:], m) {
+				s, ok := decodePDFHex(m)
+				if ok && s != "" {
+					parts = append(parts, s)
+				}
+				i += len(m) - 1
+			}
 		}
 	}
 	return strings.Join(parts, " ")
+}
+
+func findPDFLiteralEnd(body []byte, start int) int {
+	depth := 0
+	for i := start; i < len(body); i++ {
+		switch body[i] {
+		case '\\':
+			if i+1 < len(body) {
+				i++
+			}
+		case '(':
+			depth++
+		case ')':
+			depth--
+			if depth == 0 {
+				return i
+			}
+		}
+	}
+	return -1
+}
+
+func isPDFHexDigit(b byte) bool {
+	return (b >= '0' && b <= '9') || (b >= 'A' && b <= 'F') || (b >= 'a' && b <= 'f')
 }
 
 func decodePDFLiteral(raw []byte) (string, bool) {
