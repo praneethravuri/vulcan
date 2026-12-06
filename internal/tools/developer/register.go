@@ -30,15 +30,15 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("subnet-calculator", subnetCalculator)
 	reg.MustRegister("user-agent", userAgent)
 
-	reg.MustRegister("snake-case", snakeCase)
-	reg.MustRegister("kebab-case", kebabCase)
-	reg.MustRegister("camel-case", camelCase)
-	reg.MustRegister("pascal-case", pascalCase)
-	reg.MustRegister("constant-case", constantCase)
-	reg.MustRegister("dot-case", dotCase)
-	reg.MustRegister("path-case", pathCase)
-	reg.MustRegister("sentence-case", sentenceCase)
-	reg.MustRegister("title-case", titleCase)
+	reg.MustRegister("snake-case", caseTool("snake"))
+	reg.MustRegister("kebab-case", caseTool("kebab"))
+	reg.MustRegister("camel-case", caseTool("camel"))
+	reg.MustRegister("pascal-case", caseTool("pascal"))
+	reg.MustRegister("constant-case", caseTool("constant"))
+	reg.MustRegister("dot-case", caseTool("dot"))
+	reg.MustRegister("path-case", caseTool("path"))
+	reg.MustRegister("sentence-case", caseTool("sentence"))
+	reg.MustRegister("title-case", caseTool("title"))
 	reg.MustRegister("slug-generator", slugGenerator)
 
 	reg.MustRegister("base32-encoder", base32Encoder,
@@ -53,10 +53,10 @@ func Register(reg *registry.Registry) {
 	reg.MustRegister("ascii-converter", asciiConverter,
 		registry.Flag("mode", "to-codes", "Conversion mode"),
 	)
-	reg.MustRegister("binary-converter", binaryConverter,
+	reg.MustRegister("binary-converter", baseConverter(2),
 		registry.Flag("mode", "encode", "Conversion mode"),
 	)
-	reg.MustRegister("octal-converter", octalConverter,
+	reg.MustRegister("octal-converter", baseConverter(8),
 		registry.Flag("mode", "encode", "Conversion mode"),
 	)
 	reg.MustRegister("number-base-converter", numberBaseConverter,

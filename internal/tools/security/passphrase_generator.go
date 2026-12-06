@@ -18,15 +18,12 @@ var passphraseWords = []string{
 
 func passphraseGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
 	key := "count"
-	def := "4"
-	if in.Flags != nil {
-		if _, ok := in.Flags["words"]; ok {
-			if _, hasCount := in.Flags["count"]; !hasCount {
-				key = "words"
-			}
+	if _, hasWords := in.Flags["words"]; hasWords {
+		if _, hasCount := in.Flags["count"]; !hasCount {
+			key = "words"
 		}
 	}
-	count, err := positiveInt(in, key, def)
+	count, err := positiveInt(in, key, "4")
 	if err != nil {
 		return registry.Output{}, err
 	}

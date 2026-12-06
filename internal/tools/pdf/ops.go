@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -14,34 +13,16 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-func withInPDF(in registry.Input, fn func(path string) (registry.Output, error)) (registry.Output, error) {
-	path := toolutil.Flag(in, "in", "")
-	if path == "" && len(in.Args) > 0 {
-		path = in.Args[0]
-	}
-	if path == "" {
-		return registry.Output{}, fmt.Errorf("--in is required")
-	}
-	return fn(path)
-}
-
-func emitPDFFile(in registry.Input, path string, meta map[string]any) (registry.Output, error) {
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	if meta == nil {
-		meta = map[string]any{}
-	}
-	return toolutil.EmitBytes(in, raw, "application/pdf", meta)
-}
-
 func pdfRotate(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		deg := toolutil.Flag(in, "angle", "90")
-		if err := api.RotateFile(ctx, path, out.path, mustInt(deg, 90), nil, nil); err != nil {
+		angle := 90
+		if n, err := strconv.Atoi(deg); err == nil {
+			angle = n
+		}
+		if err := api.RotateFile(ctx, path, out.path, angle, nil, nil); err != nil {
 			return registry.Output{}, err
 		}
 		return emitPDFFile(in, out.path, map[string]any{"angle": deg})
@@ -50,8 +31,8 @@ func pdfRotate(ctx context.Context, in registry.Input) (registry.Output, error) 
 
 func pdfReverse(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		n, err := api.PageCountFile(ctx, path)
 		if err != nil {
 			return registry.Output{}, err
@@ -80,8 +61,8 @@ func pdfDuplicate(ctx context.Context, in registry.Input) (registry.Output, erro
 func pdfExtract(ctx context.Context, in registry.Input) (registry.Output, error) {
 	return withInPDF(in, func(path string) (registry.Output, error) {
 		pages := toolutil.Flag(in, "pages", "1")
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		if err := api.CollectFile(ctx, path, out.path, []string{pages}, nil); err != nil {
 			return registry.Output{}, err
 		}
@@ -103,8 +84,8 @@ func pdfExtractOddEven(ctx context.Context, in registry.Input) (registry.Output,
 				sel = append(sel, strconv.Itoa(i))
 			}
 		}
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		if err := api.CollectFile(ctx, path, out.path, sel, nil); err != nil {
 			return registry.Output{}, err
 		}
@@ -115,8 +96,8 @@ func pdfExtractOddEven(ctx context.Context, in registry.Input) (registry.Output,
 func pdfDeletePages(ctx context.Context, in registry.Input) (registry.Output, error) {
 	pages := toolutil.Flag(in, "pages", "1")
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		if err := api.RemovePagesFile(ctx, path, out.path, []string{pages}, nil); err != nil {
 			return registry.Output{}, err
 		}
@@ -130,8 +111,8 @@ func pdfReorder(ctx context.Context, in registry.Input) (registry.Output, error)
 		return registry.Output{}, fmt.Errorf("--order required (e.g. 2,1,3)")
 	}
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		parts := strings.Split(order, ",")
 		if err := api.CollectFile(ctx, path, out.path, parts, nil); err != nil {
 			return registry.Output{}, err
@@ -169,19 +150,19 @@ func pdfPageDimensions(ctx context.Context, in registry.Input) (registry.Output,
 }
 
 func pdfWordCounter(ctx context.Context, in registry.Input) (registry.Output, error) {
-	text, err := extractPDFText(ctx, in)
+	out, err := pdfToText(ctx, in)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	words := len(strings.Fields(text.content))
+	words := len(strings.Fields(out.Stdout))
 	return registry.Output{Stdout: fmt.Sprintf("words=%d\n", words), ContentType: "text/plain", Meta: map[string]any{"words": words}}, nil
 }
 
 func pdfWatermark(ctx context.Context, in registry.Input) (registry.Output, error) {
 	text := toolutil.Flag(in, "text", "DRAFT")
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		conf, err := vulcanPDFConfig()
 		if err != nil {
 			return registry.Output{}, err
@@ -212,8 +193,8 @@ func pdfProtect(ctx context.Context, in registry.Input) (registry.Output, error)
 		return registry.Output{}, fmt.Errorf("--password required")
 	}
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		conf, err := vulcanPDFConfig()
 		if err != nil {
 			return registry.Output{}, err
@@ -230,8 +211,8 @@ func pdfProtect(ctx context.Context, in registry.Input) (registry.Output, error)
 func pdfUnlock(ctx context.Context, in registry.Input) (registry.Output, error) {
 	pw := toolutil.Flag(in, "password", "")
 	return withInPDF(in, func(path string) (registry.Output, error) {
-		out := ensureOut(in, &tmpCleaner{})
-		defer tmpCleanerCleanup(out.tmp)
+		out := ensureOut(in)
+		defer cleanupOut(out)
 		conf, err := vulcanPDFConfig()
 		if err != nil {
 			return registry.Output{}, err
@@ -242,37 +223,4 @@ func pdfUnlock(ctx context.Context, in registry.Input) (registry.Output, error) 
 		}
 		return emitPDFFile(in, out.path, map[string]any{"decrypted": true})
 	})
-}
-
-type outTarget struct {
-	path string
-	tmp  string
-}
-
-type tmpCleaner struct{}
-
-func ensureOut(in registry.Input, _ *tmpCleaner) outTarget {
-	out := toolutil.Flag(in, "out", "")
-	if out != "" {
-		return outTarget{path: out}
-	}
-	dir, err := os.MkdirTemp("", "vu-pdf-*")
-	if err != nil {
-		return outTarget{path: "out.pdf"}
-	}
-	return outTarget{path: filepath.Join(dir, "out.pdf"), tmp: dir}
-}
-
-func tmpCleanerCleanup(dir string) {
-	if dir != "" {
-		_ = os.RemoveAll(dir)
-	}
-}
-
-func mustInt(s string, def int) int {
-	n, err := strconv.Atoi(s)
-	if err != nil {
-		return def
-	}
-	return n
 }

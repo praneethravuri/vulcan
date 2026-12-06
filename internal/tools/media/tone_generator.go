@@ -2,7 +2,6 @@ package media
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/praneethravuri/vulcan/internal/toolutil"
@@ -20,9 +19,6 @@ func toneGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 	rate, err := intFlag(in, "rate", 44100)
 	if err != nil {
 		return registry.Output{}, err
-	}
-	if freq <= 0 {
-		return registry.Output{}, fmt.Errorf("invalid --freq %v", freq)
 	}
 	samples := sineSamples(freq, seconds, rate, 0.4*32767)
 	data, err := encodeWAV(samples, rate)

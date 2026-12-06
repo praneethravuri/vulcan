@@ -25,25 +25,27 @@ func userAgent(ctx context.Context, in registry.Input) (registry.Output, error) 
 		return registry.Output{}, fmt.Errorf("empty input")
 	}
 
+	low := strings.ToLower(s)
 	browser, version := "unknown", ""
 	matches := uaBrowserRe.FindAllStringSubmatch(s, -1)
 	if len(matches) > 0 {
 		pick := matches[len(matches)-1]
-		if strings.Contains(strings.ToLower(s), "edg/") {
+		switch {
+		case strings.Contains(low, "edg/"):
 			for _, m := range matches {
 				if strings.EqualFold(m[1], "Edg") || strings.EqualFold(m[1], "Edge") {
 					pick = m
 					break
 				}
 			}
-		} else if strings.Contains(strings.ToLower(s), "opr/") || strings.Contains(strings.ToLower(s), "opera/") {
+		case strings.Contains(low, "opr/") || strings.Contains(low, "opera/"):
 			for _, m := range matches {
 				if strings.EqualFold(m[1], "OPR") || strings.EqualFold(m[1], "Opera") {
 					pick = m
 					break
 				}
 			}
-		} else if strings.Contains(strings.ToLower(s), "chrome/") && !strings.Contains(strings.ToLower(s), "edg/") {
+		case strings.Contains(low, "chrome/"):
 			for _, m := range matches {
 				if strings.EqualFold(m[1], "Chrome") {
 					pick = m
@@ -60,7 +62,7 @@ func userAgent(ctx context.Context, in registry.Input) (registry.Output, error) 
 		osName = summarizeOS(m[1])
 	}
 
-	mobile := strings.Contains(strings.ToLower(s), "mobile") || strings.Contains(strings.ToLower(s), "android")
+	mobile := strings.Contains(low, "mobile") || strings.Contains(low, "android")
 	out := fmt.Sprintf("browser: %s\nversion: %s\nos: %s\nmobile: %t\n", browser, version, osName, mobile)
 	return registry.Output{
 		Stdout:      out,
