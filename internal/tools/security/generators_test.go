@@ -165,15 +165,14 @@ func TestJWTDecoderRejectsShortToken(t *testing.T) {
 func TestRandomBase64AndHex(t *testing.T) {
 	cases := []struct {
 		id      string
-		defLen  int
 		flags   map[string]string
 		wantLen int
 		decode  func(string) ([]byte, error)
 	}{
-		{"random-base64", 32, nil, 32, base64.StdEncoding.DecodeString},
-		{"random-hex", 16, nil, 16, hex.DecodeString},
-		{"random-base64", 32, map[string]string{"length": "8"}, 8, base64.StdEncoding.DecodeString},
-		{"random-hex", 16, map[string]string{"length": "4"}, 4, hex.DecodeString},
+		{"random-base64", nil, 32, base64.StdEncoding.DecodeString},
+		{"random-hex", nil, 16, hex.DecodeString},
+		{"random-base64", map[string]string{"length": "8"}, 8, base64.StdEncoding.DecodeString},
+		{"random-hex", map[string]string{"length": "4"}, 4, hex.DecodeString},
 	}
 	for _, tc := range cases {
 		tool := mustSecTool(t, tc.id)
