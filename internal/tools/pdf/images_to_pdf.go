@@ -12,24 +12,12 @@ import (
 )
 
 func imagesToPDF(ctx context.Context, in registry.Input) (registry.Output, error) {
-	paths := make([]string, 0, len(in.Args)+1)
-	if p := toolutil.Flag(in, "in", ""); p != "" {
-		paths = append(paths, p)
-	}
-	paths = append(paths, in.Args...)
-	if len(paths) == 0 {
-		return registry.Output{}, fmt.Errorf("images-to-pdf requires image path args or --in")
-	}
-	for _, p := range paths {
-		if st, err := os.Stat(p); err != nil {
-			return registry.Output{}, fmt.Errorf("stat %s: %w", p, err)
-		} else if st.IsDir() {
-			return registry.Output{}, fmt.Errorf("%s is a directory", p)
-		}
+	paths, err := inputFilePaths(in, "images-to-pdf requires image path args or --in")
+	if err != nil {
+		return registry.Output{}, err
 	}
 	outPath := toolutil.Flag(in, "out", "")
 	tmpDir := ""
-	var err error
 	if outPath == "" {
 		tmpDir, err = os.MkdirTemp("", "vu-images-to-pdf-*")
 		if err != nil {
