@@ -3,7 +3,6 @@ package registry
 import (
 	"context"
 	"fmt"
-	"sort"
 	"strings"
 	"sync"
 
@@ -87,12 +86,6 @@ func (r *Registry) RegisterUnavailable(id, reason string) error {
 	return nil
 }
 
-func (r *Registry) MustRegisterUnavailable(id, reason string) {
-	if err := r.RegisterUnavailable(id, reason); err != nil {
-		panic(err)
-	}
-}
-
 func (r *Registry) Get(id string) (*Tool, bool) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
@@ -161,24 +154,13 @@ func (r *Registry) Count() (total, implemented int) {
 	return total, implemented
 }
 
-func (r *Registry) IDs() []string {
+func (r *Registry) Tools() []*Tool {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
-	out := make([]string, len(r.order))
-	copy(out, r.order)
-	return out
-}
-
-func (r *Registry) ImplementedIDs() []string {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-	var out []string
-	for _, id := range r.order {
-		if r.byID[id].Status == StatusImplemented {
-			out = append(out, id)
-		}
+	out := make([]*Tool, len(r.order))
+	for i, id := range r.order {
+		out[i] = r.byID[id]
 	}
-	sort.Strings(out)
 	return out
 }
 

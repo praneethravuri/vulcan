@@ -26,8 +26,7 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 			return runTool(cmd, tool, args[1:])
 		}),
 	}
-	for _, id := range reg.IDs() {
-		tool, _ := reg.Get(id)
+	for _, tool := range reg.Tools() {
 		child := &cobra.Command{
 			Use:   tool.ID + " [args...]",
 			Short: tool.Name,
@@ -38,12 +37,7 @@ func newRunCmd(reg *registry.Registry) *cobra.Command {
 		}
 		for _, option := range tool.Options {
 			bindOption(child.Flags(), option)
-			// Cobra searches the parent flags for valueless options before the
-			// tool ID. Local hints do not enter the child's flag set.
-			if option.Type == "bool" && !option.RequireValue && cmd.Flags().Lookup(option.Name) == nil {
-				bindOption(cmd.Flags(), option)
-				_ = cmd.Flags().MarkHidden(option.Name)
-			}
+			bindParentBoolHint(cmd, option)
 		}
 		cmd.AddCommand(child)
 	}
@@ -104,6 +98,16 @@ func commandStdin(cmd *cobra.Command) io.Reader {
 		}
 	}
 	return in
+}
+
+// Cobra searches the parent flags for valueless options before the
+// tool ID. Local hints do not enter the child's flag set.
+func bindParentBoolHint(parent *cobra.Command, option registry.Option) {
+	if option.Type != "bool" || option.RequireValue || parent.Flags().Lookup(option.Name) != nil {
+		return
+	}
+	bindOption(parent.Flags(), option)
+	_ = parent.Flags().MarkHidden(option.Name)
 }
 
 func bindOption(flags *pflag.FlagSet, option registry.Option) {
