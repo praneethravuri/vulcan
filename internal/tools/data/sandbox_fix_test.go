@@ -21,7 +21,7 @@ func TestJSONValidatorRejectsTrailingGarbage(t *testing.T) {
 	}
 }
 
-func TestJSONToolsRejectTrailingDelimiters(t *testing.T) {
+func TestJSONToolsRejectTrailingData(t *testing.T) {
 	reg := registry.New(mustCatalog(t))
 	data.Register(reg)
 	cases := []struct {
@@ -31,6 +31,7 @@ func TestJSONToolsRejectTrailingDelimiters(t *testing.T) {
 	}{
 		{tool: "json-validator", input: `{}]`},
 		{tool: "json-validator", input: `{}}`},
+		{tool: "json-validator", input: "{}\u00a0"},
 		{tool: "json-formatter", input: `{}]`, flags: map[string]string{"indent": "0"}},
 		{tool: "json-formatter", input: `{}}`, flags: map[string]string{"indent": "0"}},
 		{tool: "yaml-json", input: `{}]`, flags: map[string]string{"to": "yaml"}},
@@ -44,7 +45,7 @@ func TestJSONToolsRejectTrailingDelimiters(t *testing.T) {
 				Flags: tc.flags,
 			})
 			if err == nil {
-				t.Fatal("expected trailing delimiter error")
+				t.Fatal("expected trailing data error")
 			}
 		})
 	}
@@ -63,6 +64,38 @@ func TestJSONFormatterPreservesLargeInt(t *testing.T) {
 	}
 	if !strings.Contains(out.Stdout, "9007199254740993") {
 		t.Fatalf("lost precision: %q", out.Stdout)
+	}
+}
+
+func TestJSONTransformsPreserveNumbers(t *testing.T) {
+	reg := registry.New(mustCatalog(t))
+	data.Register(reg)
+	cases := []struct {
+		tool  string
+		input string
+		want  string
+	}{
+		{tool: "json-sort-keys", input: `{"z":1.00,"id":9007199254740993}`, want: "{\n  \"id\": 9007199254740993,\n  \"z\": 1.00\n}\n"},
+		{tool: "json-flatten", input: `{"row":{"id":9007199254740993}}`, want: "{\n  \"row.id\": 9007199254740993\n}\n"},
+		{tool: "json-unflatten", input: `{"row.id":9007199254740993}`, want: "{\n  \"row\": {\n    \"id\": 9007199254740993\n  }\n}\n"},
+		{tool: "json-to-csv", input: `[{"id":9007199254740993,"rate":1.00}]`, want: "id,rate\n9007199254740993,1.00\n"},
+		{tool: "json-to-sql", input: `[{"id":9007199254740993}]`, want: "INSERT INTO data (id) VALUES ('9007199254740993');\n"},
+		{tool: "json-to-typescript", input: `{"value":1e400}`, want: "export type Generated = {\n  value: number;\n};\n"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.tool, func(t *testing.T) {
+			tool, ok := reg.Get(tc.tool)
+			if !ok {
+				t.Fatalf("tool %q missing from catalog", tc.tool)
+			}
+			out, err := tool.Run(context.Background(), registry.Input{Stdin: strings.NewReader(tc.input)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if out.Stdout != tc.want {
+				t.Fatalf("stdout = %q, want %q", out.Stdout, tc.want)
+			}
+		})
 	}
 }
 

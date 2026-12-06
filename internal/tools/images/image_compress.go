@@ -28,5 +28,5 @@ func imageCompress(ctx context.Context, in registry.Input) (registry.Output, err
 	if err := jpeg.Encode(&buf, img, &jpeg.Options{Quality: q}); err != nil {
 		return registry.Output{}, err
 	}
-	return emitBytes(in, buf.Bytes(), "image/jpeg", map[string]any{"quality": q, "format": "jpeg"})
+	return toolutil.EmitBytes(in, buf.Bytes(), "image/jpeg", map[string]any{"quality": q, "format": "jpeg"})
 }
