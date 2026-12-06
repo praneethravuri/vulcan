@@ -12,7 +12,6 @@ import (
 )
 
 func uuidGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	version := 4
 	if v := toolutil.Flag(in, "version", "4"); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil {
@@ -21,9 +20,7 @@ func uuidGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 		if n != 4 {
 			return registry.Output{}, fmt.Errorf("unsupported uuid version %d (only 4)", n)
 		}
-		version = n
 	}
-	_ = version
 	count := 1
 	if v := toolutil.Flag(in, "count", "1"); v != "" {
 		n, err := strconv.Atoi(v)

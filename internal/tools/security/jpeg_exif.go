@@ -3,48 +3,12 @@ package security
 import (
 	"bytes"
 	"context"
-	"crypto/rand"
-	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"strconv"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
-
-func randomBase64(ctx context.Context, in registry.Input) (registry.Output, error) {
-	n := 32
-	if v := toolutil.Flag(in, "length", ""); v != "" {
-		parsed, err := strconv.Atoi(v)
-		if err != nil || parsed < 1 {
-			return registry.Output{}, fmt.Errorf("invalid --length")
-		}
-		n = parsed
-	}
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: base64.StdEncoding.EncodeToString(b) + "\n", ContentType: "text/plain"}, nil
-}
-
-func randomHex(ctx context.Context, in registry.Input) (registry.Output, error) {
-	n := 16
-	if v := toolutil.Flag(in, "length", ""); v != "" {
-		parsed, err := strconv.Atoi(v)
-		if err != nil || parsed < 1 {
-			return registry.Output{}, fmt.Errorf("invalid --length")
-		}
-		n = parsed
-	}
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: hex.EncodeToString(b) + "\n", ContentType: "text/plain"}, nil
-}
 
 func exifViewer(ctx context.Context, in registry.Input) (registry.Output, error) {
 	b, err := toolutil.ReadBytes(in)
@@ -55,7 +19,10 @@ func exifViewer(ctx context.Context, in registry.Input) (registry.Output, error)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	raw, _ := json.MarshalIndent(tags, "", "  ")
+	raw, err := json.MarshalIndent(tags, "", "  ")
+	if err != nil {
+		return registry.Output{}, err
+	}
 	return registry.Output{Stdout: string(raw) + "\n", ContentType: "application/json", Meta: map[string]any{"count": len(tags)}}, nil
 }
 

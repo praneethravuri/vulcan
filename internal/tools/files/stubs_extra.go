@@ -23,20 +23,15 @@ func encryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	pass := toolutil.Flag(in, "passphrase", "")
-	if pass == "" {
-		return registry.Output{}, fmt.Errorf("--passphrase is required")
+	pass, err := requirePassphrase(in)
+	if err != nil {
+		return registry.Output{}, err
 	}
 	salt, err := toolutil.NewPassphraseSalt()
 	if err != nil {
 		return registry.Output{}, err
 	}
-	key := toolutil.DeriveKeyPBKDF2(pass, salt)
-	block, err := aes.NewCipher(key)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	gcm, err := cipher.NewGCM(block)
+	gcm, err := gcmFromPassphrase(pass, salt)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -53,20 +48,15 @@ func decryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	if err != nil {
 		return registry.Output{}, err
 	}
-	pass := toolutil.Flag(in, "passphrase", "")
-	if pass == "" {
-		return registry.Output{}, fmt.Errorf("--passphrase is required")
+	pass, err := requirePassphrase(in)
+	if err != nil {
+		return registry.Output{}, err
 	}
 	salt, rest, err := toolutil.SplitPassphraseSalt(b)
 	if err != nil {
 		return registry.Output{}, err
 	}
-	key := toolutil.DeriveKeyPBKDF2(pass, salt)
-	block, err := aes.NewCipher(key)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	gcm, err := cipher.NewGCM(block)
+	gcm, err := gcmFromPassphrase(pass, salt)
 	if err != nil {
 		return registry.Output{}, err
 	}
@@ -81,13 +71,38 @@ func decryptFile(ctx context.Context, in registry.Input) (registry.Output, error
 	return toolutil.EmitBytes(in, plain, "application/octet-stream", map[string]any{"decrypted": true})
 }
 
-func fileInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
+func requirePassphrase(in registry.Input) (string, error) {
+	pass := toolutil.Flag(in, "passphrase", "")
+	if pass == "" {
+		return "", fmt.Errorf("--passphrase is required")
+	}
+	return pass, nil
+}
+
+func gcmFromPassphrase(pass string, salt []byte) (cipher.AEAD, error) {
+	key := toolutil.DeriveKeyPBKDF2(pass, salt)
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, err
+	}
+	return cipher.NewGCM(block)
+}
+
+func requireInputPath(in registry.Input) (string, error) {
 	path := toolutil.Flag(in, "in", "")
 	if path == "" && len(in.Args) > 0 {
 		path = in.Args[0]
 	}
 	if path == "" {
-		return registry.Output{}, fmt.Errorf("--in or path arg required")
+		return "", fmt.Errorf("--in or path arg required")
+	}
+	return path, nil
+}
+
+func fileInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
+	path, err := requireInputPath(in)
+	if err != nil {
+		return registry.Output{}, err
 	}
 	st, err := os.Stat(path)
 	if err != nil {
@@ -106,12 +121,9 @@ func fileInspector(ctx context.Context, in registry.Input) (registry.Output, err
 }
 
 func folderInspector(ctx context.Context, in registry.Input) (registry.Output, error) {
-	path := toolutil.Flag(in, "in", "")
-	if path == "" && len(in.Args) > 0 {
-		path = in.Args[0]
-	}
-	if path == "" {
-		return registry.Output{}, fmt.Errorf("--in or path arg required")
+	path, err := requireInputPath(in)
+	if err != nil {
+		return registry.Output{}, err
 	}
 	entries, err := os.ReadDir(path)
 	if err != nil {
