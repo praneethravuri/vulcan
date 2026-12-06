@@ -2,7 +2,6 @@ package files
 
 import (
 	"archive/tar"
-	"archive/zip"
 	"bytes"
 	"compress/gzip"
 	"context"
@@ -142,18 +141,9 @@ func tarHeaderChecksum(header []byte) bool {
 }
 
 func inspectZip(raw []byte) (map[string]any, error) {
-	zr, err := zip.NewReader(bytes.NewReader(raw), int64(len(raw)))
+	entries, err := listZipEntries(raw)
 	if err != nil {
-		return nil, fmt.Errorf("open zip: %w", err)
-	}
-	entries := make([]map[string]any, 0, len(zr.File))
-	for _, f := range zr.File {
-		entries = append(entries, map[string]any{
-			"name":              f.Name,
-			"compressed_size":   f.CompressedSize64,
-			"uncompressed_size": f.UncompressedSize64,
-			"method":            f.Method,
-		})
+		return nil, err
 	}
 	return map[string]any{
 		"count":   len(entries),
