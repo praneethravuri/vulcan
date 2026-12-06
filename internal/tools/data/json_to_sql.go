@@ -47,11 +47,16 @@ func jsonToSQL(_ context.Context, in registry.Input) (registry.Output, error) {
 	values := make([]string, len(keys))
 	for _, row := range rows {
 		for i, key := range keys {
-			value, err := jsonSQLValue(row[key])
+			value, ok := row[key]
+			if !ok {
+				values[i] = "NULL"
+				continue
+			}
+			encoded, err := jsonSQLValue(value)
 			if err != nil {
 				return registry.Output{}, err
 			}
-			values[i] = value
+			values[i] = encoded
 		}
 		b.WriteString(prefix)
 		b.WriteString(strings.Join(values, ", "))
