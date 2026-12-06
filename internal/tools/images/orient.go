@@ -106,40 +106,29 @@ func imageContentType(format string) string {
 
 func readOrientation(raw []byte) (int, bool, error) {
 	if jpegMagic(raw) {
-		tiff, err := jpegEXIF(raw)
-		if err != nil {
-			return 0, false, err
-		}
-		if tiff == nil {
-			return 1, false, nil
-		}
-		o, err := tiffOrientation(tiff)
-		if err != nil {
-			return 0, true, err
-		}
-		if o == 0 {
-			return 1, true, nil
-		}
-		return o, true, nil
+		return orientationFromTIFF(jpegEXIF(raw))
 	}
 	if pngMagic(raw) {
-		tiff, err := pngEXIF(raw)
-		if err != nil {
-			return 0, false, err
-		}
-		if tiff == nil {
-			return 1, false, nil
-		}
-		o, err := tiffOrientation(tiff)
-		if err != nil {
-			return 0, true, err
-		}
-		if o == 0 {
-			return 1, true, nil
-		}
-		return o, true, nil
+		return orientationFromTIFF(pngEXIF(raw))
 	}
 	return 1, false, nil
+}
+
+func orientationFromTIFF(tiff []byte, err error) (int, bool, error) {
+	if err != nil {
+		return 0, false, err
+	}
+	if tiff == nil {
+		return 1, false, nil
+	}
+	o, err := tiffOrientation(tiff)
+	if err != nil {
+		return 0, true, err
+	}
+	if o == 0 {
+		return 1, true, nil
+	}
+	return o, true, nil
 }
 
 func jpegMagic(raw []byte) bool {
