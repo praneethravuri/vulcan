@@ -88,7 +88,7 @@ func jsonAfterFlagError(target *cobra.Command, args []string, jsonOut bool) bool
 	})
 	// Read the mode even when an earlier option failed validation. Using the
 	// selected command's flags preserves value consumption and the -- separator.
-	readMode := func(f *pflag.Flag, value string) error {
+	readJSONFlag := func(f *pflag.Flag, value string) error {
 		if f.Name == "json" {
 			if enabled, err := strconv.ParseBool(value); err == nil {
 				jsonOut = enabled
@@ -98,7 +98,7 @@ func jsonAfterFlagError(target *cobra.Command, args []string, jsonOut bool) bool
 	}
 	args = slices.Clone(args)
 	for {
-		err := flags.ParseAll(args, readMode)
+		err := flags.ParseAll(args, readJSONFlag)
 		syntax, ok := errors.AsType[*pflag.InvalidSyntaxError](err)
 		if !ok {
 			break

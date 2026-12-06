@@ -11,9 +11,7 @@ import (
 
 func TestUnavailableHiddenFromDefaultList(t *testing.T) {
 	file := catalog.File{
-		Schema: "vu.catalog.v1",
-		Source: "test",
-		Count:  1,
+		Count: 1,
 		Tools: []catalog.RawTool{{
 			ID:          "demo-tool",
 			Name:        "Demo",

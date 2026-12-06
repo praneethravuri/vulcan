@@ -10,10 +10,8 @@ import (
 var toolsJSON []byte
 
 type File struct {
-	Schema string    `json:"schema"`
-	Source string    `json:"source"`
-	Count  int       `json:"count"`
-	Tools  []RawTool `json:"tools"`
+	Count int       `json:"count"`
+	Tools []RawTool `json:"tools"`
 }
 
 type RawTool struct {
@@ -22,7 +20,6 @@ type RawTool struct {
 	Description string   `json:"description"`
 	Category    string   `json:"category"`
 	Categories  []string `json:"categories"`
-	Status      string   `json:"status"`
 }
 
 func Load() (File, error) {
