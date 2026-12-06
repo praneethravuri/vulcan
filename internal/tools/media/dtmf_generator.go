@@ -15,22 +15,18 @@ var dtmfFreq = map[rune][2]float64{
 	'2': {697, 1336},
 	'3': {697, 1477},
 	'A': {697, 1633},
-	'a': {697, 1633},
 	'4': {770, 1209},
 	'5': {770, 1336},
 	'6': {770, 1477},
 	'B': {770, 1633},
-	'b': {770, 1633},
 	'7': {852, 1209},
 	'8': {852, 1336},
 	'9': {852, 1477},
 	'C': {852, 1633},
-	'c': {852, 1633},
 	'*': {941, 1209},
 	'0': {941, 1336},
 	'#': {941, 1477},
 	'D': {941, 1633},
-	'd': {941, 1633},
 }
 
 func dtmfGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -53,11 +49,15 @@ func dtmfGenerator(ctx context.Context, in registry.Input) (registry.Output, err
 	gap := 0.05
 	var samples []int16
 	for _, ch := range digits {
-		freqs, ok := dtmfFreq[ch]
+		if ch == ' ' || ch == '-' {
+			continue
+		}
+		key := ch
+		if ch >= 'a' && ch <= 'z' {
+			key = ch - ('a' - 'A')
+		}
+		freqs, ok := dtmfFreq[key]
 		if !ok {
-			if ch == ' ' || ch == '-' {
-				continue
-			}
 			return registry.Output{}, fmt.Errorf("invalid DTMF digit %q", string(ch))
 		}
 		tone := dtmfTone(freqs[0], freqs[1], seconds, rate)

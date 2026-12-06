@@ -1,6 +1,7 @@
 package media
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"image"
@@ -14,31 +15,15 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-func readWAV(in registry.Input) ([]int16, int, error) {
-	b, err := toolutil.ReadBytes(in)
-	if err != nil {
-		return nil, 0, err
-	}
-	return decodeWAVBytes(b)
-}
-
-func emitWAV(in registry.Input, samples []int16, rate int) (registry.Output, error) {
-	raw, err := encodeWAV(samples, rate)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return toolutil.EmitBytes(in, raw, "audio/wav", map[string]any{"rate": rate, "samples": len(samples)})
-}
-
 func audioTrim(ctx context.Context, in registry.Input) (registry.Output, error) {
 	samples, rate, err := readWAV(in)
 	if err != nil {
 		return registry.Output{}, err
 	}
 	start, _ := strconv.ParseFloat(toolutil.Flag(in, "start", "0"), 64)
-	dur, err2 := floatFlag(in, "seconds", "1")
-	if err2 != nil {
-		return registry.Output{}, err2
+	dur, err := floatFlag(in, "seconds", "1")
+	if err != nil {
+		return registry.Output{}, err
 	}
 	a := int(start * float64(rate))
 	b := a + int(dur*float64(rate))
@@ -84,13 +69,6 @@ func audioVolume(ctx context.Context, in registry.Input) (registry.Output, error
 	}
 	applyGain(samples, gain)
 	return emitWAV(in, samples, rate)
-}
-
-func applyGain(samples []int16, gain float64) {
-	for i, s := range samples {
-		v := float64(s) * gain
-		samples[i] = int16(min(max(v, math.MinInt16), math.MaxInt16))
-	}
 }
 
 func normalizeAudio(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -212,16 +190,9 @@ func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, err
 		}
 		img.Set(x, y, color.NRGBA{R: 0, G: 200, B: 80, A: 255})
 	}
-	buf := &wbuf{}
-	if err := png.Encode(buf, img); err != nil {
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, img); err != nil {
 		return registry.Output{}, err
 	}
-	return toolutil.EmitBytes(in, buf.b, "image/png", map[string]any{"width": w, "height": h})
-}
-
-type wbuf struct{ b []byte }
-
-func (b *wbuf) Write(p []byte) (int, error) {
-	b.b = append(b.b, p...)
-	return len(p), nil
+	return toolutil.EmitBytes(in, buf.Bytes(), "image/png", map[string]any{"width": w, "height": h})
 }
