@@ -43,9 +43,6 @@ func randomFrom(set string, n int) (string, error) {
 
 func positiveInt(in registry.Input, key, def string) (int, error) {
 	v := in.Flag(key, def)
-	if set, ok := in.Flags[key]; ok {
-		v = set
-	}
 	n, err := strconv.Atoi(v)
 	if err != nil {
 		return 0, fmt.Errorf("invalid --%s %q", key, v)

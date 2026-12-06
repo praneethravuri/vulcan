@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"github.com/praneethravuri/vulcan/internal/registry"
-	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
 func passwordGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
@@ -12,7 +11,7 @@ func passwordGenerator(ctx context.Context, in registry.Input) (registry.Output,
 	if err != nil {
 		return registry.Output{}, err
 	}
-	charsetName := toolutil.Flag(in, "charset", "alnum")
+	charsetName := in.Flag("charset", "alnum")
 	set, err := charset(charsetName)
 	if err != nil {
 		return registry.Output{}, err
