@@ -115,6 +115,30 @@ func TestAuditFlagsAccepted(t *testing.T) {
 	}
 }
 
+func TestUTMBuilderAcceptsUTMFlags(t *testing.T) {
+	root, _, err := cmd.NewRoot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	root.SetOut(&buf)
+	root.SetErr(&buf)
+	root.SetArgs([]string{
+		"run", "utm-builder",
+		"--url", "https://example.com/landing",
+		"--source", "newsletter",
+		"--medium", "email",
+		"--campaign", "spring",
+	})
+	if err := root.Execute(); err != nil {
+		t.Fatalf("utm-builder: %v\n%s", err, buf.String())
+	}
+	got := buf.String()
+	if !strings.Contains(got, "utm_source=newsletter") || !strings.Contains(got, "utm_medium=email") || !strings.Contains(got, "utm_campaign=spring") {
+		t.Fatalf("stdout=%q", got)
+	}
+}
+
 func TestChecksumVerifyPlainKeepsReport(t *testing.T) {
 	root, _, err := cmd.NewRoot()
 	if err != nil {
