@@ -10,44 +10,18 @@ import (
 	"github.com/praneethravuri/vulcan/internal/toolutil"
 )
 
-func snakeCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "snake")
-}
-func kebabCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "kebab")
-}
-func camelCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "camel")
-}
-func pascalCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "pascal")
-}
-func constantCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "constant")
-}
-func dotCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "dot")
-}
-func pathCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "path")
-}
-func sentenceCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "sentence")
-}
-func titleCase(ctx context.Context, in registry.Input) (registry.Output, error) {
-	return convertCaseTool(in, "title")
-}
-
-func convertCaseTool(in registry.Input, target string) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
+func caseTool(target string) func(context.Context, registry.Input) (registry.Output, error) {
+	return func(ctx context.Context, in registry.Input) (registry.Output, error) {
+		s, err := toolutil.ReadText(in)
+		if err != nil {
+			return registry.Output{}, err
+		}
+		out, err := convertCase(s, target)
+		if err != nil {
+			return registry.Output{}, err
+		}
+		return registry.Output{Stdout: out, ContentType: "text/plain", Meta: map[string]any{"case": target}}, nil
 	}
-	out, err := convertCase(s, target)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	return registry.Output{Stdout: out, ContentType: "text/plain", Meta: map[string]any{"case": target}}, nil
 }
 
 func convertCase(s, target string) (string, error) {

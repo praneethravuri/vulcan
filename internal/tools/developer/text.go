@@ -348,14 +348,7 @@ func simpleTagIndent(s string) string {
 		b.WriteString(trim)
 		b.WriteByte('\n')
 		if strings.HasPrefix(trim, "<") && !strings.HasPrefix(trim, "</") && !strings.HasSuffix(trim, "/>") && !strings.HasPrefix(trim, "<?") && !strings.HasPrefix(trim, "<!") {
-			name := trim
-			if i := strings.IndexAny(name, " >"); i > 1 {
-				name = name[1:i]
-			}
-			if !strings.HasPrefix(trim, "</") {
-				depth++
-			}
-			_ = name
+			depth++
 		}
 	}
 	return b.String()

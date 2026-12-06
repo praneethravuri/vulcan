@@ -55,7 +55,6 @@ func decodeWAVBytes(b []byte) ([]int16, int, error) {
 			return nil, 0, fmt.Errorf("truncated WAV chunk header")
 		}
 		size := uint64(binary.LittleEndian.Uint32(chunks[4:8]))
-		// RIFF stores a pad byte after chunks with odd payload lengths.
 		paddedSize := size + size%2
 		if paddedSize > uint64(len(chunks)-8) {
 			return nil, 0, fmt.Errorf("truncated WAV %q chunk", chunks[:4])
@@ -95,6 +94,29 @@ func decodeWAVBytes(b []byte) ([]int16, int, error) {
 		samples[i] = int16(binary.LittleEndian.Uint16(data[i*2:]))
 	}
 	return samples, int(rate), nil
+}
+
+func readWAV(in registry.Input) ([]int16, int, error) {
+	b, err := toolutil.ReadBytes(in)
+	if err != nil {
+		return nil, 0, err
+	}
+	return decodeWAVBytes(b)
+}
+
+func emitWAV(in registry.Input, samples []int16, rate int) (registry.Output, error) {
+	raw, err := encodeWAV(samples, rate)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	return toolutil.EmitBytes(in, raw, "audio/wav", map[string]any{"rate": rate, "samples": len(samples)})
+}
+
+func applyGain(samples []int16, gain float64) {
+	for i, s := range samples {
+		v := float64(s) * gain
+		samples[i] = int16(min(max(v, math.MinInt16), math.MaxInt16))
+	}
 }
 
 func sineSamples(freq float64, seconds float64, rate int, amp float64) []int16 {
