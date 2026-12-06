@@ -55,7 +55,6 @@ func decodeWAVBytes(b []byte) ([]int16, int, error) {
 			return nil, 0, fmt.Errorf("truncated WAV chunk header")
 		}
 		size := uint64(binary.LittleEndian.Uint32(chunks[4:8]))
-		// RIFF stores a pad byte after chunks with odd payload lengths.
 		paddedSize := size + size%2
 		if paddedSize > uint64(len(chunks)-8) {
 			return nil, 0, fmt.Errorf("truncated WAV %q chunk", chunks[:4])

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"image"
@@ -212,16 +213,9 @@ func audioWaveform(ctx context.Context, in registry.Input) (registry.Output, err
 		}
 		img.Set(x, y, color.NRGBA{R: 0, G: 200, B: 80, A: 255})
 	}
-	buf := &wbuf{}
-	if err := png.Encode(buf, img); err != nil {
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, img); err != nil {
 		return registry.Output{}, err
 	}
-	return toolutil.EmitBytes(in, buf.b, "image/png", map[string]any{"width": w, "height": h})
-}
-
-type wbuf struct{ b []byte }
-
-func (b *wbuf) Write(p []byte) (int, error) {
-	b.b = append(b.b, p...)
-	return len(p), nil
+	return toolutil.EmitBytes(in, buf.Bytes(), "image/png", map[string]any{"width": w, "height": h})
 }
