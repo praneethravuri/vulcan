@@ -96,6 +96,29 @@ func decodeWAVBytes(b []byte) ([]int16, int, error) {
 	return samples, int(rate), nil
 }
 
+func readWAV(in registry.Input) ([]int16, int, error) {
+	b, err := toolutil.ReadBytes(in)
+	if err != nil {
+		return nil, 0, err
+	}
+	return decodeWAVBytes(b)
+}
+
+func emitWAV(in registry.Input, samples []int16, rate int) (registry.Output, error) {
+	raw, err := encodeWAV(samples, rate)
+	if err != nil {
+		return registry.Output{}, err
+	}
+	return toolutil.EmitBytes(in, raw, "audio/wav", map[string]any{"rate": rate, "samples": len(samples)})
+}
+
+func applyGain(samples []int16, gain float64) {
+	for i, s := range samples {
+		v := float64(s) * gain
+		samples[i] = int16(min(max(v, math.MinInt16), math.MaxInt16))
+	}
+}
+
 func sineSamples(freq float64, seconds float64, rate int, amp float64) []int16 {
 	n := int(seconds*float64(rate) + 0.5)
 	if n < 1 {
