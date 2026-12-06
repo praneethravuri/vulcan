@@ -68,64 +68,6 @@ func ipConverter(ctx context.Context, in registry.Input) (registry.Output, error
 	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
 }
 
-func ipRangeToCIDR(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	parts := strings.Fields(s)
-	if len(parts) < 2 {
-		parts = strings.Split(strings.TrimSpace(s), "-")
-	}
-	if len(parts) < 2 {
-		return registry.Output{}, fmt.Errorf("need start and end IPs")
-	}
-	start := net.ParseIP(strings.TrimSpace(parts[0])).To4()
-	end := net.ParseIP(strings.TrimSpace(parts[1])).To4()
-	if start == nil || end == nil {
-		return registry.Output{}, fmt.Errorf("invalid IPv4 range")
-	}
-	sInt := uint32(start[0])<<24 | uint32(start[1])<<16 | uint32(start[2])<<8 | uint32(start[3])
-	eInt := uint32(end[0])<<24 | uint32(end[1])<<16 | uint32(end[2])<<8 | uint32(end[3])
-	if eInt < sInt {
-		return registry.Output{}, fmt.Errorf("end before start")
-	}
-	mask := 32
-	for mask > 0 {
-		bit := uint32(1) << uint(32-mask)
-		if sInt&bit != 0 || sInt+bit-1 > eInt {
-			break
-		}
-		mask--
-	}
-	out := fmt.Sprintf("%d.%d.%d.%d/%d\n", start[0], start[1], start[2], start[3], mask)
-	return registry.Output{Stdout: out, ContentType: "text/plain"}, nil
-}
-
-func ipv6Calculator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	s, err := toolutil.ReadText(in)
-	if err != nil {
-		return registry.Output{}, err
-	}
-	ip := net.ParseIP(strings.TrimSpace(s))
-	if ip == nil || ip.To4() != nil {
-		return registry.Output{}, fmt.Errorf("need IPv6 address")
-	}
-	return registry.Output{
-		Stdout:      fmt.Sprintf("canonical: %s\nexpanded: %s\n", ip.String(), expandIPv6(ip)),
-		ContentType: "text/plain",
-	}, nil
-}
-
-func expandIPv6(ip net.IP) string {
-	ip = ip.To16()
-	parts := make([]string, 8)
-	for i := 0; i < 8; i++ {
-		parts[i] = fmt.Sprintf("%04x", uint16(ip[i*2])<<8|uint16(ip[i*2+1]))
-	}
-	return strings.Join(parts, ":")
-}
-
 func gitBranchName(ctx context.Context, in registry.Input) (registry.Output, error) {
 	s, err := toolutil.ReadText(in)
 	if err != nil {
@@ -220,23 +162,6 @@ func rsaKeyGenerator(ctx context.Context, in registry.Input) (registry.Output, e
 	pub := pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: pubBytes})
 	out := string(priv) + string(pub)
 	return registry.Output{Stdout: out, ContentType: "text/plain", Meta: map[string]any{"bits": bits}}, nil
-}
-
-func secretGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
-	n, _ := strconv.Atoi(toolutil.Flag(in, "length", "32"))
-	if n < 1 {
-		n = 32
-	}
-	b := make([]byte, n)
-	if _, err := rand.Read(b); err != nil {
-		return registry.Output{}, err
-	}
-	const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-	out := make([]byte, n)
-	for i := range out {
-		out[i] = alphabet[int(b[i])%len(alphabet)]
-	}
-	return registry.Output{Stdout: string(out) + "\n", ContentType: "text/plain"}, nil
 }
 
 func nanoidGenerator(ctx context.Context, in registry.Input) (registry.Output, error) {
